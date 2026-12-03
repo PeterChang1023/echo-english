@@ -4,9 +4,9 @@
  "category": "interview",
  "voice": "en-US-BrianNeural",
  "duration": 54.192,
- "updated": "2026-12-03T23:31:16",
- "version": 1796311876,
- "text": "# 短版（最推薦）\nBefore we rank all five situations, / can we decide one thing first?\n> 排序五個情境之前，可以先決定一件事嗎？\nSituation 5 says / we only have time to either build a shelter or collect dry wood, / not both.\n> 情境 5 說我們只來得及搭避難所或撿乾柴，不能兩個都做。\nOnce we've made that choice, / ranking the rest will be much easier. / What do you all think?\n> 決定之後，排其他的會簡單很多。大家覺得呢？\n# 完整版\nBefore we rank everything, / I'd like to suggest we settle one decision first.\n> 排序前，我建議先把一個決定定下來。\nSituation 5 says we can build a shelter or collect dry wood, / but not both.\n> 情境 5 說我們可以搭避難所或撿乾柴，但不能兩個都做。\nThat choice will affect how we rank the other situations, / so let's agree on it first, / and then go back and rank situations 1 to 5.\n> 這個選擇會影響其他情境的排序，所以先達成共識，再回頭排 1 到 5。\nDoes that sound okay?\n> 這樣可以嗎？\n# 轉場句\nOkay, so we've agreed on the shelter. / Now let's go back and rank situations 1 to 5.\n> 好，避難所決定了。現在回頭排情境 1 到 5。\n# Chunk\nBefore we rank them, / can we decide one thing first?\n> 排序前先決定一件事\nLet's settle one decision first.\n> 先把一個決定定下來\nThat choice will affect everything else.\n> 這個選擇會影響……\nOnce we've made that choice, / the rest will be much easier.\n> 決定之後……會簡單很多\nLet's go back and rank them.\n> 回頭再排序\n# 常見小錯\nLet's discuss this.\n> discuss 後面不加 about\nWe need to choose between shelter and dry wood.\n> 說 choose between A and B，不要說 choose one between\n",
+ "updated": "2026-12-03T23:48:16",
+ "version": 1796312896,
+ "text": "# 短版（最推薦）\nBefore we rank all five situations, can we decide one thing first?\n> 排序五個情境之前，可以先決定一件事嗎？\nSituation 5 says we only have time to either build a shelter or collect dry wood, not both.\n> 情境 5 說我們只來得及搭避難所或撿乾柴，不能兩個都做。\nOnce we've made that choice, ranking the rest will be much easier. What do you all think?\n> 決定之後，排其他的會簡單很多。大家覺得呢？\n# 完整版\nBefore we rank everything, I'd like to suggest we settle one decision first.\n> 排序前，我建議先把一個決定定下來。\nSituation 5 says we can build a shelter or collect dry wood, but not both.\n> 情境 5 說我們可以搭避難所或撿乾柴，但不能兩個都做。\nThat choice will affect how we rank the other situations, so let's agree on it first, and then go back and rank situations 1 to 5.\n> 這個選擇會影響其他情境的排序，所以先達成共識，再回頭排 1 到 5。\nDoes that sound okay?\n> 這樣可以嗎？\n# 轉場句\nOkay, so we've agreed on the shelter. Now let's go back and rank situations 1 to 5.\n> 好，避難所決定了。現在回頭排情境 1 到 5。\n# Chunk\nBefore we rank them, can we decide one thing first?\n> 排序前先決定一件事\nLet's settle one decision first.\n> 先把一個決定定下來\nThat choice will affect everything else.\n> 這個選擇會影響……\nOnce we've made that choice, the rest will be much easier.\n> 決定之後……會簡單很多\nLet's go back and rank them.\n> 回頭再排序\n# 常見小錯\nLet's discuss this.\n> discuss 後面不加 about\nWe need to choose between shelter and dry wood.\n> 說 choose between A and B，不要說 choose one between\n",
  "items": [
   {
    "title": "短版（最推薦）"
@@ -14,13 +14,8 @@
   {
    "segments": [
     {
-     "text": "Before we rank all five situations,",
+     "text": "Before we rank all five situations, can we decide one thing first?",
      "start": 0.1,
-     "end": 2.263
-    },
-    {
-     "text": "can we decide one thing first?",
-     "start": 2.288,
      "end": 3.812
     }
    ]
@@ -31,18 +26,8 @@
   {
    "segments": [
     {
-     "text": "Situation 5 says",
+     "text": "Situation 5 says we only have time to either build a shelter or collect dry wood, not both.",
      "start": 4.175,
-     "end": 5.562
-    },
-    {
-     "text": "we only have time to either build a shelter or collect dry wood,",
-     "start": 5.575,
-     "end": 8.875
-    },
-    {
-     "text": "not both.",
-     "start": 8.925,
      "end": 9.525
     }
    ]
@@ -53,18 +38,8 @@
   {
    "segments": [
     {
-     "text": "Once we've made that choice,",
+     "text": "Once we've made that choice, ranking the rest will be much easier. What do you all think?",
      "start": 9.887,
-     "end": 11.225
-    },
-    {
-     "text": "ranking the rest will be much easier.",
-     "start": 11.287,
-     "end": 13.025
-    },
-    {
-     "text": "What do you all think?",
-     "start": 13.387,
      "end": 14.162
     }
    ]
@@ -78,13 +53,8 @@
   {
    "segments": [
     {
-     "text": "Before we rank everything,",
+     "text": "Before we rank everything, I'd like to suggest we settle one decision first.",
      "start": 14.525,
-     "end": 15.963
-    },
-    {
-     "text": "I'd like to suggest we settle one decision first.",
-     "start": 16.025,
      "end": 18.425
     }
    ]
@@ -95,13 +65,8 @@
   {
    "segments": [
     {
-     "text": "Situation 5 says we can build a shelter or collect dry wood,",
+     "text": "Situation 5 says we can build a shelter or collect dry wood, but not both.",
      "start": 18.788,
-     "end": 22.387
-    },
-    {
-     "text": "but not both.",
-     "start": 22.438,
      "end": 23.225
     }
    ]
@@ -112,18 +77,8 @@
   {
    "segments": [
     {
-     "text": "That choice will affect how we rank the other situations,",
+     "text": "That choice will affect how we rank the other situations, so let's agree on it first, and then go back and rank situations 1 to 5.",
      "start": 23.587,
-     "end": 26.4
-    },
-    {
-     "text": "so let's agree on it first,",
-     "start": 26.475,
-     "end": 27.962
-    },
-    {
-     "text": "and then go back and rank situations 1 to 5.",
-     "start": 28.075,
      "end": 30.925
     }
    ]
@@ -149,13 +104,8 @@
   {
    "segments": [
     {
-     "text": "Okay, so we've agreed on the shelter.",
+     "text": "Okay, so we've agreed on the shelter. Now let's go back and rank situations 1 to 5.",
      "start": 32.725,
-     "end": 34.562
-    },
-    {
-     "text": "Now let's go back and rank situations 1 to 5.",
-     "start": 34.925,
      "end": 37.75
     }
    ]
@@ -169,13 +119,8 @@
   {
    "segments": [
     {
-     "text": "Before we rank them,",
+     "text": "Before we rank them, can we decide one thing first?",
      "start": 38.112,
-     "end": 39.175
-    },
-    {
-     "text": "can we decide one thing first?",
-     "start": 39.212,
      "end": 40.812
     }
    ]
@@ -210,13 +155,8 @@
   {
    "segments": [
     {
-     "text": "Once we've made that choice,",
+     "text": "Once we've made that choice, the rest will be much easier.",
      "start": 45.35,
-     "end": 46.65
-    },
-    {
-     "text": "the rest will be much easier.",
-     "start": 46.7,
      "end": 48.075
     }
    ]

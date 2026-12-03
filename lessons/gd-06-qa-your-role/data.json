@@ -4,9 +4,9 @@
  "category": "interview",
  "voice": "en-US-BrianNeural",
  "duration": 36.816,
- "updated": "2026-12-03T23:31:06",
- "version": 1796311866,
- "text": "# 升級版（約 30 秒）：角色 → 具體行動 → 結果\nI took the role of coordinator.\n> 我擔任協調者的角色。\nAt the beginning, / I summarized the situation / so that everyone understood our main threats: / the storm, limited water and food, and the injured member.\n> 一開始我整理狀況，讓大家清楚主要威脅：暴風雨、有限的水和食物、受傷的成員。\nI also suggested a time plan for the four tasks.\n> 我也提議了四個任務的時間分配。\nDuring the discussion, / I tried to make sure everyone had a chance to speak, / especially quieter members, / and I helped the group compare the pros and cons of each option.\n> 討論中，我盡量讓每個人都有機會發言，特別是比較安靜的人，也幫大家比較每個選項的優缺點。\nAt the end, / I summarized our decisions / so that we had one clear plan.\n> 最後我總結決定，讓我們有一個清楚的計畫。\n# 加分句\nI think a good coordinator doesn't need to talk the most, / but needs to make sure the team reaches a good decision together.\n> 好的協調者不一定講最多，而是讓團隊一起做出好決定。\nIf I could do it again, / I would check the time earlier, / because we spent a bit too long on the first task.\n> 誠實反思：如果重來，我會早點報時，因為第一題花太久了。\n",
+ "updated": "2026-12-03T23:48:14",
+ "version": 1796312894,
+ "text": "# 升級版（約 30 秒）：角色 → 具體行動 → 結果\nI took the role of coordinator.\n> 我擔任協調者的角色。\nAt the beginning, I summarized the situation so that everyone understood our main threats: the storm, limited water and food, and the injured member.\n> 一開始我整理狀況，讓大家清楚主要威脅：暴風雨、有限的水和食物、受傷的成員。\nI also suggested a time plan for the four tasks.\n> 我也提議了四個任務的時間分配。\nDuring the discussion, I tried to make sure everyone had a chance to speak, especially quieter members, and I helped the group compare the pros and cons of each option.\n> 討論中，我盡量讓每個人都有機會發言，特別是比較安靜的人，也幫大家比較每個選項的優缺點。\nAt the end, I summarized our decisions so that we had one clear plan.\n> 最後我總結決定，讓我們有一個清楚的計畫。\n# 加分句\nI think a good coordinator doesn't need to talk the most, but needs to make sure the team reaches a good decision together.\n> 好的協調者不一定講最多，而是讓團隊一起做出好決定。\nIf I could do it again, I would check the time earlier, because we spent a bit too long on the first task.\n> 誠實反思：如果重來，我會早點報時，因為第一題花太久了。\n",
  "items": [
   {
    "title": "升級版（約 30 秒）：角色 → 具體行動 → 結果"
@@ -26,23 +26,8 @@
   {
    "segments": [
     {
-     "text": "At the beginning,",
+     "text": "At the beginning, I summarized the situation so that everyone understood our main threats: the storm, limited water and food, and the injured member.",
      "start": 1.962,
-     "end": 2.725
-    },
-    {
-     "text": "I summarized the situation",
-     "start": 2.763,
-     "end": 4.213
-    },
-    {
-     "text": "so that everyone understood our main threats:",
-     "start": 4.225,
-     "end": 6.487
-    },
-    {
-     "text": "the storm, limited water and food, and the injured member.",
-     "start": 6.562,
      "end": 9.625
     }
    ]
@@ -65,23 +50,8 @@
   {
    "segments": [
     {
-     "text": "During the discussion,",
+     "text": "During the discussion, I tried to make sure everyone had a chance to speak, especially quieter members, and I helped the group compare the pros and cons of each option.",
      "start": 13.188,
-     "end": 14.238
-    },
-    {
-     "text": "I tried to make sure everyone had a chance to speak,",
-     "start": 14.275,
-     "end": 16.887
-    },
-    {
-     "text": "especially quieter members,",
-     "start": 16.975,
-     "end": 18.337
-    },
-    {
-     "text": "and I helped the group compare the pros and cons of each option.",
-     "start": 18.363,
      "end": 21.262
     }
    ]
@@ -92,18 +62,8 @@
   {
    "segments": [
     {
-     "text": "At the end,",
+     "text": "At the end, I summarized our decisions so that we had one clear plan.",
      "start": 21.625,
-     "end": 22.238
-    },
-    {
-     "text": "I summarized our decisions",
-     "start": 22.275,
-     "end": 23.575
-    },
-    {
-     "text": "so that we had one clear plan.",
-     "start": 23.6,
      "end": 25.275
     }
    ]
@@ -117,13 +77,8 @@
   {
    "segments": [
     {
-     "text": "I think a good coordinator doesn't need to talk the most,",
+     "text": "I think a good coordinator doesn't need to talk the most, but needs to make sure the team reaches a good decision together.",
      "start": 25.637,
-     "end": 28.262
-    },
-    {
-     "text": "but needs to make sure the team reaches a good decision together.",
-     "start": 28.3,
      "end": 31.15
     }
    ]
@@ -134,18 +89,8 @@
   {
    "segments": [
     {
-     "text": "If I could do it again,",
+     "text": "If I could do it again, I would check the time earlier, because we spent a bit too long on the first task.",
      "start": 31.512,
-     "end": 32.55
-    },
-    {
-     "text": "I would check the time earlier,",
-     "start": 32.663,
-     "end": 33.962
-    },
-    {
-     "text": "because we spent a bit too long on the first task.",
-     "start": 33.987,
      "end": 36.438
     }
    ]
