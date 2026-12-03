@@ -39,6 +39,9 @@ VOICES = {
     "en-GB-SoniaNeural": "Sonia（英式女聲）",
 }
 
+# Must match categories.js; lessons without one belong to the first.
+CATEGORIES = ("toeic", "interview")
+
 write_lock = threading.Lock()
 
 
@@ -47,7 +50,7 @@ class LessonError(Exception):
 
 
 def parse_text(text):
-    """Return items like data.json: {"title": ...} or {"segments": [{"text": ...}]}."""
+    """Return items like data.json: {"title": ...}, {"note": ...} or {"segments": [{"text": ...}]}."""
     items = []
     for line in text.splitlines():
         line = line.strip()
@@ -55,6 +58,9 @@ def parse_text(text):
             continue
         if line.startswith("#"):
             items.append({"title": line.lstrip("#").strip()})
+            continue
+        if line.startswith(">"):
+            items.append({"note": line.lstrip(">").strip()})
             continue
         parts = [p.strip() for p in line.split("/")]
         segments = [{"text": p} for p in parts if re.search(r"\w", p)]
@@ -103,7 +109,7 @@ def audio_duration(path):
     return round(float(m.group(1)), 3)
 
 
-def build_lesson(lesson_id, title, text, voice, dest):
+def build_lesson(lesson_id, title, text, voice, dest, category=CATEGORIES[0]):
     """Write data.json and audio.m4a for one lesson into the dest directory."""
     items = parse_text(text)
     lines = [" ".join(s["text"] for s in it["segments"]) for it in items if "segments" in it]
@@ -122,6 +128,7 @@ def build_lesson(lesson_id, title, text, voice, dest):
     data = {
         "id": lesson_id,
         "title": title,
+        "category": category,
         "voice": voice,
         "duration": audio_duration(dest / "audio.m4a"),
         "updated": datetime.fromtimestamp(now).isoformat(timespec="seconds"),
@@ -160,10 +167,13 @@ def generate(payload):
     title = (payload.get("title") or "").strip()
     text = payload.get("text") or ""
     voice = payload.get("voice") or next(iter(VOICES))
+    category = payload.get("category") or CATEGORIES[0]
     if not title:
         raise LessonError("請填標題")
     if voice not in VOICES:
         raise LessonError(f"不支援的聲音：{voice}")
+    if category not in CATEGORIES:
+        raise LessonError(f"不支援的分類：{category}")
     with write_lock:
         lesson_id = payload.get("id") or make_id(title)
         if not ID_RE.match(lesson_id):
@@ -171,7 +181,7 @@ def generate(payload):
         LESSONS.mkdir(exist_ok=True)
         tmp = tempfile.mkdtemp(dir=LESSONS, prefix=".tmp-")
         try:
-            data = build_lesson(lesson_id, title, text, voice, tmp)
+            data = build_lesson(lesson_id, title, text, voice, tmp, category)
             target = LESSONS / lesson_id
             if target.exists():
                 shutil.rmtree(target)
@@ -179,7 +189,7 @@ def generate(payload):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
         entries = [e for e in read_index() if e["id"] != lesson_id]
-        entries.append({k: data[k] for k in ("id", "title", "voice", "duration", "updated")})
+        entries.append({k: data[k] for k in ("id", "title", "category", "voice", "duration", "updated")})
         write_index(entries)
     return lesson_id
 

@@ -1,0 +1,470 @@
+{
+ "id": "gd-07-qa-member-refuses",
+ "title": "團體討論 7｜QA：有人拒絕配合（5 步驟＋cockpit 結尾）",
+ "category": "interview",
+ "voice": "en-US-BrianNeural",
+ "duration": 125.808,
+ "updated": "2026-12-03T23:30:58",
+ "version": 1796311858,
+ "text": "# 升級版（約 40 秒）\nFirst, I would listen to understand why they disagree, / because they might have noticed a risk we missed.\n> 先聽他為什麼不同意，因為他可能看到我們漏掉的風險。\nThen I would walk them through the pros and cons together, / based on facts rather than opinions.\n> 接著根據事實、而不是看法，跟他一起看優缺點。\nI wouldn't force them, / and I'd respect their view.\n> 我不會強迫他，也尊重他的看法。\nHowever, I would explain that in an emergency, / the team needs one unified plan, / because splitting up could put everyone at risk.\n> 但我會說明，緊急情況下團隊需要一個統一的計畫，分開會讓所有人陷入危險。\nIf possible, I would include part of their idea in our plan, / so they feel their concern has been taken into account.\n> 可以的話把他的部分想法納入計畫，讓他覺得顧慮有被考慮到。\n# 五步驟\nFirst, I'd ask him why he disagrees. / He might have noticed a risk we missed.\n> 1. 先聽原因\nThen I'd walk him through the pros and cons together, / based on facts, not opinions.\n> 2. 一起看事實\nI'd remind him that we all want the same thing: / to get everyone home safely.\n> 3. 找共同目標\nIf part of his idea makes sense, I'd include it, / for example as a backup plan, / so he feels heard.\n> 4. 把他的想法納進來\nIf he still disagrees, I wouldn't force him to change his mind, / but I'd explain that in an emergency we need one unified plan, / and splitting up would put everyone at risk.\n> 5. 底線：不分開行動\n# 加分結尾：連到 cockpit\nI think this is similar to the cockpit. / Everyone should feel free to speak up, / and the team should listen.\n> 這跟駕駛艙很像：每個人都可以提出意見，團隊要傾聽。\nBut once a decision is made, / the crew has to act on one plan together. / And if new information comes in, / we can always review it.\n> 但決定之後，機組要一起執行同一個計畫；有新資訊時隨時可以再檢討。\n# 完整版（約 45 秒）\nIf one member refuses to follow the group's decision, / I'd first listen to understand why, / because he might have noticed a risk we missed.\nThen I'd walk him through the pros and cons together, / based on facts.\nI'd remind him that we all share the same goal, / which is to get everyone home safely.\nIf part of his idea makes sense, I'd include it, / for example as a backup plan.\nIf he still disagrees, I wouldn't force him to change his mind, / but I'd explain that in an emergency, / we need one unified plan, / and splitting up would put everyone at risk.\nIt's like a cockpit: / everyone can speak up, / but in the end the crew acts on one plan.\n> 大家都能發言，但最後機組照同一個計畫行動。\n# 考官追問\nWhat if they still refuse?\n> 追問：他還是不聽怎麼辦？\nWe wouldn't leave them behind, but the decision stands. / I'd keep them involved with a specific task, / so they still feel part of the team.\n> 不會丟下他，但決定不變；給他具體任務，讓他仍是團隊一員。\nWhat if you were wrong and they were right?\n> 追問：如果你錯了、他對了呢？\nThen I'd be glad they spoke up. / A good team should be able to change its plan / when new information comes in.\n> 那我很高興他說出來；好的團隊有新資訊時應該能調整計畫。\nHow does this relate to being a pilot?\n> 追問：這跟當飛行員有什麼關係？\nIn the cockpit, the first officer should speak up about concerns, / and the captain should listen, / but in the end the crew must act on one plan.\n> 駕駛艙裡副駕駛應提出疑慮、機長要傾聽，但最後機組要照同一個計畫行動。\n",
+ "items": [
+  {
+   "title": "升級版（約 40 秒）"
+  },
+  {
+   "segments": [
+    {
+     "text": "First, I would listen to understand why they disagree,",
+     "start": 0.1,
+     "end": 2.913
+    },
+    {
+     "text": "because they might have noticed a risk we missed.",
+     "start": 2.95,
+     "end": 5.138
+    }
+   ]
+  },
+  {
+   "note": "先聽他為什麼不同意，因為他可能看到我們漏掉的風險。"
+  },
+  {
+   "segments": [
+    {
+     "text": "Then I would walk them through the pros and cons together,",
+     "start": 5.5,
+     "end": 7.95
+    },
+    {
+     "text": "based on facts rather than opinions.",
+     "start": 8.012,
+     "end": 9.975
+    }
+   ]
+  },
+  {
+   "note": "接著根據事實、而不是看法，跟他一起看優缺點。"
+  },
+  {
+   "segments": [
+    {
+     "text": "I wouldn't force them,",
+     "start": 10.338,
+     "end": 11.225
+    },
+    {
+     "text": "and I'd respect their view.",
+     "start": 11.262,
+     "end": 12.325
+    }
+   ]
+  },
+  {
+   "note": "我不會強迫他，也尊重他的看法。"
+  },
+  {
+   "segments": [
+    {
+     "text": "However, I would explain that in an emergency,",
+     "start": 12.688,
+     "end": 15.137
+    },
+    {
+     "text": "the team needs one unified plan,",
+     "start": 15.162,
+     "end": 17.062
+    },
+    {
+     "text": "because splitting up could put everyone at risk.",
+     "start": 17.163,
+     "end": 19.3
+    }
+   ]
+  },
+  {
+   "note": "但我會說明，緊急情況下團隊需要一個統一的計畫，分開會讓所有人陷入危險。"
+  },
+  {
+   "segments": [
+    {
+     "text": "If possible, I would include part of their idea in our plan,",
+     "start": 19.663,
+     "end": 22.712
+    },
+    {
+     "text": "so they feel their concern has been taken into account.",
+     "start": 22.762,
+     "end": 25.587
+    }
+   ]
+  },
+  {
+   "note": "可以的話把他的部分想法納入計畫，讓他覺得顧慮有被考慮到。"
+  },
+  {
+   "title": "五步驟"
+  },
+  {
+   "segments": [
+    {
+     "text": "First, I'd ask him why he disagrees.",
+     "start": 25.95,
+     "end": 28.075
+    },
+    {
+     "text": "He might have noticed a risk we missed.",
+     "start": 28.438,
+     "end": 30.288
+    }
+   ]
+  },
+  {
+   "note": "1. 先聽原因"
+  },
+  {
+   "segments": [
+    {
+     "text": "Then I'd walk him through the pros and cons together,",
+     "start": 30.65,
+     "end": 33.013
+    },
+    {
+     "text": "based on facts, not opinions.",
+     "start": 33.087,
+     "end": 34.95
+    }
+   ]
+  },
+  {
+   "note": "2. 一起看事實"
+  },
+  {
+   "segments": [
+    {
+     "text": "I'd remind him that we all want the same thing:",
+     "start": 35.312,
+     "end": 37.425
+    },
+    {
+     "text": "to get everyone home safely.",
+     "start": 37.475,
+     "end": 38.925
+    }
+   ]
+  },
+  {
+   "note": "3. 找共同目標"
+  },
+  {
+   "segments": [
+    {
+     "text": "If part of his idea makes sense, I'd include it,",
+     "start": 39.288,
+     "end": 41.737
+    },
+    {
+     "text": "for example as a backup plan,",
+     "start": 41.775,
+     "end": 43.462
+    },
+    {
+     "text": "so he feels heard.",
+     "start": 43.562,
+     "end": 44.688
+    }
+   ]
+  },
+  {
+   "note": "4. 把他的想法納進來"
+  },
+  {
+   "segments": [
+    {
+     "text": "If he still disagrees, I wouldn't force him to change his mind,",
+     "start": 45.05,
+     "end": 48.2
+    },
+    {
+     "text": "but I'd explain that in an emergency we need one unified plan,",
+     "start": 48.225,
+     "end": 51.875
+    },
+    {
+     "text": "and splitting up would put everyone at risk.",
+     "start": 51.962,
+     "end": 53.85
+    }
+   ]
+  },
+  {
+   "note": "5. 底線：不分開行動"
+  },
+  {
+   "title": "加分結尾：連到 cockpit"
+  },
+  {
+   "segments": [
+    {
+     "text": "I think this is similar to the cockpit.",
+     "start": 54.212,
+     "end": 55.987
+    },
+    {
+     "text": "Everyone should feel free to speak up,",
+     "start": 56.35,
+     "end": 58.013
+    },
+    {
+     "text": "and the team should listen.",
+     "start": 58.062,
+     "end": 59.05
+    }
+   ]
+  },
+  {
+   "note": "這跟駕駛艙很像：每個人都可以提出意見，團隊要傾聽。"
+  },
+  {
+   "segments": [
+    {
+     "text": "But once a decision is made,",
+     "start": 59.413,
+     "end": 60.925
+    },
+    {
+     "text": "the crew has to act on one plan together.",
+     "start": 60.962,
+     "end": 63.175
+    },
+    {
+     "text": "And if new information comes in,",
+     "start": 63.538,
+     "end": 64.963
+    },
+    {
+     "text": "we can always review it.",
+     "start": 64.987,
+     "end": 66.062
+    }
+   ]
+  },
+  {
+   "note": "但決定之後，機組要一起執行同一個計畫；有新資訊時隨時可以再檢討。"
+  },
+  {
+   "title": "完整版（約 45 秒）"
+  },
+  {
+   "segments": [
+    {
+     "text": "If one member refuses to follow the group's decision,",
+     "start": 66.425,
+     "end": 69.263
+    },
+    {
+     "text": "I'd first listen to understand why,",
+     "start": 69.325,
+     "end": 71.125
+    },
+    {
+     "text": "because he might have noticed a risk we missed.",
+     "start": 71.162,
+     "end": 73.4
+    }
+   ]
+  },
+  {
+   "segments": [
+    {
+     "text": "Then I'd walk him through the pros and cons together,",
+     "start": 73.763,
+     "end": 76.138
+    },
+    {
+     "text": "based on facts.",
+     "start": 76.188,
+     "end": 77.15
+    }
+   ]
+  },
+  {
+   "segments": [
+    {
+     "text": "I'd remind him that we all share the same goal,",
+     "start": 77.513,
+     "end": 79.737
+    },
+    {
+     "text": "which is to get everyone home safely.",
+     "start": 79.763,
+     "end": 81.537
+    }
+   ]
+  },
+  {
+   "segments": [
+    {
+     "text": "If part of his idea makes sense, I'd include it,",
+     "start": 81.9,
+     "end": 84.3
+    },
+    {
+     "text": "for example as a backup plan.",
+     "start": 84.325,
+     "end": 85.95
+    }
+   ]
+  },
+  {
+   "segments": [
+    {
+     "text": "If he still disagrees, I wouldn't force him to change his mind,",
+     "start": 86.312,
+     "end": 89.487
+    },
+    {
+     "text": "but I'd explain that in an emergency,",
+     "start": 89.513,
+     "end": 91.375
+    },
+    {
+     "text": "we need one unified plan,",
+     "start": 91.412,
+     "end": 93.025
+    },
+    {
+     "text": "and splitting up would put everyone at risk.",
+     "start": 93.1,
+     "end": 94.987
+    }
+   ]
+  },
+  {
+   "segments": [
+    {
+     "text": "It's like a cockpit:",
+     "start": 95.35,
+     "end": 96.312
+    },
+    {
+     "text": "everyone can speak up,",
+     "start": 96.612,
+     "end": 97.588
+    },
+    {
+     "text": "but in the end the crew acts on one plan.",
+     "start": 97.662,
+     "end": 99.725
+    }
+   ]
+  },
+  {
+   "note": "大家都能發言，但最後機組照同一個計畫行動。"
+  },
+  {
+   "title": "考官追問"
+  },
+  {
+   "segments": [
+    {
+     "text": "What if they still refuse?",
+     "start": 100.088,
+     "end": 101.312
+    }
+   ]
+  },
+  {
+   "note": "追問：他還是不聽怎麼辦？"
+  },
+  {
+   "segments": [
+    {
+     "text": "We wouldn't leave them behind, but the decision stands.",
+     "start": 101.675,
+     "end": 104.263
+    },
+    {
+     "text": "I'd keep them involved with a specific task,",
+     "start": 104.625,
+     "end": 106.787
+    },
+    {
+     "text": "so they still feel part of the team.",
+     "start": 106.812,
+     "end": 108.438
+    }
+   ]
+  },
+  {
+   "note": "不會丟下他，但決定不變；給他具體任務，讓他仍是團隊一員。"
+  },
+  {
+   "segments": [
+    {
+     "text": "What if you were wrong and they were right?",
+     "start": 108.8,
+     "end": 110.287
+    }
+   ]
+  },
+  {
+   "note": "追問：如果你錯了、他對了呢？"
+  },
+  {
+   "segments": [
+    {
+     "text": "Then I'd be glad they spoke up.",
+     "start": 110.65,
+     "end": 112.075
+    },
+    {
+     "text": "A good team should be able to change its plan",
+     "start": 112.438,
+     "end": 114.65
+    },
+    {
+     "text": "when new information comes in.",
+     "start": 114.662,
+     "end": 116.075
+    }
+   ]
+  },
+  {
+   "note": "那我很高興他說出來；好的團隊有新資訊時應該能調整計畫。"
+  },
+  {
+   "segments": [
+    {
+     "text": "How does this relate to being a pilot?",
+     "start": 116.438,
+     "end": 117.987
+    }
+   ]
+  },
+  {
+   "note": "追問：這跟當飛行員有什麼關係？"
+  },
+  {
+   "segments": [
+    {
+     "text": "In the cockpit, the first officer should speak up about concerns,",
+     "start": 118.35,
+     "end": 121.65
+    },
+    {
+     "text": "and the captain should listen,",
+     "start": 121.688,
+     "end": 122.938
+    },
+    {
+     "text": "but in the end the crew must act on one plan.",
+     "start": 123.013,
+     "end": 125.438
+    }
+   ]
+  },
+  {
+   "note": "駕駛艙裡副駕駛應提出疑慮、機長要傾聽，但最後機組要照同一個計畫行動。"
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "id": "gd-03-chunks-disagree-to-steering",
+ "title": "團體討論 3｜Chunk 庫 B：委婉反對・強勢者・安靜者・拉回主題",
+ "category": "interview",
+ "voice": "en-US-BrianNeural",
+ "duration": 46.776,
+ "updated": "2026-12-03T23:31:34",
+ "version": 1796311894,
+ "text": "# 5. 委婉反對（Polite disagreement）\nI see your point, / but my concern is that the boat might not survive the waves.\n> ★ 我懂你的意思，但我擔心的是……\nThat makes sense. / Have we considered Mia's injured leg?\n> ★ 有道理。我們有考慮過……嗎？\nI'm not sure that's the safest option, / because the rocks are slippery.\n> 我不確定那是最安全的選擇，因為……\nI'd see it slightly differently.\n> 我的看法有點不同。\nWhat would happen / if the boat breaks halfway?\n> 如果……會怎樣？（用問題代替反對）\n# 6. 處理強勢的人（Handling a dominant member）\nThanks, Leo, that's really helpful. / Let's hear from others as well.\n> ★ 謝謝 Leo，很有幫助。也聽聽其他人的想法。\nGood point. / Can we park that for a moment / and come back to it?\n> ★ 好觀點，我們先放著，等下再回來。\nI think we've got your idea clearly. / What do the rest of you think?\n> 你的想法很清楚了，其他人覺得呢？\nLet's make sure everyone gets a chance to speak.\n> 確保每個人都有機會說話。\n# 7. 邀請安靜的人（Including a quiet member）\nMia, we haven't heard from you yet. / What do you think?\n> ★ Mia，還沒聽到你的想法，你覺得呢？\nMia, which option would you choose?\n> ★ Mia，你會選哪一個？（給選項比較好回答）\nDo you have any concerns about this plan?\n> 你對這個計畫有任何顧慮嗎？\nWould you agree with that, / or see it differently?\n> 你同意嗎，還是有不同看法？\n# 8. 拉回主題（Steering back）\nThat's interesting, / but let's get back to the main question.\n> ★ 很有趣，不過我們回到主要問題。\nI think we're getting a bit off track.\n> ★ 我覺得我們有點偏題了。\nHow does that help us / with the storm tonight?\n> 這對今晚的暴風雨有什麼幫助？\nLet's focus on what we can control.\n> 先專注在我們能控制的事。\n",
+ "items": [
+  {
+   "title": "5. 委婉反對（Polite disagreement）"
+  },
+  {
+   "segments": [
+    {
+     "text": "I see your point,",
+     "start": 0.1,
+     "end": 1.062
+    },
+    {
+     "text": "but my concern is that the boat might not survive the waves.",
+     "start": 1.087,
+     "end": 3.888
+    }
+   ]
+  },
+  {
+   "note": "★ 我懂你的意思，但我擔心的是……"
+  },
+  {
+   "segments": [
+    {
+     "text": "That makes sense.",
+     "start": 4.25,
+     "end": 5.025
+    },
+    {
+     "text": "Have we considered Mia's injured leg?",
+     "start": 5.388,
+     "end": 7.0
+    }
+   ]
+  },
+  {
+   "note": "★ 有道理。我們有考慮過……嗎？"
+  },
+  {
+   "segments": [
+    {
+     "text": "I'm not sure that's the safest option,",
+     "start": 7.362,
+     "end": 9.238
+    },
+    {
+     "text": "because the rocks are slippery.",
+     "start": 9.262,
+     "end": 10.662
+    }
+   ]
+  },
+  {
+   "note": "我不確定那是最安全的選擇，因為……"
+  },
+  {
+   "segments": [
+    {
+     "text": "I'd see it slightly differently.",
+     "start": 11.025,
+     "end": 12.425
+    }
+   ]
+  },
+  {
+   "note": "我的看法有點不同。"
+  },
+  {
+   "segments": [
+    {
+     "text": "What would happen",
+     "start": 12.787,
+     "end": 13.475
+    },
+    {
+     "text": "if the boat breaks halfway?",
+     "start": 13.488,
+     "end": 14.688
+    }
+   ]
+  },
+  {
+   "note": "如果……會怎樣？（用問題代替反對）"
+  },
+  {
+   "title": "6. 處理強勢的人（Handling a dominant member）"
+  },
+  {
+   "segments": [
+    {
+     "text": "Thanks, Leo, that's really helpful.",
+     "start": 15.05,
+     "end": 16.825
+    },
+    {
+     "text": "Let's hear from others as well.",
+     "start": 17.188,
+     "end": 18.525
+    }
+   ]
+  },
+  {
+   "note": "★ 謝謝 Leo，很有幫助。也聽聽其他人的想法。"
+  },
+  {
+   "segments": [
+    {
+     "text": "Good point.",
+     "start": 18.887,
+     "end": 19.475
+    },
+    {
+     "text": "Can we park that for a moment",
+     "start": 19.837,
+     "end": 21.125
+    },
+    {
+     "text": "and come back to it?",
+     "start": 21.137,
+     "end": 21.9
+    }
+   ]
+  },
+  {
+   "note": "★ 好觀點，我們先放著，等下再回來。"
+  },
+  {
+   "segments": [
+    {
+     "text": "I think we've got your idea clearly.",
+     "start": 22.262,
+     "end": 24.0
+    },
+    {
+     "text": "What do the rest of you think?",
+     "start": 24.363,
+     "end": 25.425
+    }
+   ]
+  },
+  {
+   "note": "你的想法很清楚了，其他人覺得呢？"
+  },
+  {
+   "segments": [
+    {
+     "text": "Let's make sure everyone gets a chance to speak.",
+     "start": 25.788,
+     "end": 27.988
+    }
+   ]
+  },
+  {
+   "note": "確保每個人都有機會說話。"
+  },
+  {
+   "title": "7. 邀請安靜的人（Including a quiet member）"
+  },
+  {
+   "segments": [
+    {
+     "text": "Mia, we haven't heard from you yet.",
+     "start": 28.35,
+     "end": 29.85
+    },
+    {
+     "text": "What do you think?",
+     "start": 30.212,
+     "end": 30.887
+    }
+   ]
+  },
+  {
+   "note": "★ Mia，還沒聽到你的想法，你覺得呢？"
+  },
+  {
+   "segments": [
+    {
+     "text": "Mia, which option would you choose?",
+     "start": 31.25,
+     "end": 32.85
+    }
+   ]
+  },
+  {
+   "note": "★ Mia，你會選哪一個？（給選項比較好回答）"
+  },
+  {
+   "segments": [
+    {
+     "text": "Do you have any concerns about this plan?",
+     "start": 33.212,
+     "end": 35.025
+    }
+   ]
+  },
+  {
+   "note": "你對這個計畫有任何顧慮嗎？"
+  },
+  {
+   "segments": [
+    {
+     "text": "Would you agree with that,",
+     "start": 35.388,
+     "end": 36.35
+    },
+    {
+     "text": "or see it differently?",
+     "start": 36.425,
+     "end": 37.375
+    }
+   ]
+  },
+  {
+   "note": "你同意嗎，還是有不同看法？"
+  },
+  {
+   "title": "8. 拉回主題（Steering back）"
+  },
+  {
+   "segments": [
+    {
+     "text": "That's interesting,",
+     "start": 37.737,
+     "end": 38.562
+    },
+    {
+     "text": "but let's get back to the main question.",
+     "start": 38.587,
+     "end": 40.362
+    }
+   ]
+  },
+  {
+   "note": "★ 很有趣，不過我們回到主要問題。"
+  },
+  {
+   "segments": [
+    {
+     "text": "I think we're getting a bit off track.",
+     "start": 40.725,
+     "end": 42.2
+    }
+   ]
+  },
+  {
+   "note": "★ 我覺得我們有點偏題了。"
+  },
+  {
+   "segments": [
+    {
+     "text": "How does that help us",
+     "start": 42.562,
+     "end": 43.3
+    },
+    {
+     "text": "with the storm tonight?",
+     "start": 43.312,
+     "end": 44.2
+    }
+   ]
+  },
+  {
+   "note": "這對今晚的暴風雨有什麼幫助？"
+  },
+  {
+   "segments": [
+    {
+     "text": "Let's focus on what we can control.",
+     "start": 44.562,
+     "end": 46.4
+    }
+   ]
+  },
+  {
+   "note": "先專注在我們能控制的事。"
+  }
+ ]
+}

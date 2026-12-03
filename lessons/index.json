@@ -1,5 +1,61 @@
 [
  {
+  "id": "gd-01-core-8",
+  "title": "團體討論 1｜帶頭者核心 8 句",
+  "category": "interview",
+  "voice": "en-US-BrianNeural",
+  "duration": 28.68,
+  "updated": "2026-12-03T23:31:58"
+ },
+ {
+  "id": "gd-02-chunks-opening-to-building",
+  "title": "團體討論 2｜Chunk 庫 A：開場・時間・提議・接話",
+  "category": "interview",
+  "voice": "en-US-BrianNeural",
+  "duration": 69.336,
+  "updated": "2026-12-03T23:31:49"
+ },
+ {
+  "id": "gd-03-chunks-disagree-to-steering",
+  "title": "團體討論 3｜Chunk 庫 B：委婉反對・強勢者・安靜者・拉回主題",
+  "category": "interview",
+  "voice": "en-US-BrianNeural",
+  "duration": 46.776,
+  "updated": "2026-12-03T23:31:34"
+ },
+ {
+  "id": "gd-04-chunks-time-to-summary",
+  "title": "團體討論 4｜Chunk 庫 C：報時・共識・總結",
+  "category": "interview",
+  "voice": "en-US-BrianNeural",
+  "duration": 41.088,
+  "updated": "2026-12-03T23:31:26"
+ },
+ {
+  "id": "gd-05-decide-one-thing-first",
+  "title": "團體討論 5｜整理版：先決定一件事再排序",
+  "category": "interview",
+  "voice": "en-US-BrianNeural",
+  "duration": 54.192,
+  "updated": "2026-12-03T23:31:16"
+ },
+ {
+  "id": "gd-06-qa-your-role",
+  "title": "團體討論 6｜QA：What was your role?",
+  "category": "interview",
+  "voice": "en-US-BrianNeural",
+  "duration": 36.816,
+  "updated": "2026-12-03T23:31:06"
+ },
+ {
+  "id": "gd-07-qa-member-refuses",
+  "title": "團體討論 7｜QA：有人拒絕配合（5 步驟＋cockpit 結尾）",
+  "category": "interview",
+  "voice": "en-US-BrianNeural",
+  "duration": 125.808,
+  "updated": "2026-12-03T23:30:58"
+ },
+ {
   "id": "do-you-agree-or-disagree-with-the-following-statem-2",
   "title": "Do you agree or disagree with the following statement? Working in a group is more effective than working alone. Support your opinion with specific reasons and examples.",
   "voice": "en-US-BrianNeural",

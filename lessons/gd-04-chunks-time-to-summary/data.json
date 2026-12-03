@@ -1,0 +1,227 @@
+{
+ "id": "gd-04-chunks-time-to-summary",
+ "title": "團體討論 4｜Chunk 庫 C：報時・共識・總結",
+ "category": "interview",
+ "voice": "en-US-BrianNeural",
+ "duration": 41.088,
+ "updated": "2026-12-03T23:31:26",
+ "version": 1796311886,
+ "text": "# 9. 報時（Time checks）\nJust a quick time check: / we have about five minutes left.\n> ★ 快速報時：剩大約五分鐘。\nWe still have two tasks to cover, / so shall we move on?\n> ★ 還有兩題，我們往下好嗎？\nLet's try to wrap this point up in a minute.\n> 這點一分鐘內收尾。\n# 10. 推向共識（Driving to a decision）\nIt sounds like most of us agree on shelter first. / Is everyone okay with that?\n> ★ 聽起來多數人同意……，大家 OK 嗎？\nSince time is limited, / shall we go with shelter for now / and review it later?\n> ★ 時間有限，先決定……之後再檢討？\nCan we at least agree on staying together?\n> 至少我們能同意……嗎？（例：大家不分開）\nLet's take a quick vote.\n> 我們快速投個票。\nIf no one strongly objects, / let's go with shelter first.\n> 如果沒人強烈反對，就選……\n# 11. 總結與報告（Summarizing & presenting）\nSo to sum up, / we've agreed to build a shelter before the storm.\n> ★ 總結一下，我們同意……\nOur top priority is shelter, / followed by water and food.\n> ★ 第一優先是……，其次是……\nWe chose waiting for rescue over fixing the boat, / because Mia can't safely travel.\n> 我們選……而不是……，因為……\nWho would like to present our conclusion?\n> 誰想報告我們的結論？\nOverall, / our plan balances safety and survival.\n> 整體而言，我們的計畫兼顧安全與生存。\n",
+ "items": [
+  {
+   "title": "9. 報時（Time checks）"
+  },
+  {
+   "segments": [
+    {
+     "text": "Just a quick time check:",
+     "start": 0.1,
+     "end": 1.238
+    },
+    {
+     "text": "we have about five minutes left.",
+     "start": 1.337,
+     "end": 2.837
+    }
+   ]
+  },
+  {
+   "note": "★ 快速報時：剩大約五分鐘。"
+  },
+  {
+   "segments": [
+    {
+     "text": "We still have two tasks to cover,",
+     "start": 3.2,
+     "end": 4.862
+    },
+    {
+     "text": "so shall we move on?",
+     "start": 4.888,
+     "end": 6.088
+    }
+   ]
+  },
+  {
+   "note": "★ 還有兩題，我們往下好嗎？"
+  },
+  {
+   "segments": [
+    {
+     "text": "Let's try to wrap this point up in a minute.",
+     "start": 6.45,
+     "end": 8.387
+    }
+   ]
+  },
+  {
+   "note": "這點一分鐘內收尾。"
+  },
+  {
+   "title": "10. 推向共識（Driving to a decision）"
+  },
+  {
+   "segments": [
+    {
+     "text": "It sounds like most of us agree on shelter first.",
+     "start": 8.75,
+     "end": 11.113
+    },
+    {
+     "text": "Is everyone okay with that?",
+     "start": 11.475,
+     "end": 12.725
+    }
+   ]
+  },
+  {
+   "note": "★ 聽起來多數人同意……，大家 OK 嗎？"
+  },
+  {
+   "segments": [
+    {
+     "text": "Since time is limited,",
+     "start": 13.088,
+     "end": 14.25
+    },
+    {
+     "text": "shall we go with shelter for now",
+     "start": 14.275,
+     "end": 15.812
+    },
+    {
+     "text": "and review it later?",
+     "start": 15.838,
+     "end": 16.738
+    }
+   ]
+  },
+  {
+   "note": "★ 時間有限，先決定……之後再檢討？"
+  },
+  {
+   "segments": [
+    {
+     "text": "Can we at least agree on staying together?",
+     "start": 17.1,
+     "end": 19.05
+    }
+   ]
+  },
+  {
+   "note": "至少我們能同意……嗎？（例：大家不分開）"
+  },
+  {
+   "segments": [
+    {
+     "text": "Let's take a quick vote.",
+     "start": 19.413,
+     "end": 20.425
+    }
+   ]
+  },
+  {
+   "note": "我們快速投個票。"
+  },
+  {
+   "segments": [
+    {
+     "text": "If no one strongly objects,",
+     "start": 20.788,
+     "end": 22.413
+    },
+    {
+     "text": "let's go with shelter first.",
+     "start": 22.438,
+     "end": 23.75
+    }
+   ]
+  },
+  {
+   "note": "如果沒人強烈反對，就選……"
+  },
+  {
+   "title": "11. 總結與報告（Summarizing & presenting）"
+  },
+  {
+   "segments": [
+    {
+     "text": "So to sum up,",
+     "start": 24.113,
+     "end": 24.837
+    },
+    {
+     "text": "we've agreed to build a shelter before the storm.",
+     "start": 24.875,
+     "end": 26.913
+    }
+   ]
+  },
+  {
+   "note": "★ 總結一下，我們同意……"
+  },
+  {
+   "segments": [
+    {
+     "text": "Our top priority is shelter,",
+     "start": 27.275,
+     "end": 28.988
+    },
+    {
+     "text": "followed by water and food.",
+     "start": 29.038,
+     "end": 30.6
+    }
+   ]
+  },
+  {
+   "note": "★ 第一優先是……，其次是……"
+  },
+  {
+   "segments": [
+    {
+     "text": "We chose waiting for rescue over fixing the boat,",
+     "start": 30.962,
+     "end": 33.475
+    },
+    {
+     "text": "because Mia can't safely travel.",
+     "start": 33.513,
+     "end": 35.438
+    }
+   ]
+  },
+  {
+   "note": "我們選……而不是……，因為……"
+  },
+  {
+   "segments": [
+    {
+     "text": "Who would like to present our conclusion?",
+     "start": 35.8,
+     "end": 37.312
+    }
+   ]
+  },
+  {
+   "note": "誰想報告我們的結論？"
+  },
+  {
+   "segments": [
+    {
+     "text": "Overall,",
+     "start": 37.675,
+     "end": 38.288
+    },
+    {
+     "text": "our plan balances safety and survival.",
+     "start": 38.438,
+     "end": 40.712
+    }
+   ]
+  },
+  {
+   "note": "整體而言，我們的計畫兼顧安全與生存。"
+  }
+ ]
+}

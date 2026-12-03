@@ -13,31 +13,60 @@
     <a id="admin-link" class="btn primary" href="admin.html" hidden>＋ 新增課程</a>
   </nav>
   <h1>課程</h1>
+  <div class="tabs" id="tabs" role="tablist"></div>
   <ul id="list" class="lesson-list"></ul>
   <p id="empty" class="muted" hidden>還沒有任何課程。</p>
 </div>
+<script src="categories.js"></script>
 <script>
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
-fetch('api/voices').then(r => { if (r.ok) document.getElementById('admin-link').hidden = false; }).catch(() => {});
+const adminLink = document.getElementById('admin-link');
+fetch('api/voices').then(r => { if (r.ok) adminLink.hidden = false; }).catch(() => {});
 
+let current = new URLSearchParams(location.search).get('cat');
+if (!CATEGORIES.some(c => c.id === current)) {
+  try { current = localStorage.getItem('category'); } catch (e) {}
+  if (!CATEGORIES.some(c => c.id === current)) current = DEFAULT_CATEGORY;
+}
+
+let lessons = [];
 fetch('lessons/index.json', { cache: 'no-store' })
   .then(r => r.ok ? r.json() : [])
   .catch(() => [])
-  .then(lessons => {
-    document.getElementById('empty').hidden = lessons.length > 0;
-    const ul = document.getElementById('list');
-    for (const l of lessons) {
-      const li = document.createElement('li');
-      const a = document.createElement('a');
-      a.href = `lesson.html?id=${encodeURIComponent(l.id)}`;
-      a.innerHTML = `<div class="title"></div><div class="meta"></div>`;
-      a.querySelector('.title').textContent = l.title;
-      a.querySelector('.meta').textContent = `${fmt(l.duration)} · ${l.updated.slice(0, 10)}`;
-      li.append(a);
-      ul.append(li);
-    }
-  });
+  .then(all => { lessons = all; show(current); });
+
+function show(cat) {
+  current = cat;
+  try { localStorage.setItem('category', cat); } catch (e) {}
+  history.replaceState(null, '', `?cat=${cat}`);
+  adminLink.href = `admin.html?cat=${cat}`;
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = '';
+  for (const c of CATEGORIES) {
+    const b = document.createElement('button');
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', c.id === cat);
+    b.classList.toggle('on', c.id === cat);
+    b.textContent = `${c.name}（${lessons.filter(l => categoryOf(l) === c.id).length}）`;
+    b.onclick = () => show(c.id);
+    tabs.append(b);
+  }
+  const shown = lessons.filter(l => categoryOf(l) === cat);
+  document.getElementById('empty').hidden = shown.length > 0;
+  const ul = document.getElementById('list');
+  ul.innerHTML = '';
+  for (const l of shown) {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = `lesson.html?id=${encodeURIComponent(l.id)}`;
+    a.innerHTML = `<div class="title"></div><div class="meta"></div>`;
+    a.querySelector('.title').textContent = l.title;
+    a.querySelector('.meta').textContent = `${fmt(l.duration)} · ${l.updated.slice(0, 10)}`;
+    li.append(a);
+    ul.append(li);
+  }
+}
 </script>
 </body>
 </html>

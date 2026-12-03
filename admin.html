@@ -22,6 +22,9 @@
       <label for="title">標題</label>
       <input type="text" id="title" placeholder="A Very Strange Woman Ep01" required>
 
+      <label>分類</label>
+      <div class="voices" id="categories"></div>
+
       <label>聲音</label>
       <div class="voices" id="voices"></div>
 
@@ -29,7 +32,8 @@
       <textarea id="text" required placeholder="# Part 1&#10;Brad and Ryan were just about / to start their dinner of beef noodles.&#10;&quot;She's kind of cute,&quot; Brad said, / glancing at a woman / sitting alone at another table."></textarea>
       <p class="muted" style="font-size:14px;margin:6px 0 0">
         每一行是一個段落；用 <code>/</code> 標出斷句，使用者點哪一段就只播那一段（同一行會一起唸，語調連貫）。<br>
-        用 <code># </code> 開頭的行是小標題，只顯示、不會唸出來。
+        用 <code># </code> 開頭的行是小標題，只顯示、不會唸出來。<br>
+        用 <code>&gt; </code> 開頭的行是中文註解，顯示在上一句下面，不會唸出來。
       </p>
 
       <div class="form-actions">
@@ -42,9 +46,15 @@
     <ul id="list" class="lesson-list"></ul>
   </div>
 </div>
+<script src="categories.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const editId = new URLSearchParams(location.search).get('id');
+const params = new URLSearchParams(location.search);
+const editId = params.get('id');
+const startCat = CATEGORIES.some(c => c.id === params.get('cat')) ? params.get('cat') : DEFAULT_CATEGORY;
+$('categories').innerHTML = CATEGORIES.map(c =>
+  `<label><input type="radio" name="category" value="${c.id}" ${c.id === startCat ? 'checked' : ''}> ${c.name}</label>`).join('');
+const catName = id => (CATEGORIES.find(c => c.id === id) || CATEGORIES[0]).name;
 
 fetch('api/voices')
   .then(r => { if (!r.ok) throw new Error(); return r.json(); })
@@ -64,6 +74,8 @@ function loadLesson(id) {
     $('text').value = d.text;
     const radio = document.querySelector(`input[name=voice][value="${d.voice}"]`);
     if (radio) radio.checked = true;
+    const catRadio = document.querySelector(`input[name=category][value="${categoryOf(d)}"]`);
+    if (catRadio) catRadio.checked = true;
     $('submit').textContent = '重新產生語音';
   });
 }
@@ -82,7 +94,7 @@ function loadList() {
           <button class="del">刪除</button>
         </div>`;
       li.querySelector('.title').textContent = l.title;
-      li.querySelector('.meta').textContent = `${l.voice} · ${l.updated.replace('T', ' ')}`;
+      li.querySelector('.meta').textContent = `${catName(categoryOf(l))} · ${l.voice} · ${l.updated.replace('T', ' ')}`;
       const del = li.querySelector('.del');
       // two-step delete: first click arms, second click confirms
       del.onclick = () => {
@@ -111,6 +123,7 @@ $('form').onsubmit = async e => {
         title: $('title').value,
         text: $('text').value,
         voice: document.querySelector('input[name=voice]:checked').value,
+        category: document.querySelector('input[name=category]:checked').value,
       }),
     });
     const res = await r.json();

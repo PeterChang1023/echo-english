@@ -9,7 +9,7 @@
 <body>
 <div class="wrap">
   <nav class="topnav">
-    <a href="./">← 所有課程</a>
+    <a id="back" href="./">← 所有課程</a>
     <a id="edit-link" href="#" hidden>編輯</a>
   </nav>
   <h1 id="title"></h1>
@@ -31,6 +31,7 @@
   <article class="reader" id="reader"></article>
   <audio id="audio" preload="auto"></audio>
 </div>
+<script src="categories.js"></script>
 <script>
 const SPEEDS = [1, 0.75, 0.5];
 const LOOP_PAUSE_MS = 600;   // breathing room before a looped phrase repeats
@@ -61,6 +62,7 @@ fetch('api/voices').then(r => {
 function render(data) {
   document.title = data.title;
   $('title').textContent = data.title;
+  $('back').href = `./?cat=${categoryOf(data)}`;
   audio.src = `lessons/${encodeURIComponent(id)}/audio.m4a?v=${data.version}`;
   const reader = $('reader');
   for (const item of data.items) {
@@ -68,6 +70,13 @@ function render(data) {
       const h = document.createElement('h2');
       h.textContent = item.title;
       reader.append(h);
+      continue;
+    }
+    if (item.note !== undefined) {
+      const n = document.createElement('p');
+      n.className = 'note';
+      n.textContent = item.note;
+      reader.append(n);
       continue;
     }
     const p = document.createElement('p');
