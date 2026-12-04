@@ -70,6 +70,10 @@
         <button data-v="all">全部</button>
       </div>
       <label class="weak-only"><input type="checkbox" id="weak-only"> 只練「需加強」</label>
+      <div class="seg-group" id="rec" data-key="rec">
+        <span class="seg-label">跟讀時自動錄音</span>
+        <button data-v="0">關</button><button data-v="1" title="每次「換你說」時錄下你的聲音，之後可按 A/B 比對">開</button>
+      </div>
     </div>
   </div>
 
@@ -87,7 +91,7 @@ const GAP_BASE = 1.2;
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
-const settings = Object.assign({ mode: '1', reps: '1', ratio: '1.4', rate: '1', breath: '0.5', q: 'all', weakOnly: false }, load(SETTINGS_KEY, {}));
+const settings = Object.assign({ mode: '1', reps: '1', ratio: '1.4', rate: '1', breath: '0.5', rec: '0', q: 'all', weakOnly: false }, load(SETTINGS_KEY, {}));
 const mastery = load(MASTERY_KEY, {});
 
 let data = null;
@@ -141,6 +145,7 @@ function setupGroup(g) {
     if (key === 'q') rebuild();
     if (key === 'mode') applyMode();
     if (key === 'rate') for (const a of audios.values()) a.playbackRate = +settings.rate;
+    if (key === 'rec' && settings.rec === '1') getMic().catch(micDenied);
   });
   sync();
 }
@@ -179,6 +184,11 @@ function makeCard(it, i) {
   c.innerHTML = `
     <div class="card-head">
       <button class="play-one" title="播放這句">▶</button>
+      <span class="rec-tools">
+        <button class="rec-btn" title="錄下自己講這句（再按一次停止）">🎙 錄音</button>
+        <button class="mine-btn" title="播放我的錄音" disabled>▶ 我的</button>
+        <button class="ab-btn" title="先播原音，再播我的錄音" disabled>A/B 比對</button>
+      </span>
       <span class="src"></span>
       <span class="mastery">
         <button data-m="weak" title="標記為需加強">需加強</button>
@@ -196,8 +206,12 @@ function makeCard(it, i) {
   c.querySelector('.cue-zh').textContent = it.cueZh || it.zh || '';
   for (const k of it.cueKeywords || []) c.querySelector('.cue-keys').append(Object.assign(document.createElement('span'), { className: 'key', textContent: k }));
   paintMastery(c, it.id);
+  paintRec(it.id, c);
 
   c.querySelector('.play-one').onclick = () => select(i, true);
+  c.querySelector('.rec-btn').onclick = () => manualRecord(i);
+  c.querySelector('.mine-btn').onclick = () => { stopFlow(); playMine(it.id, {}); };
+  c.querySelector('.ab-btn').onclick = () => { stopFlow(); abCompare(it); };
   c.querySelector('.en').onclick = () => { if (settings.mode === '2') c.classList.toggle('peek'); };
   c.querySelector('.reveal').onclick = () => c.classList.toggle('peek');
   c.querySelector('.mastery').onclick = e => {
@@ -318,7 +332,111 @@ async function playItem(it, token) {
   }
 }
 
-function stopAudio() { playSeq++; if (playing) { playing.pause(); playing = null; } }
+function stopAudio() {
+  playSeq++;
+  if (playing) { playing.pause(); playing = null; }
+  if (mineAudio) { mineAudio.pause(); mineAudio = null; }
+}
+
+// ---------- recording (phase 2) ----------
+const recordings = new Map();   // item id -> blob URL of the latest take
+let micStream = null;
+let recorder = null, recFor = null;
+let mineAudio = null;
+
+async function getMic() {
+  if (!micStream) micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  return micStream;
+}
+
+function micDenied() {
+  settings.rec = '0';
+  save(SETTINGS_KEY, settings);
+  document.querySelectorAll('#rec button').forEach(b => b.classList.toggle('on', b.dataset.v === '0'));
+  setStatus('沒有麥克風權限：請在網址列左邊允許麥克風');
+}
+
+async function startRec(id) {
+  await stopRec();
+  const stream = await getMic();
+  const chunks = [];
+  const r = new MediaRecorder(stream, { mimeType: 'audio/webm;codecs=opus' });
+  r.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  r.done = new Promise(resolve => {
+    r.onstop = () => {
+      const old = recordings.get(id);
+      if (old) URL.revokeObjectURL(old);
+      recordings.set(id, URL.createObjectURL(new Blob(chunks, { type: 'audio/webm' })));
+      paintRec(id);
+      resolve();
+    };
+  });
+  recorder = r;
+  recFor = id;
+  r.start();
+  paintRec(id);
+}
+
+async function stopRec() {
+  const r = recorder;
+  if (!r) return;
+  const id = recFor;
+  recorder = null;
+  recFor = null;
+  if (r.state !== 'inactive') r.stop();
+  await r.done;
+  paintRec(id);
+}
+
+function paintRec(id, card) {
+  card = card || $('cards').querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+  if (!card) return;
+  const recBtn = card.querySelector('.rec-btn');
+  recBtn.textContent = recFor === id ? '■ 停止' : '🎙 錄音';
+  recBtn.classList.toggle('recording', recFor === id);
+  card.querySelector('.mine-btn').disabled = !recordings.has(id);
+  card.querySelector('.ab-btn').disabled = !recordings.has(id);
+}
+
+async function manualRecord(i) {
+  const it = shown[i];
+  if (recFor === it.id) { await stopRec(); setStatus('錄好了，可以按 A/B 比對'); return; }
+  stopFlow();
+  cur = i;
+  highlight();
+  try { await startRec(it.id); setStatus('錄音中…講完再按一次「■ 停止」'); }
+  catch (e) { micDenied(); }
+}
+
+async function playMine(id, token) {
+  const url = recordings.get(id);
+  if (!url) return;
+  stopAudio();
+  const me = playSeq;
+  const a = new Audio(url);
+  mineAudio = a;
+  await a.play();
+  await new Promise(resolve => {
+    const tick = () => {
+      if (token.cancelled || playSeq !== me || a.paused || a.ended) { a.pause(); resolve(); return; }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+async function abCompare(it) {
+  await stopRec();
+  const token = {};
+  setStatus('A：原音');
+  await playItem(it, token);
+  const me = playSeq;
+  await sleep(400, token);
+  if (playSeq !== me) return;
+  setStatus('B：你的錄音');
+  await playMine(it.id, token);
+  setStatus();
+}
 
 let actx = null;
 function beep() {
@@ -375,7 +493,7 @@ async function startFlow() {
           card.classList.remove('peek');
           setStatus([rep, '先自己講'].filter(Boolean).join(' · '));
           beep();
-          await countdown(gap, '看提示，換你先說', token);
+          await recDuring(it.id, () => countdown(gap, '看提示，換你先說', token));
           if (token.cancelled) break;
           setStatus([rep, '對答案'].filter(Boolean).join(' · '));
           card.classList.add('peek');
@@ -386,7 +504,7 @@ async function startFlow() {
           await playItem(it, token);
           if (token.cancelled) break;
           beep();
-          await countdown(gap, '換你說', token);
+          await recDuring(it.id, () => countdown(gap, '換你說', token));
         }
       }
       if (token.cancelled) break;
@@ -402,8 +520,17 @@ async function startFlow() {
   }
 }
 
+// Record the user's echo while `run` (a countdown) is going, when auto-record is on.
+async function recDuring(id, run) {
+  if (settings.rec !== '1') return run();
+  try { await startRec(id); } catch (e) { micDenied(); return run(); }
+  await run();
+  await stopRec();
+}
+
 function stopFlow() {
   if (flowToken) flowToken.cancelled = true;
+  if (recorder) stopRec();
   flowToken = null;
   stopAudio();
   $('flow').textContent = '▶ 開始連續跟讀';
