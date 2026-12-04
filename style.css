@@ -182,3 +182,4 @@ label.weak-only { display: flex; align-items: center; gap: 6px; margin: 0; font-
 .cards[data-mode="3"] .cue { display: block; }
 .cards[data-mode="3"] .en, .cards[data-mode="3"] .prosody, .cards[data-mode="3"] .zh { display: none; }
 .cards[data-mode="3"] .card.peek .en { display: block; margin-top: 6px; }
+.card .en .breath { color: var(--muted); opacity: .6; margin-right: .15em; }

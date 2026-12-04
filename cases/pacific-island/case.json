@@ -2,43 +2,66 @@
  "id": "pacific-island",
  "title": "Pacific Island Survival（荒島求生團體面試）",
  "voice": "en-US-BrianNeural",
- "updated": "2026-12-04T23:30:55",
- "audioVersion": 1796398255,
+ "updated": "2026-12-04T23:50:33",
+ "audioVersion": 1796399433,
  "spoken": [
-  "Since we only have 24 hours, our first step should be building a shelter instead of collecting wood.",
-  "The main reason is that we need to stay safe during the storm first, and we can worry about fire after the rain stops.",
-  "After the shelter, I think water comes next, because we can't last long without it.",
-  "Food is less urgent for now, since we still have enough for two days.",
+  "Since we only have 24 hours, / our first step should be building a shelter instead of collecting wood.",
+  "The main reason is that we need to stay safe during the storm first, / and we can worry about fire after the rain stops.",
+  "After the shelter, / I think water comes next, / because we can't last long without it.",
+  "Food is less urgent for now, / since we still have enough for two days.",
   "Let's not eat any wild fruit until we're sure it's safe.",
-  "Instead of giving everyone the exact same amount, we should share based on each person's job.",
-  "For example, the people who walk 2 kilometers to get water will burn more energy, so they need a bit more food, while our injured teammate rests at camp.",
-  "Our injured teammate should get the driest spot in the shelter and enough water to stay strong.",
-  "Let's eat a little less each day, so the food lasts until rescue comes.",
-  "Two of us can go for water together, while one person builds the shelter and looks after our injured teammate.",
-  "We should keep all the materials in one place, so everyone knows what we have.",
-  "Looking at the risks, I think it's much safer to stay and wait rather than take the old boat out.",
-  "If the boat breaks in big waves, we have very little chance of surviving, especially since one of us has a bad leg injury.",
-  "Rescue may come in 5 to 7 days, so waiting gives us a better chance.",
-  "The good thing about waiting is that our injured teammate doesn't have to move.",
-  "But we can still fix the boat slowly, as a backup plan.",
-  "First, I'd listen to why they disagree instead of pushing them to follow us. Everyone is stressed right now, so that's understandable.",
-  "Then, I'd suggest a middle ground: let's stick together for the first 5 days, and if help still doesn't come, we can look at the boat plan again.",
-  "I'd remind them that we all want the same thing: to get home safely.",
-  "I'd also give them a clear job, like repairing the boat, so they still feel part of the team.",
-  "If the person who refuses is our injured teammate, I'd first make sure they feel safe, because they might be scared of being left behind.",
-  "I'd explain that moving too much could make their leg worse, and then we'd all have to slow down.",
-  "Instead of asking them to do nothing, I'd give them a job they can do sitting down, like watching the fire or keeping track of the food.",
-  "We would never leave them behind, and I'd tell them that clearly.",
-  "If the person who refuses is one of the healthy members, I'd remind them that we need their energy to get water and build the shelter.",
-  "I'd explain that if they take the boat out alone and it breaks, we lose a strong teammate and our backup plan at the same time.",
-  "I'd suggest they lead the boat repair as our backup plan, so their idea still counts.",
-  "But I'd ask them not to go alone, because splitting up puts everyone at risk.",
-  "I really like your point about the storm, and I'd like to add that wet wood won't burn anyway.",
-  "Since we're short on time, can we agree on building the shelter first and move on to the next question?",
-  "That's a fair point. Can I add one thing?",
+  "I'd suggest we prioritize shelter, / because the storm is the most immediate threat.",
+  "Before we rank all five situations, / can we decide one thing first?",
+  "Situation 5 says we only have time to either build a shelter or collect dry wood, / not both.",
+  "Once we've made that choice, / ranking the rest will be much easier. / What do you all think?",
+  "Instead of giving everyone the exact same amount, / we should share based on each person's job.",
+  "For example, / the people who walk 2 kilometers to get water / will burn more energy, / so they need a bit more food, / while our injured teammate rests at camp.",
+  "Our injured teammate should get the driest spot in the shelter / and enough water to stay strong.",
+  "Let's eat a little less each day, / so the food lasts until rescue comes.",
+  "Two of us can go for water together, / while one person builds the shelter and looks after our injured teammate.",
+  "We should keep all the materials in one place, / so everyone knows what we have.",
+  "From a safety point of view, / we shouldn't split up.",
+  "What if two of us go together, / in daylight?",
+  "Looking at the risks, / I think it's much safer to stay and wait / rather than take the old boat out.",
+  "If the boat breaks in big waves, / we have very little chance of surviving, / especially since one of us has a bad leg injury.",
+  "Rescue may come in 5 to 7 days, / so waiting gives us a better chance.",
+  "The good thing about waiting is that / our injured teammate doesn't have to move.",
+  "But we can still fix the boat slowly, / as a backup plan.",
+  "I see your point, / but my concern is that the boat might not survive the waves.",
+  "One option could be fixing the boat, / but the risk is that it might sink.",
+  "What would happen if the boat breaks halfway?",
+  "We chose waiting for rescue over fixing the boat, / because Mia can't safely travel.",
+  "First, / I'd listen to why they disagree instead of pushing them to follow us. / Everyone is stressed right now, / so that's understandable.",
+  "Then, / I'd suggest a middle ground: / let's stick together for the first 5 days, / and if help still doesn't come, / we can look at the boat plan again.",
+  "I'd remind them that we all want the same thing: / to get home safely.",
+  "I'd also give them a clear job, / like repairing the boat, / so they still feel part of the team.",
+  "If the person who refuses is our injured teammate, / I'd first make sure they feel safe, / because they might be scared of being left behind.",
+  "I'd explain that moving too much could make their leg worse, / and then we'd all have to slow down.",
+  "Instead of asking them to do nothing, / I'd give them a job they can do sitting down, / like watching the fire or keeping track of the food.",
+  "We would never leave them behind, / and I'd tell them that clearly.",
+  "If the person who refuses is one of the healthy members, / I'd remind them that we need their energy / to get water and build the shelter.",
+  "I'd explain that if they take the boat out alone and it breaks, / we lose a strong teammate and our backup plan at the same time.",
+  "I'd suggest they lead the boat repair as our backup plan, / so their idea still counts.",
+  "But I'd ask them not to go alone, / because splitting up puts everyone at risk.",
+  "First, / I'd ask him why he disagrees. / He might have noticed a risk we missed.",
+  "Then I'd walk him through the pros and cons together, / based on facts, / not opinions.",
+  "I'd remind him that we all want the same thing: / to get everyone home safely.",
+  "If part of his idea makes sense, / I'd include it, / for example as a backup plan, / so he feels heard.",
+  "If he still disagrees, / I wouldn't force him to change his mind, / but I'd explain that in an emergency we need one unified plan, / and splitting up would put everyone at risk.",
+  "I think this is similar to the cockpit. / Everyone should feel free to speak up, / and the team should listen.",
+  "But once a decision is made, / the crew has to act on one plan together. / And if new information comes in, / we can always review it.",
+  "I really like your point about the storm, / and I'd like to add that wet wood won't burn anyway.",
+  "Since we're short on time, / can we agree on building the shelter first / and move on to the next question?",
+  "That's a fair point. / Can I add one thing?",
   "Sorry, please go ahead.",
-  "Just to check, are we all okay with this before we move on?",
-  "Ken, you mentioned the water earlier. Could you say a bit more?"
+  "Just to check, / are we all okay with this before we move on?",
+  "Ken, / you mentioned the water earlier. / Could you say a bit more?",
+  "Shall we start by quickly going over the situation?",
+  "We have about 20 minutes, / so how about five minutes per task?",
+  "Building on what Ken said, / the storm has to come first.",
+  "Mia, / we haven't heard from you yet. / What do you think?",
+  "It sounds like most of us agree on shelter first. / Is everyone okay with that?",
+  "So to sum up, / we've agreed to build a shelter before the storm."
  ],
  "brief": {
   "background": "You are four strangers who survived a plane crash and found yourselves stranded on an island in the Pacific Ocean. Fortunately, all four of you survived, but you have limited supplies and no way to contact the outside world. According to the emergency information from the aircraft, a rescue team may arrive within 5 to 7 days, but there is no guarantee.",
@@ -97,10 +120,24 @@
     "first step",
     "instead of"
    ],
+   "parts": [
+    "Since we only have 24 hours,",
+    "our first step should be building a shelter instead of collecting wood."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
     "start": 0.1,
-    "end": 5.125
+    "end": 5.125,
+    "segments": [
+     [
+      0.1,
+      1.975
+     ],
+     [
+      1.988,
+      5.125
+     ]
+    ]
    }
   },
   {
@@ -118,10 +155,24 @@
     "the main reason is that",
     "and we can"
    ],
+   "parts": [
+    "The main reason is that we need to stay safe during the storm first,",
+    "and we can worry about fire after the rain stops."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
     "start": 5.487,
-    "end": 11.613
+    "end": 11.613,
+    "segments": [
+     [
+      5.487,
+      8.95
+     ],
+     [
+      9.05,
+      11.613
+     ]
+    ]
    }
   },
   {
@@ -138,10 +189,29 @@
     "after",
     "comes next, because"
    ],
+   "parts": [
+    "After the shelter,",
+    "I think water comes next,",
+    "because we can't last long without it."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
     "start": 11.975,
-    "end": 16.3
+    "end": 16.3,
+    "segments": [
+     [
+      11.975,
+      12.95
+     ],
+     [
+      12.988,
+      14.3
+     ],
+     [
+      14.375,
+      16.3
+     ]
+    ]
    }
   },
   {
@@ -159,10 +229,24 @@
     "less urgent for now",
     "since we still have"
    ],
+   "parts": [
+    "Food is less urgent for now,",
+    "since we still have enough for two days."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
     "start": 16.663,
-    "end": 19.962
+    "end": 19.962,
+    "segments": [
+     [
+      16.663,
+      18.125
+     ],
+     [
+      18.175,
+      19.962
+     ]
+    ]
    }
   },
   {
@@ -180,10 +264,19 @@
     "let's not",
     "until we're sure"
    ],
+   "parts": [
+    "Let's not eat any wild fruit until we're sure it's safe."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
     "start": 20.325,
-    "end": 23.012
+    "end": 23.012,
+    "segments": [
+     [
+      20.325,
+      23.012
+     ]
+    ]
    }
   },
   {
@@ -201,10 +294,24 @@
     "I'd suggest we prioritize",
     "the most immediate threat"
    ],
+   "parts": [
+    "I'd suggest we prioritize shelter,",
+    "because the storm is the most immediate threat."
+   ],
    "audio": {
-    "src": "lessons/gd-01-core-8/audio.m4a?v=1796312911",
-    "start": 6.537,
-    "end": 10.675
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 23.375,
+    "end": 27.512,
+    "segments": [
+     [
+      23.375,
+      25.413
+     ],
+     [
+      25.438,
+      27.512
+     ]
+    ]
    }
   },
   {
@@ -221,10 +328,24 @@
     "before we rank",
     "decide one thing first"
    ],
+   "parts": [
+    "Before we rank all five situations,",
+    "can we decide one thing first?"
+   ],
    "audio": {
-    "src": "lessons/gd-05-decide-one-thing-first/audio.m4a?v=1796312896",
-    "start": 0.1,
-    "end": 3.812
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 27.875,
+    "end": 31.587,
+    "segments": [
+     [
+      27.875,
+      30.038
+     ],
+     [
+      30.062,
+      31.587
+     ]
+    ]
    }
   },
   {
@@ -242,10 +363,24 @@
     "either … or …",
     "not both"
    ],
+   "parts": [
+    "Situation 5 says we only have time to either build a shelter or collect dry wood,",
+    "not both."
+   ],
    "audio": {
-    "src": "lessons/gd-05-decide-one-thing-first/audio.m4a?v=1796312896",
-    "start": 4.175,
-    "end": 9.525
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 31.95,
+    "end": 37.3,
+    "segments": [
+     [
+      31.95,
+      36.65
+     ],
+     [
+      36.7,
+      37.3
+     ]
+    ]
    }
   },
   {
@@ -264,10 +399,29 @@
     "once we've made that choice",
     "much easier"
    ],
+   "parts": [
+    "Once we've made that choice,",
+    "ranking the rest will be much easier.",
+    "What do you all think?"
+   ],
    "audio": {
-    "src": "lessons/gd-05-decide-one-thing-first/audio.m4a?v=1796312896",
-    "start": 9.887,
-    "end": 14.162
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 37.663,
+    "end": 41.938,
+    "segments": [
+     [
+      37.663,
+      39.0
+     ],
+     [
+      39.062,
+      40.8
+     ],
+     [
+      41.163,
+      41.938
+     ]
+    ]
    }
   },
   {
@@ -285,10 +439,24 @@
     "instead of",
     "share based on"
    ],
+   "parts": [
+    "Instead of giving everyone the exact same amount,",
+    "we should share based on each person's job."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 23.375,
-    "end": 27.875
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 42.3,
+    "end": 46.8,
+    "segments": [
+     [
+      42.3,
+      44.688
+     ],
+     [
+      44.712,
+      46.8
+     ]
+    ]
    }
   },
   {
@@ -308,10 +476,39 @@
     "burn more energy",
     "while"
    ],
+   "parts": [
+    "For example,",
+    "the people who walk 2 kilometers to get water",
+    "will burn more energy,",
+    "so they need a bit more food,",
+    "while our injured teammate rests at camp."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 28.238,
-    "end": 36.175
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 47.163,
+    "end": 55.1,
+    "segments": [
+     [
+      47.163,
+      47.9
+     ],
+     [
+      47.913,
+      50.413
+     ],
+     [
+      50.425,
+      51.6
+     ],
+     [
+      51.65,
+      52.975
+     ],
+     [
+      53.05,
+      55.1
+     ]
+    ]
    }
   },
   {
@@ -329,10 +526,24 @@
     "should get",
     "to stay"
    ],
+   "parts": [
+    "Our injured teammate should get the driest spot in the shelter",
+    "and enough water to stay strong."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 36.538,
-    "end": 41.15
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 55.462,
+    "end": 60.075,
+    "segments": [
+     [
+      55.462,
+      58.462
+     ],
+     [
+      58.475,
+      60.075
+     ]
+    ]
    }
   },
   {
@@ -350,10 +561,24 @@
     "a little less each day",
     "lasts until"
    ],
+   "parts": [
+    "Let's eat a little less each day,",
+    "so the food lasts until rescue comes."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 41.513,
-    "end": 45.138
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 60.438,
+    "end": 64.062,
+    "segments": [
+     [
+      60.438,
+      61.962
+     ],
+     [
+      62.013,
+      64.062
+     ]
+    ]
    }
   },
   {
@@ -371,10 +596,24 @@
     "two of us can",
     "while one person"
    ],
+   "parts": [
+    "Two of us can go for water together,",
+    "while one person builds the shelter and looks after our injured teammate."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 45.5,
-    "end": 50.75
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 64.425,
+    "end": 69.675,
+    "segments": [
+     [
+      64.425,
+      66.088
+     ],
+     [
+      66.125,
+      69.675
+     ]
+    ]
    }
   },
   {
@@ -391,10 +630,24 @@
     "keep … in one place",
     "so everyone knows"
    ],
+   "parts": [
+    "We should keep all the materials in one place,",
+    "so everyone knows what we have."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 51.112,
-    "end": 54.9
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 70.037,
+    "end": 73.825,
+    "segments": [
+     [
+      70.037,
+      72.338
+     ],
+     [
+      72.362,
+      73.825
+     ]
+    ]
    }
   },
   {
@@ -411,10 +664,24 @@
     "from a safety point of view",
     "split up"
    ],
+   "parts": [
+    "From a safety point of view,",
+    "we shouldn't split up."
+   ],
    "audio": {
-    "src": "lessons/gd-02-chunks-opening-to-building/audio.m4a?v=1796312909",
-    "start": 39.225,
-    "end": 41.375
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 74.188,
+    "end": 76.338,
+    "segments": [
+     [
+      74.188,
+      75.425
+     ],
+     [
+      75.475,
+      76.338
+     ]
+    ]
    }
   },
   {
@@ -431,10 +698,24 @@
     "what if",
     "in daylight"
    ],
+   "parts": [
+    "What if two of us go together,",
+    "in daylight?"
+   ],
    "audio": {
-    "src": "lessons/gd-02-chunks-opening-to-building/audio.m4a?v=1796312909",
-    "start": 41.737,
-    "end": 43.625
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 76.7,
+    "end": 78.588,
+    "segments": [
+     [
+      76.7,
+      77.975
+     ],
+     [
+      78.025,
+      78.588
+     ]
+    ]
    }
   },
   {
@@ -454,10 +735,29 @@
     "much safer to",
     "rather than"
    ],
+   "parts": [
+    "Looking at the risks,",
+    "I think it's much safer to stay and wait",
+    "rather than take the old boat out."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 55.263,
-    "end": 59.888
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 78.95,
+    "end": 83.575,
+    "segments": [
+     [
+      78.95,
+      79.85
+     ],
+     [
+      79.938,
+      81.938
+     ],
+     [
+      81.95,
+      83.575
+     ]
+    ]
    }
   },
   {
@@ -475,10 +775,29 @@
     "very little chance of",
     "especially since"
    ],
+   "parts": [
+    "If the boat breaks in big waves,",
+    "we have very little chance of surviving,",
+    "especially since one of us has a bad leg injury."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 60.25,
-    "end": 66.487
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 83.938,
+    "end": 90.175,
+    "segments": [
+     [
+      83.938,
+      85.575
+     ],
+     [
+      85.6,
+      87.625
+     ],
+     [
+      87.713,
+      90.175
+     ]
+    ]
    }
   },
   {
@@ -494,10 +813,24 @@
    "cueKeywords": [
     "so … gives us a better chance"
    ],
+   "parts": [
+    "Rescue may come in 5 to 7 days,",
+    "so waiting gives us a better chance."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 66.85,
-    "end": 70.562
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 90.537,
+    "end": 94.25,
+    "segments": [
+     [
+      90.537,
+      92.575
+     ],
+     [
+      92.638,
+      94.25
+     ]
+    ]
    }
   },
   {
@@ -514,10 +847,24 @@
    "cueKeywords": [
     "the good thing about … is that"
    ],
+   "parts": [
+    "The good thing about waiting is that",
+    "our injured teammate doesn't have to move."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 70.925,
-    "end": 74.338
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 94.612,
+    "end": 98.025,
+    "segments": [
+     [
+      94.612,
+      96.088
+     ],
+     [
+      96.1,
+      98.025
+     ]
+    ]
    }
   },
   {
@@ -535,10 +882,24 @@
     "but we can still",
     "as a backup plan"
    ],
+   "parts": [
+    "But we can still fix the boat slowly,",
+    "as a backup plan."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 74.7,
-    "end": 77.638
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 98.388,
+    "end": 101.325,
+    "segments": [
+     [
+      98.388,
+      100.312
+     ],
+     [
+      100.35,
+      101.325
+     ]
+    ]
    }
   },
   {
@@ -555,10 +916,24 @@
     "I see your point",
     "my concern is that"
    ],
+   "parts": [
+    "I see your point,",
+    "but my concern is that the boat might not survive the waves."
+   ],
    "audio": {
-    "src": "lessons/gd-01-core-8/audio.m4a?v=1796312911",
-    "start": 14.113,
-    "end": 17.9
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 101.688,
+    "end": 105.475,
+    "segments": [
+     [
+      101.688,
+      102.65
+     ],
+     [
+      102.675,
+      105.475
+     ]
+    ]
    }
   },
   {
@@ -576,10 +951,24 @@
     "one option could be",
     "the risk is that"
    ],
+   "parts": [
+    "One option could be fixing the boat,",
+    "but the risk is that it might sink."
+   ],
    "audio": {
-    "src": "lessons/gd-02-chunks-opening-to-building/audio.m4a?v=1796312909",
-    "start": 46.462,
-    "end": 49.85
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 105.838,
+    "end": 109.225,
+    "segments": [
+     [
+      105.838,
+      107.662
+     ],
+     [
+      107.7,
+      109.225
+     ]
+    ]
    }
   },
   {
@@ -595,10 +984,19 @@
    "cueKeywords": [
     "what would happen if"
    ],
+   "parts": [
+    "What would happen if the boat breaks halfway?"
+   ],
    "audio": {
-    "src": "lessons/gd-03-chunks-disagree-to-steering/audio.m4a?v=1796312900",
-    "start": 12.787,
-    "end": 14.688
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 109.588,
+    "end": 111.487,
+    "segments": [
+     [
+      109.588,
+      111.487
+     ]
+    ]
    }
   },
   {
@@ -617,10 +1015,24 @@
     "we chose … over …",
     "because"
    ],
+   "parts": [
+    "We chose waiting for rescue over fixing the boat,",
+    "because Mia can't safely travel."
+   ],
    "audio": {
-    "src": "lessons/gd-04-chunks-time-to-summary/audio.m4a?v=1796312898",
-    "start": 30.962,
-    "end": 35.438
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 111.85,
+    "end": 116.325,
+    "segments": [
+     [
+      111.85,
+      114.362
+     ],
+     [
+      114.4,
+      116.325
+     ]
+    ]
    }
   },
   {
@@ -639,10 +1051,34 @@
     "instead of",
     "that's understandable"
    ],
+   "parts": [
+    "First,",
+    "I'd listen to why they disagree instead of pushing them to follow us.",
+    "Everyone is stressed right now,",
+    "so that's understandable."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 78.0,
-    "end": 84.912
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 116.688,
+    "end": 123.6,
+    "segments": [
+     [
+      116.688,
+      117.15
+     ],
+     [
+      117.263,
+      120.525
+     ],
+     [
+      120.888,
+      122.412
+     ],
+     [
+      122.463,
+      123.6
+     ]
+    ]
    }
   },
   {
@@ -663,10 +1099,39 @@
     "stick together",
     "and if"
    ],
+   "parts": [
+    "Then,",
+    "I'd suggest a middle ground:",
+    "let's stick together for the first 5 days,",
+    "and if help still doesn't come,",
+    "we can look at the boat plan again."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 85.275,
-    "end": 92.325
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 123.963,
+    "end": 131.012,
+    "segments": [
+     [
+      123.963,
+      124.312
+     ],
+     [
+      124.425,
+      125.6
+     ],
+     [
+      125.888,
+      128.037
+     ],
+     [
+      128.075,
+      129.425
+     ],
+     [
+      129.525,
+      131.012
+     ]
+    ]
    }
   },
   {
@@ -683,10 +1148,24 @@
     "remind them",
     "the same thing"
    ],
+   "parts": [
+    "I'd remind them that we all want the same thing:",
+    "to get home safely."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 92.688,
-    "end": 95.888
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 131.375,
+    "end": 134.575,
+    "segments": [
+     [
+      131.375,
+      133.488
+     ],
+     [
+      133.537,
+      134.575
+     ]
+    ]
    }
   },
   {
@@ -704,10 +1183,29 @@
     "a clear job, like",
     "part of the team"
    ],
+   "parts": [
+    "I'd also give them a clear job,",
+    "like repairing the boat,",
+    "so they still feel part of the team."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 96.25,
-    "end": 100.638
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 134.938,
+    "end": 139.325,
+    "segments": [
+     [
+      134.938,
+      136.6
+     ],
+     [
+      136.688,
+      137.688
+     ],
+     [
+      137.75,
+      139.325
+     ]
+    ]
    }
   },
   {
@@ -726,10 +1224,29 @@
     "if the person who refuses is",
     "make sure they feel"
    ],
+   "parts": [
+    "If the person who refuses is our injured teammate,",
+    "I'd first make sure they feel safe,",
+    "because they might be scared of being left behind."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 101.0,
-    "end": 107.75
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 139.688,
+    "end": 146.438,
+    "segments": [
+     [
+      139.688,
+      142.338
+     ],
+     [
+      142.463,
+      144.1
+     ],
+     [
+      144.175,
+      146.438
+     ]
+    ]
    }
   },
   {
@@ -748,10 +1265,24 @@
     "I'd explain that",
     "and then"
    ],
+   "parts": [
+    "I'd explain that moving too much could make their leg worse,",
+    "and then we'd all have to slow down."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 108.112,
-    "end": 112.575
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 146.8,
+    "end": 151.262,
+    "segments": [
+     [
+      146.8,
+      149.6
+     ],
+     [
+      149.625,
+      151.262
+     ]
+    ]
    }
   },
   {
@@ -770,10 +1301,29 @@
     "instead of asking them to",
     "a job they can do"
    ],
+   "parts": [
+    "Instead of asking them to do nothing,",
+    "I'd give them a job they can do sitting down,",
+    "like watching the fire or keeping track of the food."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 112.938,
-    "end": 119.412
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 151.625,
+    "end": 158.1,
+    "segments": [
+     [
+      151.625,
+      153.387
+     ],
+     [
+      153.475,
+      155.387
+     ],
+     [
+      155.488,
+      158.1
+     ]
+    ]
    }
   },
   {
@@ -790,10 +1340,24 @@
    "cueKeywords": [
     "never leave them behind"
    ],
+   "parts": [
+    "We would never leave them behind,",
+    "and I'd tell them that clearly."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 119.775,
-    "end": 122.688
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 158.463,
+    "end": 161.375,
+    "segments": [
+     [
+      158.463,
+      160.0
+     ],
+     [
+      160.025,
+      161.375
+     ]
+    ]
    }
   },
   {
@@ -812,10 +1376,29 @@
     "if the person who refuses is",
     "remind them that we need"
    ],
+   "parts": [
+    "If the person who refuses is one of the healthy members,",
+    "I'd remind them that we need their energy",
+    "to get water and build the shelter."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 123.05,
-    "end": 129.338
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 161.738,
+    "end": 168.025,
+    "segments": [
+     [
+      161.738,
+      164.5
+     ],
+     [
+      164.525,
+      166.238
+     ],
+     [
+      166.25,
+      168.025
+     ]
+    ]
    }
   },
   {
@@ -835,10 +1418,24 @@
     "we lose … and …",
     "at the same time"
    ],
+   "parts": [
+    "I'd explain that if they take the boat out alone and it breaks,",
+    "we lose a strong teammate and our backup plan at the same time."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 129.7,
-    "end": 135.825
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 168.387,
+    "end": 174.512,
+    "segments": [
+     [
+      168.387,
+      171.35
+     ],
+     [
+      171.375,
+      174.512
+     ]
+    ]
    }
   },
   {
@@ -857,10 +1454,24 @@
     "suggest they lead",
     "their idea still counts"
    ],
+   "parts": [
+    "I'd suggest they lead the boat repair as our backup plan,",
+    "so their idea still counts."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 136.188,
-    "end": 140.475
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 174.875,
+    "end": 179.162,
+    "segments": [
+     [
+      174.875,
+      177.675
+     ],
+     [
+      177.713,
+      179.162
+     ]
+    ]
    }
   },
   {
@@ -879,10 +1490,24 @@
     "not to go alone",
     "puts everyone at risk"
    ],
+   "parts": [
+    "But I'd ask them not to go alone,",
+    "because splitting up puts everyone at risk."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 140.838,
-    "end": 144.338
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 179.525,
+    "end": 183.025,
+    "segments": [
+     [
+      179.525,
+      181.075
+     ],
+     [
+      181.113,
+      183.025
+     ]
+    ]
    }
   },
   {
@@ -900,10 +1525,29 @@
     "ask him why",
     "a risk we missed"
    ],
+   "parts": [
+    "First,",
+    "I'd ask him why he disagrees.",
+    "He might have noticed a risk we missed."
+   ],
    "audio": {
-    "src": "lessons/gd-07-qa-member-refuses/audio.m4a?v=1796312893",
-    "start": 25.95,
-    "end": 30.288
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 183.387,
+    "end": 187.725,
+    "segments": [
+     [
+      183.387,
+      183.863
+     ],
+     [
+      183.938,
+      185.512
+     ],
+     [
+      185.875,
+      187.725
+     ]
+    ]
    }
   },
   {
@@ -922,10 +1566,29 @@
     "walk him through",
     "based on facts"
    ],
+   "parts": [
+    "Then I'd walk him through the pros and cons together,",
+    "based on facts,",
+    "not opinions."
+   ],
    "audio": {
-    "src": "lessons/gd-07-qa-member-refuses/audio.m4a?v=1796312893",
-    "start": 30.65,
-    "end": 34.95
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 188.088,
+    "end": 192.387,
+    "segments": [
+     [
+      188.088,
+      190.45
+     ],
+     [
+      190.525,
+      191.537
+     ],
+     [
+      191.588,
+      192.387
+     ]
+    ]
    }
   },
   {
@@ -943,10 +1606,24 @@
     "remind him",
     "the same thing"
    ],
+   "parts": [
+    "I'd remind him that we all want the same thing:",
+    "to get everyone home safely."
+   ],
    "audio": {
-    "src": "lessons/gd-07-qa-member-refuses/audio.m4a?v=1796312893",
-    "start": 35.312,
-    "end": 38.925
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 192.75,
+    "end": 196.363,
+    "segments": [
+     [
+      192.75,
+      194.863
+     ],
+     [
+      194.912,
+      196.363
+     ]
+    ]
    }
   },
   {
@@ -965,10 +1642,34 @@
     "part of his idea",
     "feels heard"
    ],
+   "parts": [
+    "If part of his idea makes sense,",
+    "I'd include it,",
+    "for example as a backup plan,",
+    "so he feels heard."
+   ],
    "audio": {
-    "src": "lessons/gd-07-qa-member-refuses/audio.m4a?v=1796312893",
-    "start": 39.288,
-    "end": 44.688
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 196.725,
+    "end": 202.125,
+    "segments": [
+     [
+      196.725,
+      198.387
+     ],
+     [
+      198.488,
+      199.175
+     ],
+     [
+      199.213,
+      200.9
+     ],
+     [
+      201.0,
+      202.125
+     ]
+    ]
    }
   },
   {
@@ -987,10 +1688,34 @@
     "wouldn't force him",
     "one unified plan"
    ],
+   "parts": [
+    "If he still disagrees,",
+    "I wouldn't force him to change his mind,",
+    "but I'd explain that in an emergency we need one unified plan,",
+    "and splitting up would put everyone at risk."
+   ],
    "audio": {
-    "src": "lessons/gd-07-qa-member-refuses/audio.m4a?v=1796312893",
-    "start": 45.05,
-    "end": 53.85
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 202.488,
+    "end": 211.287,
+    "segments": [
+     [
+      202.488,
+      203.725
+     ],
+     [
+      203.762,
+      205.637
+     ],
+     [
+      205.662,
+      209.312
+     ],
+     [
+      209.4,
+      211.287
+     ]
+    ]
    }
   },
   {
@@ -1009,10 +1734,29 @@
     "similar to the cockpit",
     "speak up"
    ],
+   "parts": [
+    "I think this is similar to the cockpit.",
+    "Everyone should feel free to speak up,",
+    "and the team should listen."
+   ],
    "audio": {
-    "src": "lessons/gd-07-qa-member-refuses/audio.m4a?v=1796312893",
-    "start": 54.212,
-    "end": 59.05
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 211.756,
+    "end": 216.594,
+    "segments": [
+     [
+      211.756,
+      213.531
+     ],
+     [
+      213.893,
+      215.556
+     ],
+     [
+      215.606,
+      216.594
+     ]
+    ]
    }
   },
   {
@@ -1032,10 +1776,34 @@
     "once a decision is made",
     "act on one plan"
    ],
+   "parts": [
+    "But once a decision is made,",
+    "the crew has to act on one plan together.",
+    "And if new information comes in,",
+    "we can always review it."
+   ],
    "audio": {
-    "src": "lessons/gd-07-qa-member-refuses/audio.m4a?v=1796312893",
-    "start": 59.413,
-    "end": 66.062
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 216.956,
+    "end": 223.606,
+    "segments": [
+     [
+      216.956,
+      218.469
+     ],
+     [
+      218.506,
+      220.719
+     ],
+     [
+      221.081,
+      222.506
+     ],
+     [
+      222.531,
+      223.606
+     ]
+    ]
    }
   },
   {
@@ -1053,10 +1821,24 @@
     "your point about",
     "I'd like to add that"
    ],
+   "parts": [
+    "I really like your point about the storm,",
+    "and I'd like to add that wet wood won't burn anyway."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 144.7,
-    "end": 148.525
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 223.969,
+    "end": 227.793,
+    "segments": [
+     [
+      223.969,
+      225.668
+     ],
+     [
+      225.756,
+      227.793
+     ]
+    ]
    }
   },
   {
@@ -1076,10 +1858,29 @@
     "can we agree on",
     "move on to"
    ],
+   "parts": [
+    "Since we're short on time,",
+    "can we agree on building the shelter first",
+    "and move on to the next question?"
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 148.887,
-    "end": 153.912
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 228.156,
+    "end": 233.181,
+    "segments": [
+     [
+      228.156,
+      229.494
+     ],
+     [
+      229.518,
+      231.643
+     ],
+     [
+      231.668,
+      233.181
+     ]
+    ]
    }
   },
   {
@@ -1097,10 +1898,24 @@
     "fair point",
     "add one thing"
    ],
+   "parts": [
+    "That's a fair point.",
+    "Can I add one thing?"
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 154.275,
-    "end": 156.55
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 233.543,
+    "end": 235.819,
+    "segments": [
+     [
+      233.543,
+      234.481
+     ],
+     [
+      234.844,
+      235.819
+     ]
+    ]
    }
   },
   {
@@ -1116,10 +1931,19 @@
    "cueKeywords": [
     "go ahead"
    ],
+   "parts": [
+    "Sorry, please go ahead."
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 156.912,
-    "end": 158.188
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 236.181,
+    "end": 237.456,
+    "segments": [
+     [
+      236.181,
+      237.456
+     ]
+    ]
    }
   },
   {
@@ -1138,10 +1962,24 @@
     "just to check",
     "before we move on"
    ],
+   "parts": [
+    "Just to check,",
+    "are we all okay with this before we move on?"
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 158.55,
-    "end": 161.488
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 237.819,
+    "end": 240.756,
+    "segments": [
+     [
+      237.819,
+      238.543
+     ],
+     [
+      238.619,
+      240.756
+     ]
+    ]
    }
   },
   {
@@ -1159,10 +1997,29 @@
     "you mentioned … earlier",
     "say a bit more"
    ],
+   "parts": [
+    "Ken,",
+    "you mentioned the water earlier.",
+    "Could you say a bit more?"
+   ],
    "audio": {
-    "src": "cases/pacific-island/audio.m4a?v=1796398255",
-    "start": 161.85,
-    "end": 165.137
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 241.119,
+    "end": 244.406,
+    "segments": [
+     [
+      241.119,
+      241.518
+     ],
+     [
+      241.556,
+      243.006
+     ],
+     [
+      243.369,
+      244.406
+     ]
+    ]
    }
   },
   {
@@ -1179,10 +2036,19 @@
     "shall we start by",
     "going over"
    ],
+   "parts": [
+    "Shall we start by quickly going over the situation?"
+   ],
    "audio": {
-    "src": "lessons/gd-01-core-8/audio.m4a?v=1796312911",
-    "start": 0.1,
-    "end": 2.675
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 244.768,
+    "end": 247.344,
+    "segments": [
+     [
+      244.768,
+      247.344
+     ]
+    ]
    }
   },
   {
@@ -1199,10 +2065,24 @@
     "we have about",
     "how about … per task"
    ],
+   "parts": [
+    "We have about 20 minutes,",
+    "so how about five minutes per task?"
+   ],
    "audio": {
-    "src": "lessons/gd-01-core-8/audio.m4a?v=1796312911",
-    "start": 3.038,
-    "end": 6.175
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 247.706,
+    "end": 250.844,
+    "segments": [
+     [
+      247.706,
+      248.994
+     ],
+     [
+      249.031,
+      250.844
+     ]
+    ]
    }
   },
   {
@@ -1219,10 +2099,24 @@
    "cueKeywords": [
     "building on what … said"
    ],
+   "parts": [
+    "Building on what Ken said,",
+    "the storm has to come first."
+   ],
    "audio": {
-    "src": "lessons/gd-01-core-8/audio.m4a?v=1796312911",
-    "start": 11.037,
-    "end": 13.75
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 251.206,
+    "end": 253.918,
+    "segments": [
+     [
+      251.206,
+      252.456
+     ],
+     [
+      252.494,
+      253.918
+     ]
+    ]
    }
   },
   {
@@ -1239,10 +2133,29 @@
    "cueKeywords": [
     "haven't heard from you yet"
    ],
+   "parts": [
+    "Mia,",
+    "we haven't heard from you yet.",
+    "What do you think?"
+   ],
    "audio": {
-    "src": "lessons/gd-01-core-8/audio.m4a?v=1796312911",
-    "start": 18.262,
-    "end": 20.8
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 254.281,
+    "end": 256.818,
+    "segments": [
+     [
+      254.281,
+      254.619
+     ],
+     [
+      254.681,
+      255.781
+     ],
+     [
+      256.144,
+      256.818
+     ]
+    ]
    }
   },
   {
@@ -1260,10 +2173,24 @@
     "sounds like most of us agree",
     "everyone okay with that"
    ],
+   "parts": [
+    "It sounds like most of us agree on shelter first.",
+    "Is everyone okay with that?"
+   ],
    "audio": {
-    "src": "lessons/gd-01-core-8/audio.m4a?v=1796312911",
-    "start": 21.163,
-    "end": 25.137
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 257.181,
+    "end": 261.156,
+    "segments": [
+     [
+      257.181,
+      259.543
+     ],
+     [
+      259.906,
+      261.156
+     ]
+    ]
    }
   },
   {
@@ -1281,10 +2208,24 @@
     "so to sum up",
     "we've agreed to"
    ],
+   "parts": [
+    "So to sum up,",
+    "we've agreed to build a shelter before the storm."
+   ],
    "audio": {
-    "src": "lessons/gd-01-core-8/audio.m4a?v=1796312911",
-    "start": 25.5,
-    "end": 28.3
+    "src": "cases/pacific-island/audio.m4a?v=1796399433",
+    "start": 261.519,
+    "end": 264.318,
+    "segments": [
+     [
+      261.519,
+      262.243
+     ],
+     [
+      262.281,
+      264.318
+     ]
+    ]
    }
   }
  ]

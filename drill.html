@@ -53,6 +53,12 @@
         <button data-v="1.4" title="原音長度 ×1.4 ＋ 1.2 秒">中</button>
         <button data-v="1.8" title="原音長度 ×1.8 ＋ 1.2 秒">長</button>
       </div>
+      <div class="seg-group" id="breath" data-key="breath">
+        <span class="seg-label">換氣</span>
+        <button data-v="0" title="整句連著播">無</button>
+        <button data-v="0.5" title="在每個 / 停 0.5 秒">短</button>
+        <button data-v="1" title="在每個 / 停 1 秒">長</button>
+      </div>
       <div class="seg-group" id="rate" data-key="rate">
         <span class="seg-label">語速</span>
         <button data-v="0.75">0.75×</button><button data-v="0.85">0.85×</button><button data-v="1">1×</button>
@@ -81,7 +87,7 @@ const GAP_BASE = 1.2;
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
-const settings = Object.assign({ mode: '1', reps: '1', ratio: '1.4', rate: '1', q: 'all', weakOnly: false }, load(SETTINGS_KEY, {}));
+const settings = Object.assign({ mode: '1', reps: '1', ratio: '1.4', rate: '1', breath: '0.5', q: 'all', weakOnly: false }, load(SETTINGS_KEY, {}));
 const mastery = load(MASTERY_KEY, {});
 
 let data = null;
@@ -184,7 +190,7 @@ function makeCard(it, i) {
     <div class="zh"></div>
     <div class="cue"><div class="cue-zh"></div><div class="cue-keys"></div><button class="reveal">看答案</button></div>`;
   c.querySelector('.src').textContent = it.from ? `沿用 ${it.from.slice(0, 5)}` : '';
-  c.querySelector('.en').append(markChunks(it.text, it.chunks || []));
+  c.querySelector('.en').append(markChunks(it.parts || [it.text], it.chunks || []));
   c.querySelector('.prosody').textContent = it.prosody || '';
   c.querySelector('.zh').textContent = it.zh || '';
   c.querySelector('.cue-zh').textContent = it.cueZh || it.zh || '';
@@ -209,7 +215,11 @@ function paintMastery(c, id) {
   c.dataset.m = mastery[id] || '';
 }
 
-function markChunks(text, chunks) {
+// Highlight reusable chunks and show a faint "/" where the audio pauses for a breath.
+function markChunks(parts, chunks) {
+  const text = parts.join(' ');
+  const breaks = [];
+  parts.slice(0, -1).reduce((n, p) => { breaks.push(n + p.length); return n + p.length + 1; }, 0);
   const lower = text.toLowerCase();
   const ranges = [];
   for (const ch of chunks) {
@@ -218,13 +228,22 @@ function markChunks(text, chunks) {
   }
   ranges.sort((a, b) => a[0] - b[0]);
   const frag = document.createDocumentFragment();
+  const sep = () => Object.assign(document.createElement('span'), { className: 'breath', textContent: ' /' });
+  // emit text[a, b) as plain text with breath marks inserted at break positions
+  const plain = (a, b, into) => {
+    let pos = a;
+    for (const k of breaks) if (k >= a && k < b) { into.append(text.slice(pos, k), sep()); pos = k; }
+    into.append(text.slice(pos, b));
+  };
   let pos = 0;
   for (const [s, e] of ranges) {
-    frag.append(text.slice(pos, s));
-    frag.append(Object.assign(document.createElement('mark'), { textContent: text.slice(s, e) }));
+    plain(pos, s, frag);
+    const m = document.createElement('mark');
+    plain(s, e, m);
+    frag.append(m);
     pos = e;
   }
-  frag.append(text.slice(pos));
+  plain(pos, text.length, frag);
   return frag;
 }
 
@@ -270,24 +289,36 @@ function audioFor(src) {
 }
 
 let playing = null;
+let playSeq = 0;
 async function playItem(it, token) {
   stopAudio();
+  const me = ++playSeq;
   const a = audioFor(it.audio.src);
   if (a.readyState < 1) await new Promise(r => a.addEventListener('loadedmetadata', r, { once: true }));
-  if (token.cancelled) return;
+  if (token.cancelled || playSeq !== me) return;
   a.currentTime = it.audio.start;
   playing = a;
-  await a.play();
-  await new Promise(resolve => {
-    const tick = () => {
-      if (token.cancelled || a.paused || a.currentTime >= it.audio.end + END_PAD) { a.pause(); resolve(); return; }
+  // play each breath group, pausing between them; the last one rings out a little
+  const breath = +settings.breath * 1000;
+  const segs = breath && it.audio.segments ? it.audio.segments : [[it.audio.start, it.audio.end]];
+  for (let k = 0; k < segs.length && !token.cancelled; k++) {
+    const last = k === segs.length - 1;
+    const stop = last ? segs[k][1] + END_PAD : Math.min(segs[k][1] + 0.05, segs[k + 1][0]);
+    await a.play();
+    await new Promise(resolve => {
+      const tick = () => {
+        if (token.cancelled || a.paused || a.currentTime >= stop) { a.pause(); resolve(); return; }
+        requestAnimationFrame(tick);
+      };
       requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  });
+    });
+    if (playSeq !== me) return;
+    if (!last) await sleep(breath / +settings.rate, token);
+    if (playSeq !== me) return;
+  }
 }
 
-function stopAudio() { if (playing) { playing.pause(); playing = null; } }
+function stopAudio() { playSeq++; if (playing) { playing.pause(); playing = null; } }
 
 let actx = null;
 function beep() {
@@ -336,7 +367,8 @@ async function startFlow() {
       const it = shown[cur];
       highlight(true);
       const card = cards()[cur];
-      const gap = (it.audio.end - it.audio.start) / +settings.rate * +settings.ratio + GAP_BASE;
+      const breaths = ((it.audio.segments || []).length - 1) * +settings.breath;
+      const gap = (it.audio.end - it.audio.start) / +settings.rate * +settings.ratio + Math.max(0, breaths) + GAP_BASE;
       for (let r = 1; r <= reps && !token.cancelled; r++) {
         const rep = reps > 1 ? `第 ${r} / ${reps} 次` : '';
         if (settings.mode === '3') {

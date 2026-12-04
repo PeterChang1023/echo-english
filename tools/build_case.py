@@ -4,9 +4,9 @@
     .venv/bin/python tools/build_case.py pacific-island          # only re-synthesizes when new sentences changed
     .venv/bin/python tools/build_case.py pacific-island --force  # always re-synthesize
 
-Items with "from": "<lesson id>" reuse that lesson's audio (matched by text); all other
-items are spoken by edge-tts into one audio.m4a for the case. Runs on the Mac (needs
-edge-tts network access and afconvert/afinfo).
+Every item is spoken by edge-tts into one audio.m4a for the case ("from" only records which
+lesson a sentence came from). " / " in a sentence marks a breath pause: the drill page stops
+there briefly. Runs on the Mac (needs edge-tts network access and afconvert/afinfo).
 """
 import json
 import shutil
@@ -22,27 +22,6 @@ import server  # noqa: E402  (reuses parse_text/synthesize/afconvert pipeline)
 CASES = ROOT / "cases"
 
 
-def lesson_segments(lesson_id, cache={}):
-    if lesson_id not in cache:
-        data = json.loads((ROOT / "lessons" / lesson_id / "data.json").read_text(encoding="utf-8"))
-        rows = []
-        for it in data["items"]:
-            segs = it.get("segments")
-            if segs:
-                rows.append((server.norm("".join(s["text"] for s in segs)), segs[0]["start"], segs[-1]["end"]))
-        cache[lesson_id] = (data["version"], rows)
-    return cache[lesson_id]
-
-
-def reused_audio(item):
-    version, rows = lesson_segments(item["from"])
-    want = server.norm(item["text"])
-    for text, start, end in rows:
-        if text == want:
-            return {"src": f"lessons/{item['from']}/audio.m4a?v={version}", "start": start, "end": end}
-    raise SystemExit(f"找不到沿用句（{item['from']}）：{item['text']!r}")
-
-
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     force = "--force" in sys.argv
@@ -52,10 +31,10 @@ def main():
     folder = CASES / case_id
     src = json.loads((folder / "source.json").read_text(encoding="utf-8"))
     voice = src.get("voice", "en-US-BrianNeural")
-    new_items = [it for it in src["items"] if "from" not in it]
+    new_items = src["items"]
     for it in new_items:
-        if "/" in it["text"] or it["text"].lstrip().startswith(("#", ">")):
-            raise SystemExit(f"句子不能含 / 或以 # > 開頭：{it['text']!r}")
+        if it["text"].lstrip().startswith(("#", ">")):
+            raise SystemExit(f"句子不能以 # 或 > 開頭：{it['text']!r}")
 
     out_path = folder / "case.json"
     old = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else None
@@ -63,7 +42,7 @@ def main():
     if old and not force and old.get("voice") == voice and old.get("spoken") == [it["text"] for it in new_items] \
             and (folder / "audio.m4a").exists():
         version = old["audioVersion"]
-        old_times = {it["text"]: it["audio"] for it in old["items"] if it["audio"]["src"].startswith("cases/")}
+        old_times = {old_text: it["audio"] for old_text, it in zip(old["spoken"], old["items"])}
         print("新句子沒變，沿用現有音檔")
     else:
         print(f"生成 {len(new_items)} 句新音檔（{voice}）…")
@@ -78,16 +57,17 @@ def main():
         spoken = [it for it in data["items"] if "segments" in it]
         for it, row in zip(new_items, spoken):
             s = row["segments"]
-            old_times[it["text"]] = {"start": s[0]["start"], "end": s[-1]["end"]}
+            old_times[it["text"]] = {"start": s[0]["start"], "end": s[-1]["end"],
+                                     "segments": [[x["start"], x["end"]] for x in s]}
 
     items = []
     for it in src["items"]:
         out = {k: v for k, v in it.items()}
-        if "from" in it:
-            out["audio"] = reused_audio(it)
-        else:
-            t = old_times[it["text"]]
-            out["audio"] = {"src": f"cases/{case_id}/audio.m4a?v={version}", "start": t["start"], "end": t["end"]}
+        out["parts"] = [p.strip() for p in it["text"].split("/") if p.strip()]
+        out["text"] = " ".join(out["parts"])
+        t = old_times[it["text"]]
+        out["audio"] = {"src": f"cases/{case_id}/audio.m4a?v={version}", "start": t["start"], "end": t["end"],
+                        "segments": t["segments"]}
         items.append(out)
 
     now = datetime.now().isoformat(timespec="seconds")
