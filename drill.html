@@ -392,7 +392,7 @@ function paintRec(id, card) {
   card = card || $('cards').querySelector(`.card[data-id="${CSS.escape(id)}"]`);
   if (!card) return;
   const recBtn = card.querySelector('.rec-btn');
-  recBtn.textContent = recFor === id ? '■ 停止' : '🎙 錄音';
+  recBtn.textContent = recFor === id ? '■ 停止' : recordings.has(id) ? '🎙 重錄' : '🎙 錄音';
   recBtn.classList.toggle('recording', recFor === id);
   card.querySelector('.mine-btn').disabled = !recordings.has(id);
   card.querySelector('.ab-btn').disabled = !recordings.has(id);
@@ -425,17 +425,18 @@ async function playMine(id, token) {
   });
 }
 
+let abToken = null;
 async function abCompare(it) {
   await stopRec();
-  const token = {};
+  const token = abToken = { cancelled: false };
   setStatus('A：原音');
   await playItem(it, token);
-  const me = playSeq;
+  if (token.cancelled) return;
   await sleep(400, token);
-  if (playSeq !== me) return;
+  if (token.cancelled) return;
   setStatus('B：你的錄音');
   await playMine(it.id, token);
-  setStatus();
+  if (!token.cancelled) setStatus();
 }
 
 let actx = null;
@@ -530,6 +531,7 @@ async function recDuring(id, run) {
 
 function stopFlow() {
   if (flowToken) flowToken.cancelled = true;
+  if (abToken) abToken.cancelled = true;
   if (recorder) stopRec();
   flowToken = null;
   stopAudio();
