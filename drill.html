@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>面試題組練習</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <a href="./?cat=interview">← 培訓面試課程</a>
+  </nav>
+  <h1 id="title">載入中…</h1>
+
+  <details class="brief" id="brief">
+    <summary>📋 題目情境 Case Brief</summary>
+    <div class="brief-body">
+      <h3>Background</h3>
+      <p id="brief-bg"></p>
+      <h3>Current Situation</h3>
+      <ol id="brief-sit"></ol>
+      <h3>Group Tasks</h3>
+      <ol id="brief-tasks"></ol>
+    </div>
+  </details>
+
+  <div class="drill-panel" id="panel">
+    <div class="drill-row">
+      <button class="flow-btn primary" id="flow">▶ 開始連續跟讀</button>
+      <button id="prev" title="上一句">⏮</button>
+      <button id="next" title="下一句">⏭</button>
+      <span class="flow-status" id="status"></span>
+    </div>
+    <div class="echo-bar" id="echo-bar" hidden>
+      <div class="echo-fill" id="echo-fill"></div>
+      <span class="echo-label" id="echo-label">換你說</span>
+    </div>
+    <div class="drill-row settings">
+      <div class="seg-group" id="mode" data-key="mode">
+        <span class="seg-label">模式</span>
+        <button data-v="1" title="看完整英文、萬用骨架、斷句與中文">1 看稿</button>
+        <button data-v="2" title="英文模糊，點一下句子可偷看">2 盲聽</button>
+        <button data-v="3" title="只給中文意圖和關鍵字，先自己講再聽原音">3 意圖</button>
+      </div>
+      <div class="seg-group" id="reps" data-key="reps">
+        <span class="seg-label">每句</span>
+        <button data-v="1">1 次</button><button data-v="2">2 次</button><button data-v="3">3 次</button>
+      </div>
+      <div class="seg-group" id="ratio" data-key="ratio">
+        <span class="seg-label">留白</span>
+        <button data-v="1" title="原音長度 ×1.0 ＋ 1.2 秒">短</button>
+        <button data-v="1.4" title="原音長度 ×1.4 ＋ 1.2 秒">中</button>
+        <button data-v="1.8" title="原音長度 ×1.8 ＋ 1.2 秒">長</button>
+      </div>
+      <div class="seg-group" id="rate" data-key="rate">
+        <span class="seg-label">語速</span>
+        <button data-v="0.75">0.75×</button><button data-v="0.85">0.85×</button><button data-v="1">1×</button>
+      </div>
+    </div>
+    <div class="drill-row settings">
+      <div class="seg-group" id="q" data-key="q">
+        <span class="seg-label">題目</span>
+        <button data-v="all">全部</button>
+      </div>
+      <label class="weak-only"><input type="checkbox" id="weak-only"> 只練「需加強」</label>
+    </div>
+  </div>
+
+  <div id="cards" class="cards"></div>
+  <p id="empty" class="muted" hidden>這個篩選下沒有句子。</p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const caseId = new URLSearchParams(location.search).get('case') || 'pacific-island';
+const SETTINGS_KEY = 'drill:settings';
+const MASTERY_KEY = `drill:${caseId}:mastery`;
+const END_PAD = 0.12;
+const GAP_BASE = 1.2;
+
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+const settings = Object.assign({ mode: '1', reps: '1', ratio: '1.4', rate: '1', q: 'all', weakOnly: false }, load(SETTINGS_KEY, {}));
+const mastery = load(MASTERY_KEY, {});
+
+let data = null;
+let groups = {};       // Q1 -> {id, tag, text}
+let shown = [];        // items after filter
+let cur = 0;           // index into shown
+let flowToken = null;  // non-null while the auto-flow runs
+const audios = new Map();
+
+fetch(`cases/${encodeURIComponent(caseId)}/case.json`, { cache: 'no-store' })
+  .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+  .then(init)
+  .catch(() => { $('title').textContent = '找不到這個題組'; });
+
+function init(d) {
+  data = d;
+  document.title = d.title;
+  $('title').textContent = d.title;
+  $('brief-bg').textContent = d.brief.background;
+  for (const s of d.brief.situations) $('brief-sit').append(Object.assign(document.createElement('li'), { textContent: s }));
+  for (const t of d.brief.tasks) {
+    const li = document.createElement('li');
+    li.innerHTML = '<b></b> ';
+    li.firstChild.textContent = `${t.tag}：`;
+    li.append(t.text);
+    $('brief-tasks').append(li);
+  }
+  for (const g of [...d.brief.tasks, ...(d.brief.extraGroups || [])]) {
+    groups[g.id] = g;
+    const b = document.createElement('button');
+    b.dataset.v = g.id;
+    b.textContent = g.id === 'TT' ? '互動' : g.id;
+    b.title = g.text;
+    $('q').append(b);
+  }
+  for (const g of document.querySelectorAll('.seg-group')) setupGroup(g);
+  $('weak-only').checked = settings.weakOnly;
+  $('weak-only').onchange = e => { settings.weakOnly = e.target.checked; save(SETTINGS_KEY, settings); rebuild(); };
+  rebuild();
+}
+
+function setupGroup(g) {
+  const key = g.dataset.key;
+  const sync = () => g.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === settings[key]));
+  g.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    settings[key] = b.dataset.v;
+    save(SETTINGS_KEY, settings);
+    sync();
+    if (key === 'q') rebuild();
+    if (key === 'mode') applyMode();
+    if (key === 'rate') for (const a of audios.values()) a.playbackRate = +settings.rate;
+  });
+  sync();
+}
+
+// ---------- cards ----------
+function rebuild() {
+  stopFlow();
+  const curId = shown[cur]?.id;
+  shown = data.items.filter(it =>
+    (settings.q === 'all' || it.q === settings.q) && (!settings.weakOnly || mastery[it.id] === 'weak'));
+  const box = $('cards');
+  box.innerHTML = '';
+  let lastSub = null, lastQ = null;
+  shown.forEach((it, i) => {
+    if (it.q !== lastQ || (it.sub || null) !== lastSub) {
+      const h = document.createElement('h2');
+      h.className = 'group-head';
+      const g = groups[it.q];
+      h.textContent = `${g.id === 'TT' ? '' : g.id + ' '}${g.tag}${it.sub ? '｜' + it.sub : ''}`;
+      box.append(h);
+      lastQ = it.q; lastSub = it.sub || null;
+    }
+    box.append(makeCard(it, i));
+  });
+  $('empty').hidden = shown.length > 0;
+  cur = Math.max(0, shown.findIndex(it => it.id === curId));
+  applyMode();
+  highlight();
+  setStatus();
+}
+
+function makeCard(it, i) {
+  const c = document.createElement('div');
+  c.className = 'card';
+  c.dataset.id = it.id;
+  c.innerHTML = `
+    <div class="card-head">
+      <button class="play-one" title="播放這句">▶</button>
+      <span class="src"></span>
+      <span class="mastery">
+        <button data-m="weak" title="標記為需加強">需加強</button>
+        <button data-m="good" title="標記為已熟練">已熟練</button>
+      </span>
+    </div>
+    <div class="en"></div>
+    <div class="prosody"></div>
+    <div class="zh"></div>
+    <div class="cue"><div class="cue-zh"></div><div class="cue-keys"></div><button class="reveal">看答案</button></div>`;
+  c.querySelector('.src').textContent = it.from ? `沿用 ${it.from.slice(0, 5)}` : '';
+  c.querySelector('.en').append(markChunks(it.text, it.chunks || []));
+  c.querySelector('.prosody').textContent = it.prosody || '';
+  c.querySelector('.zh').textContent = it.zh || '';
+  c.querySelector('.cue-zh').textContent = it.cueZh || it.zh || '';
+  for (const k of it.cueKeywords || []) c.querySelector('.cue-keys').append(Object.assign(document.createElement('span'), { className: 'key', textContent: k }));
+  paintMastery(c, it.id);
+
+  c.querySelector('.play-one').onclick = () => select(i, true);
+  c.querySelector('.en').onclick = () => { if (settings.mode === '2') c.classList.toggle('peek'); };
+  c.querySelector('.reveal').onclick = () => c.classList.toggle('peek');
+  c.querySelector('.mastery').onclick = e => {
+    const m = e.target.closest('button')?.dataset.m;
+    if (!m) return;
+    if (mastery[it.id] === m) delete mastery[it.id]; else mastery[it.id] = m;
+    save(MASTERY_KEY, mastery);
+    paintMastery(c, it.id);
+  };
+  return c;
+}
+
+function paintMastery(c, id) {
+  c.querySelectorAll('.mastery button').forEach(b => b.classList.toggle('on', mastery[id] === b.dataset.m));
+  c.dataset.m = mastery[id] || '';
+}
+
+function markChunks(text, chunks) {
+  const lower = text.toLowerCase();
+  const ranges = [];
+  for (const ch of chunks) {
+    const at = lower.indexOf(ch.toLowerCase());
+    if (at >= 0 && !ranges.some(([s, e]) => at < e && at + ch.length > s)) ranges.push([at, at + ch.length]);
+  }
+  ranges.sort((a, b) => a[0] - b[0]);
+  const frag = document.createDocumentFragment();
+  let pos = 0;
+  for (const [s, e] of ranges) {
+    frag.append(text.slice(pos, s));
+    frag.append(Object.assign(document.createElement('mark'), { textContent: text.slice(s, e) }));
+    pos = e;
+  }
+  frag.append(text.slice(pos));
+  return frag;
+}
+
+function applyMode() {
+  $('cards').dataset.mode = settings.mode;
+  document.querySelectorAll('.card.peek').forEach(c => c.classList.remove('peek'));
+}
+
+function cards() { return $('cards').querySelectorAll('.card'); }
+
+function highlight(scroll) {
+  cards().forEach((c, i) => c.classList.toggle('current', i === cur));
+  const el = cards()[cur];
+  if (scroll && el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+
+function setStatus(extra) {
+  $('status').textContent = shown.length ? `第 ${cur + 1} / ${shown.length} 句${extra ? ' · ' + extra : ''}` : '';
+}
+
+function select(i, playOnce) {
+  const wasRunning = !!flowToken;
+  stopFlow();
+  cur = Math.min(shown.length - 1, Math.max(0, i));
+  finished = false;
+  document.querySelectorAll('.card.peek').forEach(c => c.classList.remove('peek'));
+  highlight(true);
+  setStatus();
+  if (wasRunning) startFlow();
+  else if (playOnce) playItem(shown[cur], {}).catch(() => {});
+}
+
+// ---------- audio ----------
+function audioFor(src) {
+  let a = audios.get(src);
+  if (!a) {
+    a = new Audio(src);
+    a.preload = 'auto';
+    audios.set(src, a);
+  }
+  a.playbackRate = +settings.rate;
+  return a;
+}
+
+let playing = null;
+async function playItem(it, token) {
+  stopAudio();
+  const a = audioFor(it.audio.src);
+  if (a.readyState < 1) await new Promise(r => a.addEventListener('loadedmetadata', r, { once: true }));
+  if (token.cancelled) return;
+  a.currentTime = it.audio.start;
+  playing = a;
+  await a.play();
+  await new Promise(resolve => {
+    const tick = () => {
+      if (token.cancelled || a.paused || a.currentTime >= it.audio.end + END_PAD) { a.pause(); resolve(); return; }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+function stopAudio() { if (playing) { playing.pause(); playing = null; } }
+
+let actx = null;
+function beep() {
+  actx = actx || new AudioContext();
+  const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+  o.type = 'sine';
+  o.frequency.value = 880;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.08, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+  o.connect(g).connect(actx.destination);
+  o.start(t);
+  o.stop(t + 0.2);
+}
+
+function countdown(seconds, label, token) {
+  const bar = $('echo-bar'), fill = $('echo-fill');
+  bar.hidden = false;
+  $('echo-label').textContent = label;
+  const t0 = performance.now();
+  return new Promise(resolve => {
+    const tick = now => {
+      const p = (now - t0) / 1000 / seconds;
+      if (token.cancelled || p >= 1) { fill.style.width = '0%'; bar.hidden = true; resolve(); return; }
+      fill.style.width = `${(1 - p) * 100}%`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+const sleep = (ms, token) => new Promise(r => setTimeout(r, token.cancelled ? 0 : ms));
+
+// ---------- auto-flow ----------
+let finished = false;
+async function startFlow() {
+  if (!shown.length) return;
+  if (finished) { cur = 0; finished = false; }
+  const token = { cancelled: false };
+  flowToken = token;
+  $('flow').textContent = '❚❚ 暫停';
+  $('flow').classList.add('on');
+  const reps = +settings.reps;
+  try {
+    while (cur < shown.length && !token.cancelled) {
+      const it = shown[cur];
+      highlight(true);
+      const card = cards()[cur];
+      const gap = (it.audio.end - it.audio.start) / +settings.rate * +settings.ratio + GAP_BASE;
+      for (let r = 1; r <= reps && !token.cancelled; r++) {
+        const rep = reps > 1 ? `第 ${r} / ${reps} 次` : '';
+        if (settings.mode === '3') {
+          card.classList.remove('peek');
+          setStatus([rep, '先自己講'].filter(Boolean).join(' · '));
+          beep();
+          await countdown(gap, '看提示，換你先說', token);
+          if (token.cancelled) break;
+          setStatus([rep, '對答案'].filter(Boolean).join(' · '));
+          card.classList.add('peek');
+          await playItem(it, token);
+          await sleep(500, token);
+        } else {
+          setStatus(rep);
+          await playItem(it, token);
+          if (token.cancelled) break;
+          beep();
+          await countdown(gap, '換你說', token);
+        }
+      }
+      if (token.cancelled) break;
+      if (cur === shown.length - 1) { finished = true; setStatus('練完一輪 🎉 再按一次從頭開始'); break; }
+      cur++;
+    }
+  } finally {
+    if (flowToken === token) {
+      flowToken = null;
+      $('flow').textContent = '▶ 開始連續跟讀';
+      $('flow').classList.remove('on');
+    }
+  }
+}
+
+function stopFlow() {
+  if (flowToken) flowToken.cancelled = true;
+  flowToken = null;
+  stopAudio();
+  $('flow').textContent = '▶ 開始連續跟讀';
+  $('flow').classList.remove('on');
+}
+
+$('flow').onclick = () => { if (flowToken) { stopFlow(); setStatus('已暫停'); } else startFlow(); };
+$('prev').onclick = () => select(cur - 1, true);
+$('next').onclick = () => select(cur + 1, true);
+</script>
+</body>
+</html>

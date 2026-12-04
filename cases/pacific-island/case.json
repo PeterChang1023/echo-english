@@ -1,0 +1,1291 @@
+{
+ "id": "pacific-island",
+ "title": "Pacific Island Survival（荒島求生團體面試）",
+ "voice": "en-US-BrianNeural",
+ "updated": "2026-12-04T23:30:55",
+ "audioVersion": 1796398255,
+ "spoken": [
+  "Since we only have 24 hours, our first step should be building a shelter instead of collecting wood.",
+  "The main reason is that we need to stay safe during the storm first, and we can worry about fire after the rain stops.",
+  "After the shelter, I think water comes next, because we can't last long without it.",
+  "Food is less urgent for now, since we still have enough for two days.",
+  "Let's not eat any wild fruit until we're sure it's safe.",
+  "Instead of giving everyone the exact same amount, we should share based on each person's job.",
+  "For example, the people who walk 2 kilometers to get water will burn more energy, so they need a bit more food, while our injured teammate rests at camp.",
+  "Our injured teammate should get the driest spot in the shelter and enough water to stay strong.",
+  "Let's eat a little less each day, so the food lasts until rescue comes.",
+  "Two of us can go for water together, while one person builds the shelter and looks after our injured teammate.",
+  "We should keep all the materials in one place, so everyone knows what we have.",
+  "Looking at the risks, I think it's much safer to stay and wait rather than take the old boat out.",
+  "If the boat breaks in big waves, we have very little chance of surviving, especially since one of us has a bad leg injury.",
+  "Rescue may come in 5 to 7 days, so waiting gives us a better chance.",
+  "The good thing about waiting is that our injured teammate doesn't have to move.",
+  "But we can still fix the boat slowly, as a backup plan.",
+  "First, I'd listen to why they disagree instead of pushing them to follow us. Everyone is stressed right now, so that's understandable.",
+  "Then, I'd suggest a middle ground: let's stick together for the first 5 days, and if help still doesn't come, we can look at the boat plan again.",
+  "I'd remind them that we all want the same thing: to get home safely.",
+  "I'd also give them a clear job, like repairing the boat, so they still feel part of the team.",
+  "If the person who refuses is our injured teammate, I'd first make sure they feel safe, because they might be scared of being left behind.",
+  "I'd explain that moving too much could make their leg worse, and then we'd all have to slow down.",
+  "Instead of asking them to do nothing, I'd give them a job they can do sitting down, like watching the fire or keeping track of the food.",
+  "We would never leave them behind, and I'd tell them that clearly.",
+  "If the person who refuses is one of the healthy members, I'd remind them that we need their energy to get water and build the shelter.",
+  "I'd explain that if they take the boat out alone and it breaks, we lose a strong teammate and our backup plan at the same time.",
+  "I'd suggest they lead the boat repair as our backup plan, so their idea still counts.",
+  "But I'd ask them not to go alone, because splitting up puts everyone at risk.",
+  "I really like your point about the storm, and I'd like to add that wet wood won't burn anyway.",
+  "Since we're short on time, can we agree on building the shelter first and move on to the next question?",
+  "That's a fair point. Can I add one thing?",
+  "Sorry, please go ahead.",
+  "Just to check, are we all okay with this before we move on?",
+  "Ken, you mentioned the water earlier. Could you say a bit more?"
+ ],
+ "brief": {
+  "background": "You are four strangers who survived a plane crash and found yourselves stranded on an island in the Pacific Ocean. Fortunately, all four of you survived, but you have limited supplies and no way to contact the outside world. According to the emergency information from the aircraft, a rescue team may arrive within 5 to 7 days, but there is no guarantee.",
+  "situations": [
+   "You have enough food for only two days. There are wild fruits on the island, but some may be poisonous.",
+   "There is a small freshwater source approximately two kilometers away. However, reaching it requires crossing a dangerous rocky area.",
+   "One member has a serious leg injury and cannot walk properly. The person needs medical attention and should avoid unnecessary movement.",
+   "You discover an old wooden boat near the beach. It might be possible to repair it, but there is no guarantee that it can survive the ocean waves.",
+   "A strong storm is expected to hit the island within 24 hours. You only have enough time to either build a small shelter or collect dry wood to start a fire later, but not both."
+  ],
+  "tasks": [
+   {
+    "id": "Q1",
+    "tag": "Prioritizing",
+    "text": "What should your team prioritize to maximize everyone's chances of survival?"
+   },
+   {
+    "id": "Q2",
+    "tag": "Sharing Resources",
+    "text": "How would you distribute the limited food, water, and available materials among the four survivors?"
+   },
+   {
+    "id": "Q3",
+    "tag": "Weighing Risks",
+    "text": "Would you rather repair the boat and attempt to leave the island, or stay and wait for rescue? Why?"
+   },
+   {
+    "id": "Q4",
+    "tag": "Handling Disagreement",
+    "text": "If one member refuses to follow the group's decision, how would you handle the disagreement?"
+   }
+  ],
+  "extraGroups": [
+   {
+    "id": "TT",
+    "tag": "Group Turn-Taking",
+    "text": "團面互動：開場、接話、讓話、控時、總結"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "q1-01",
+   "q": "Q1",
+   "text": "Since we only have 24 hours, our first step should be building a shelter instead of collecting wood.",
+   "zh": "我們只有 24 小時，第一步應該是搭避難所，而不是撿柴。",
+   "chunks": [
+    "Since we only have",
+    "our first step should be",
+    "instead of"
+   ],
+   "prosody": "Since we only have 24 HOURS / our FIRST step should be / building a SHELTER / instead of collecting WOOD.",
+   "cueZh": "時間有限，先做什麼？",
+   "cueKeywords": [
+    "since we only have",
+    "first step",
+    "instead of"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 0.1,
+    "end": 5.125
+   }
+  },
+  {
+   "id": "q1-02",
+   "q": "Q1",
+   "text": "The main reason is that we need to stay safe during the storm first, and we can worry about fire after the rain stops.",
+   "zh": "主要原因是要先在暴風雨中保住安全，火可以等雨停再處理。",
+   "chunks": [
+    "The main reason is that",
+    "and we can"
+   ],
+   "prosody": "The MAIN reason is that / we need to stay SAFE during the STORM first / and we can worry about FIRE / after the rain STOPS.",
+   "cueZh": "說理由，另一件之後再做",
+   "cueKeywords": [
+    "the main reason is that",
+    "and we can"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 5.487,
+    "end": 11.613
+   }
+  },
+  {
+   "id": "q1-03",
+   "q": "Q1",
+   "text": "After the shelter, I think water comes next, because we can't last long without it.",
+   "zh": "避難所之後，我覺得水排第二，因為沒有水撐不久。",
+   "chunks": [
+    "comes next, because"
+   ],
+   "prosody": "AFTER the shelter / I think WATER comes next / because we can't LAST long / WITHOUT it.",
+   "cueZh": "排第二順位",
+   "cueKeywords": [
+    "after",
+    "comes next, because"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 11.975,
+    "end": 16.3
+   }
+  },
+  {
+   "id": "q1-04",
+   "q": "Q1",
+   "text": "Food is less urgent for now, since we still have enough for two days.",
+   "zh": "食物目前比較不急，因為還有兩天的量。",
+   "chunks": [
+    "is less urgent for now",
+    "since we still have"
+   ],
+   "prosody": "FOOD is less URGENT for now / since we still have ENOUGH / for TWO days.",
+   "cueZh": "把某件事往後排",
+   "cueKeywords": [
+    "less urgent for now",
+    "since we still have"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 16.663,
+    "end": 19.962
+   }
+  },
+  {
+   "id": "q1-05",
+   "q": "Q1",
+   "text": "Let's not eat any wild fruit until we're sure it's safe.",
+   "zh": "確定安全之前，先不要吃野果。",
+   "chunks": [
+    "Let's not",
+    "until we're sure"
+   ],
+   "prosody": "Let's NOT eat any wild FRUIT / until we're SURE / it's SAFE.",
+   "cueZh": "提醒風險，先別做",
+   "cueKeywords": [
+    "let's not",
+    "until we're sure"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 20.325,
+    "end": 23.012
+   }
+  },
+  {
+   "id": "q1-r1",
+   "q": "Q1",
+   "from": "gd-01-core-8",
+   "text": "I'd suggest we prioritize shelter, because the storm is the most immediate threat.",
+   "zh": "我建議優先搭避難所，因為暴風雨最急迫。",
+   "chunks": [
+    "I'd suggest we prioritize",
+    "because"
+   ],
+   "cueZh": "提出優先順序＋理由",
+   "cueKeywords": [
+    "I'd suggest we prioritize",
+    "the most immediate threat"
+   ],
+   "audio": {
+    "src": "lessons/gd-01-core-8/audio.m4a?v=1796312911",
+    "start": 6.537,
+    "end": 10.675
+   }
+  },
+  {
+   "id": "q1-r2",
+   "q": "Q1",
+   "from": "gd-05-decide-one-thing-first",
+   "text": "Before we rank all five situations, can we decide one thing first?",
+   "zh": "排序五個情境之前，可以先決定一件事嗎？",
+   "chunks": [
+    "can we decide one thing first"
+   ],
+   "cueZh": "排序前先定一件事",
+   "cueKeywords": [
+    "before we rank",
+    "decide one thing first"
+   ],
+   "audio": {
+    "src": "lessons/gd-05-decide-one-thing-first/audio.m4a?v=1796312896",
+    "start": 0.1,
+    "end": 3.812
+   }
+  },
+  {
+   "id": "q1-r3",
+   "q": "Q1",
+   "from": "gd-05-decide-one-thing-first",
+   "text": "Situation 5 says we only have time to either build a shelter or collect dry wood, not both.",
+   "zh": "情境 5 說我們只來得及搭避難所或撿乾柴，不能兩個都做。",
+   "chunks": [
+    "we only have time to either",
+    "not both"
+   ],
+   "cueZh": "點出二選一的限制",
+   "cueKeywords": [
+    "either … or …",
+    "not both"
+   ],
+   "audio": {
+    "src": "lessons/gd-05-decide-one-thing-first/audio.m4a?v=1796312896",
+    "start": 4.175,
+    "end": 9.525
+   }
+  },
+  {
+   "id": "q1-r4",
+   "q": "Q1",
+   "from": "gd-05-decide-one-thing-first",
+   "text": "Once we've made that choice, ranking the rest will be much easier. What do you all think?",
+   "zh": "決定之後，排其他的會簡單很多。大家覺得呢？",
+   "chunks": [
+    "Once we've made that choice",
+    "will be much easier",
+    "What do you all think?"
+   ],
+   "cueZh": "說好處＋問大家",
+   "cueKeywords": [
+    "once we've made that choice",
+    "much easier"
+   ],
+   "audio": {
+    "src": "lessons/gd-05-decide-one-thing-first/audio.m4a?v=1796312896",
+    "start": 9.887,
+    "end": 14.162
+   }
+  },
+  {
+   "id": "q2-01",
+   "q": "Q2",
+   "text": "Instead of giving everyone the exact same amount, we should share based on each person's job.",
+   "zh": "與其每人平分，不如依每個人的工作來分。",
+   "chunks": [
+    "Instead of giving everyone the exact same amount",
+    "we should share based on"
+   ],
+   "prosody": "Instead of giving everyone / the EXACT same amount / we should SHARE / based on each person's JOB.",
+   "cueZh": "不平分，依工作分",
+   "cueKeywords": [
+    "instead of",
+    "share based on"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 23.375,
+    "end": 27.875
+   }
+  },
+  {
+   "id": "q2-02",
+   "q": "Q2",
+   "text": "For example, the people who walk 2 kilometers to get water will burn more energy, so they need a bit more food, while our injured teammate rests at camp.",
+   "zh": "例如走兩公里取水的人消耗較多體力，要多一點食物；受傷的隊友則留在營地休息。",
+   "chunks": [
+    "For example, the people who",
+    "will burn more energy, so they need",
+    "while"
+   ],
+   "prosody": "For EXAMPLE / the people who walk TWO kilometers for water / will burn MORE energy / so they need a bit more FOOD / while our INJURED teammate / RESTS at camp.",
+   "cueZh": "舉例說明怎麼分",
+   "cueKeywords": [
+    "for example, the people who",
+    "burn more energy",
+    "while"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 28.238,
+    "end": 36.175
+   }
+  },
+  {
+   "id": "q2-03",
+   "q": "Q2",
+   "text": "Our injured teammate should get the driest spot in the shelter and enough water to stay strong.",
+   "zh": "受傷的隊友應該分到避難所最乾的位置和足夠的水，保持體力。",
+   "chunks": [
+    "should get",
+    "to stay strong"
+   ],
+   "prosody": "Our INJURED teammate should get / the DRIEST spot in the shelter / and enough WATER / to stay STRONG.",
+   "cueZh": "照顧傷者",
+   "cueKeywords": [
+    "should get",
+    "to stay"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 36.538,
+    "end": 41.15
+   }
+  },
+  {
+   "id": "q2-04",
+   "q": "Q2",
+   "text": "Let's eat a little less each day, so the food lasts until rescue comes.",
+   "zh": "每天少吃一點，讓食物撐到救援來。",
+   "chunks": [
+    "Let's eat a little less each day",
+    "lasts until"
+   ],
+   "prosody": "Let's eat a LITTLE less / EACH day / so the food LASTS / until RESCUE comes.",
+   "cueZh": "節省資源",
+   "cueKeywords": [
+    "a little less each day",
+    "lasts until"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 41.513,
+    "end": 45.138
+   }
+  },
+  {
+   "id": "q2-05",
+   "q": "Q2",
+   "text": "Two of us can go for water together, while one person builds the shelter and looks after our injured teammate.",
+   "zh": "兩個人一起去取水，另一個人搭避難所並照顧傷者。",
+   "chunks": [
+    "Two of us can",
+    "while one person"
+   ],
+   "prosody": "TWO of us can go for WATER together / while ONE person builds the SHELTER / and looks AFTER / our injured TEAMMATE.",
+   "cueZh": "分工",
+   "cueKeywords": [
+    "two of us can",
+    "while one person"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 45.5,
+    "end": 50.75
+   }
+  },
+  {
+   "id": "q2-06",
+   "q": "Q2",
+   "text": "We should keep all the materials in one place, so everyone knows what we have.",
+   "zh": "把所有材料集中放一處，大家都知道有什麼。",
+   "chunks": [
+    "in one place, so everyone knows"
+   ],
+   "prosody": "We should keep ALL the materials / in ONE place / so EVERYONE knows / what we HAVE.",
+   "cueZh": "集中管理",
+   "cueKeywords": [
+    "keep … in one place",
+    "so everyone knows"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 51.112,
+    "end": 54.9
+   }
+  },
+  {
+   "id": "q2-r1",
+   "q": "Q2",
+   "from": "gd-02-chunks-opening-to-building",
+   "text": "From a safety point of view, we shouldn't split up.",
+   "zh": "從安全角度來看，我們不應該分開。",
+   "chunks": [
+    "From a safety point of view"
+   ],
+   "cueZh": "從安全角度說",
+   "cueKeywords": [
+    "from a safety point of view",
+    "split up"
+   ],
+   "audio": {
+    "src": "lessons/gd-02-chunks-opening-to-building/audio.m4a?v=1796312909",
+    "start": 39.225,
+    "end": 41.375
+   }
+  },
+  {
+   "id": "q2-r2",
+   "q": "Q2",
+   "from": "gd-02-chunks-opening-to-building",
+   "text": "What if two of us go together, in daylight?",
+   "zh": "如果我們兩個人白天一起去呢？",
+   "chunks": [
+    "What if"
+   ],
+   "cueZh": "用問句提方案",
+   "cueKeywords": [
+    "what if",
+    "in daylight"
+   ],
+   "audio": {
+    "src": "lessons/gd-02-chunks-opening-to-building/audio.m4a?v=1796312909",
+    "start": 41.737,
+    "end": 43.625
+   }
+  },
+  {
+   "id": "q3-01",
+   "q": "Q3",
+   "text": "Looking at the risks, I think it's much safer to stay and wait rather than take the old boat out.",
+   "zh": "看風險的話，留下來等比開舊船出海安全很多。",
+   "chunks": [
+    "Looking at the risks",
+    "I think it's much safer to",
+    "rather than"
+   ],
+   "prosody": "Looking at the RISKS / I think it's MUCH safer / to STAY and WAIT / rather than take the OLD boat out.",
+   "cueZh": "比較兩個選項的風險",
+   "cueKeywords": [
+    "looking at the risks",
+    "much safer to",
+    "rather than"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 55.263,
+    "end": 59.888
+   }
+  },
+  {
+   "id": "q3-02",
+   "q": "Q3",
+   "text": "If the boat breaks in big waves, we have very little chance of surviving, especially since one of us has a bad leg injury.",
+   "zh": "如果船在大浪中壞掉，我們幾乎沒機會活下來，尤其有人腿受重傷。",
+   "chunks": [
+    "we have very little chance of",
+    "especially since"
+   ],
+   "prosody": "If the boat BREAKS / in big WAVES / we have very LITTLE chance of surviving / especially since one of us / has a bad LEG injury.",
+   "cueZh": "說最壞情況",
+   "cueKeywords": [
+    "very little chance of",
+    "especially since"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 60.25,
+    "end": 66.487
+   }
+  },
+  {
+   "id": "q3-03",
+   "q": "Q3",
+   "text": "Rescue may come in 5 to 7 days, so waiting gives us a better chance.",
+   "zh": "救援可能 5 到 7 天內到，所以等待的機會比較大。",
+   "chunks": [
+    "gives us a better chance"
+   ],
+   "prosody": "RESCUE may come / in FIVE to SEVEN days / so WAITING / gives us a BETTER chance.",
+   "cueZh": "用事實支持選擇",
+   "cueKeywords": [
+    "so … gives us a better chance"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 66.85,
+    "end": 70.562
+   }
+  },
+  {
+   "id": "q3-04",
+   "q": "Q3",
+   "text": "The good thing about waiting is that our injured teammate doesn't have to move.",
+   "zh": "等待的好處是受傷的隊友不用移動。",
+   "chunks": [
+    "The good thing about",
+    "is that"
+   ],
+   "prosody": "The GOOD thing about waiting / is that our INJURED teammate / DOESN'T have to MOVE.",
+   "cueZh": "說選項的好處",
+   "cueKeywords": [
+    "the good thing about … is that"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 70.925,
+    "end": 74.338
+   }
+  },
+  {
+   "id": "q3-05",
+   "q": "Q3",
+   "text": "But we can still fix the boat slowly, as a backup plan.",
+   "zh": "不過我們還是可以慢慢修船，當作備案。",
+   "chunks": [
+    "But we can still",
+    "as a backup plan"
+   ],
+   "prosody": "But we can STILL / fix the boat SLOWLY / as a BACKUP plan.",
+   "cueZh": "不放棄另一個選項",
+   "cueKeywords": [
+    "but we can still",
+    "as a backup plan"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 74.7,
+    "end": 77.638
+   }
+  },
+  {
+   "id": "q3-r1",
+   "q": "Q3",
+   "from": "gd-01-core-8",
+   "text": "I see your point, but my concern is that the boat might not survive the waves.",
+   "zh": "我懂你的意思，但我擔心的是船可能撐不過海浪。",
+   "chunks": [
+    "I see your point, but my concern is that"
+   ],
+   "cueZh": "委婉反對",
+   "cueKeywords": [
+    "I see your point",
+    "my concern is that"
+   ],
+   "audio": {
+    "src": "lessons/gd-01-core-8/audio.m4a?v=1796312911",
+    "start": 14.113,
+    "end": 17.9
+   }
+  },
+  {
+   "id": "q3-r2",
+   "q": "Q3",
+   "from": "gd-02-chunks-opening-to-building",
+   "text": "One option could be fixing the boat, but the risk is that it might sink.",
+   "zh": "一個選項是修船，但風險是可能會沉。",
+   "chunks": [
+    "One option could be",
+    "but the risk is that"
+   ],
+   "cueZh": "提選項＋風險",
+   "cueKeywords": [
+    "one option could be",
+    "the risk is that"
+   ],
+   "audio": {
+    "src": "lessons/gd-02-chunks-opening-to-building/audio.m4a?v=1796312909",
+    "start": 46.462,
+    "end": 49.85
+   }
+  },
+  {
+   "id": "q3-r3",
+   "q": "Q3",
+   "from": "gd-03-chunks-disagree-to-steering",
+   "text": "What would happen if the boat breaks halfway?",
+   "zh": "如果船開到一半壞掉會怎樣？",
+   "chunks": [
+    "What would happen if"
+   ],
+   "cueZh": "用問題代替反對",
+   "cueKeywords": [
+    "what would happen if"
+   ],
+   "audio": {
+    "src": "lessons/gd-03-chunks-disagree-to-steering/audio.m4a?v=1796312900",
+    "start": 12.787,
+    "end": 14.688
+   }
+  },
+  {
+   "id": "q3-r4",
+   "q": "Q3",
+   "from": "gd-04-chunks-time-to-summary",
+   "text": "We chose waiting for rescue over fixing the boat, because Mia can't safely travel.",
+   "zh": "我們選等救援而不是修船，因為 Mia 無法安全移動。",
+   "chunks": [
+    "We chose",
+    "over",
+    "because"
+   ],
+   "cueZh": "報告選擇＋理由",
+   "cueKeywords": [
+    "we chose … over …",
+    "because"
+   ],
+   "audio": {
+    "src": "lessons/gd-04-chunks-time-to-summary/audio.m4a?v=1796312898",
+    "start": 30.962,
+    "end": 35.438
+   }
+  },
+  {
+   "id": "q4-01",
+   "q": "Q4",
+   "text": "First, I'd listen to why they disagree instead of pushing them to follow us. Everyone is stressed right now, so that's understandable.",
+   "zh": "首先我會聽他為什麼不同意，而不是逼他照做；大家現在壓力都很大，這可以理解。",
+   "chunks": [
+    "First, I'd listen to why they disagree instead of",
+    "so that's understandable"
+   ],
+   "prosody": "FIRST / I'd LISTEN to why they disagree / instead of PUSHING them to follow us. / Everyone is STRESSED right now / so that's underSTANDable.",
+   "cueZh": "先傾聽、不強迫",
+   "cueKeywords": [
+    "first, I'd listen to why",
+    "instead of",
+    "that's understandable"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 78.0,
+    "end": 84.912
+   }
+  },
+  {
+   "id": "q4-02",
+   "q": "Q4",
+   "text": "Then, I'd suggest a middle ground: let's stick together for the first 5 days, and if help still doesn't come, we can look at the boat plan again.",
+   "zh": "接著提出折衷：前五天先待在一起，如果救援還沒來，再重新討論船的計畫。",
+   "chunks": [
+    "I'd suggest a middle ground",
+    "let's stick together",
+    "and if",
+    "we can look at"
+   ],
+   "prosody": "THEN / I'd suggest a MIDDLE ground: / let's STICK together / for the first FIVE days / and if help STILL doesn't come / we can look at the BOAT plan again.",
+   "cueZh": "提出折衷",
+   "cueKeywords": [
+    "a middle ground",
+    "stick together",
+    "and if"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 85.275,
+    "end": 92.325
+   }
+  },
+  {
+   "id": "q4-03",
+   "q": "Q4",
+   "text": "I'd remind them that we all want the same thing: to get home safely.",
+   "zh": "提醒他我們的目標一樣：大家平安回家。",
+   "chunks": [
+    "I'd remind them that we all want the same thing"
+   ],
+   "prosody": "I'd REMIND them / that we all want the SAME thing: / to get HOME safely.",
+   "cueZh": "找共同目標",
+   "cueKeywords": [
+    "remind them",
+    "the same thing"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 92.688,
+    "end": 95.888
+   }
+  },
+  {
+   "id": "q4-04",
+   "q": "Q4",
+   "text": "I'd also give them a clear job, like repairing the boat, so they still feel part of the team.",
+   "zh": "我也會給他明確的任務，例如修船，讓他仍覺得是團隊一份子。",
+   "chunks": [
+    "I'd also give them a clear job, like",
+    "so they still feel part of the team"
+   ],
+   "prosody": "I'd also give them a CLEAR job / like REPAIRING the boat / so they still feel PART of the team.",
+   "cueZh": "讓對方有參與感",
+   "cueKeywords": [
+    "a clear job, like",
+    "part of the team"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 96.25,
+    "end": 100.638
+   }
+  },
+  {
+   "id": "q4-a1",
+   "q": "Q4",
+   "sub": "受傷的人不配合",
+   "text": "If the person who refuses is our injured teammate, I'd first make sure they feel safe, because they might be scared of being left behind.",
+   "zh": "如果是受傷的隊友，我會先讓他安心，因為他可能怕被丟下。",
+   "chunks": [
+    "If the person who refuses is",
+    "I'd first make sure they feel"
+   ],
+   "prosody": "If the person who REFUSES / is our INJURED teammate / I'd first make sure they feel SAFE / because they might be SCARED / of being LEFT behind.",
+   "cueZh": "傷者：先給安全感",
+   "cueKeywords": [
+    "if the person who refuses is",
+    "make sure they feel"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 101.0,
+    "end": 107.75
+   }
+  },
+  {
+   "id": "q4-a2",
+   "q": "Q4",
+   "sub": "受傷的人不配合",
+   "text": "I'd explain that moving too much could make their leg worse, and then we'd all have to slow down.",
+   "zh": "我會解釋亂動可能讓腿更嚴重，那大家都得放慢。",
+   "chunks": [
+    "I'd explain that",
+    "and then"
+   ],
+   "prosody": "I'd exPLAIN that / moving too MUCH / could make their leg WORSE / and then we'd ALL have to slow DOWN.",
+   "cueZh": "傷者：用後果說明",
+   "cueKeywords": [
+    "I'd explain that",
+    "and then"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 108.112,
+    "end": 112.575
+   }
+  },
+  {
+   "id": "q4-a3",
+   "q": "Q4",
+   "sub": "受傷的人不配合",
+   "text": "Instead of asking them to do nothing, I'd give them a job they can do sitting down, like watching the fire or keeping track of the food.",
+   "zh": "與其叫他什麼都別做，我會給他坐著就能做的事，像顧火或管理食物。",
+   "chunks": [
+    "Instead of asking them to do nothing",
+    "I'd give them a job they can do"
+   ],
+   "prosody": "Instead of asking them to do NOTHING / I'd give them a JOB / they can do SITTING down / like watching the FIRE / or keeping track of the FOOD.",
+   "cueZh": "傷者：給坐著能做的事",
+   "cueKeywords": [
+    "instead of asking them to",
+    "a job they can do"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 112.938,
+    "end": 119.412
+   }
+  },
+  {
+   "id": "q4-a4",
+   "q": "Q4",
+   "sub": "受傷的人不配合",
+   "text": "We would never leave them behind, and I'd tell them that clearly.",
+   "zh": "我們絕不會丟下他，而且我會清楚告訴他。",
+   "chunks": [
+    "We would never leave them behind"
+   ],
+   "prosody": "We would NEVER leave them behind / and I'd TELL them that / CLEARLY.",
+   "cueZh": "傷者：明確承諾",
+   "cueKeywords": [
+    "never leave them behind"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 119.775,
+    "end": 122.688
+   }
+  },
+  {
+   "id": "q4-b1",
+   "q": "Q4",
+   "sub": "健康的人不配合",
+   "text": "If the person who refuses is one of the healthy members, I'd remind them that we need their energy to get water and build the shelter.",
+   "zh": "如果是健康的成員，我會提醒他：我們需要他的體力去取水、搭避難所。",
+   "chunks": [
+    "If the person who refuses is",
+    "I'd remind them that we need"
+   ],
+   "prosody": "If the person who REFUSES / is one of the HEALTHY members / I'd REMIND them / that we NEED their energy / to get WATER / and build the SHELTER.",
+   "cueZh": "健康者：他很重要",
+   "cueKeywords": [
+    "if the person who refuses is",
+    "remind them that we need"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 123.05,
+    "end": 129.338
+   }
+  },
+  {
+   "id": "q4-b2",
+   "q": "Q4",
+   "sub": "健康的人不配合",
+   "text": "I'd explain that if they take the boat out alone and it breaks, we lose a strong teammate and our backup plan at the same time.",
+   "zh": "我會說明，如果他一個人開船出去又壞了，我們會同時失去一個強壯的隊友和備案。",
+   "chunks": [
+    "I'd explain that if",
+    "we lose",
+    "at the same time"
+   ],
+   "prosody": "I'd exPLAIN that / if they take the boat out ALONE / and it BREAKS / we lose a STRONG teammate / AND our BACKUP plan / at the SAME time.",
+   "cueZh": "健康者：說代價",
+   "cueKeywords": [
+    "we lose … and …",
+    "at the same time"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 129.7,
+    "end": 135.825
+   }
+  },
+  {
+   "id": "q4-b3",
+   "q": "Q4",
+   "sub": "健康的人不配合",
+   "text": "I'd suggest they lead the boat repair as our backup plan, so their idea still counts.",
+   "zh": "我會建議由他帶頭修船當備案，讓他的想法仍然被採用。",
+   "chunks": [
+    "I'd suggest they lead",
+    "so their idea still counts"
+   ],
+   "prosody": "I'd suggest they LEAD the boat repair / as our BACKUP plan / so their IDEA / still COUNTS.",
+   "cueZh": "健康者：讓他帶頭做備案",
+   "cueKeywords": [
+    "suggest they lead",
+    "their idea still counts"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 136.188,
+    "end": 140.475
+   }
+  },
+  {
+   "id": "q4-b4",
+   "q": "Q4",
+   "sub": "健康的人不配合",
+   "text": "But I'd ask them not to go alone, because splitting up puts everyone at risk.",
+   "zh": "但我會請他不要單獨行動，因為分開會讓大家都有危險。",
+   "chunks": [
+    "But I'd ask them not to go alone",
+    "puts everyone at risk"
+   ],
+   "prosody": "But I'd ASK them / NOT to go alone / because splitting UP / puts EVERYONE at risk.",
+   "cueZh": "健康者：底線不分開",
+   "cueKeywords": [
+    "not to go alone",
+    "puts everyone at risk"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 140.838,
+    "end": 144.338
+   }
+  },
+  {
+   "id": "q4-r1",
+   "q": "Q4",
+   "sub": "五步驟（gd-07）",
+   "from": "gd-07-qa-member-refuses",
+   "text": "First, I'd ask him why he disagrees. He might have noticed a risk we missed.",
+   "zh": "1. 先聽原因",
+   "chunks": [
+    "He might have noticed a risk we missed"
+   ],
+   "cueZh": "1. 先聽原因",
+   "cueKeywords": [
+    "ask him why",
+    "a risk we missed"
+   ],
+   "audio": {
+    "src": "lessons/gd-07-qa-member-refuses/audio.m4a?v=1796312893",
+    "start": 25.95,
+    "end": 30.288
+   }
+  },
+  {
+   "id": "q4-r2",
+   "q": "Q4",
+   "sub": "五步驟（gd-07）",
+   "from": "gd-07-qa-member-refuses",
+   "text": "Then I'd walk him through the pros and cons together, based on facts, not opinions.",
+   "zh": "2. 一起看事實",
+   "chunks": [
+    "walk him through the pros and cons",
+    "based on facts, not opinions"
+   ],
+   "cueZh": "2. 一起看事實",
+   "cueKeywords": [
+    "walk him through",
+    "based on facts"
+   ],
+   "audio": {
+    "src": "lessons/gd-07-qa-member-refuses/audio.m4a?v=1796312893",
+    "start": 30.65,
+    "end": 34.95
+   }
+  },
+  {
+   "id": "q4-r3",
+   "q": "Q4",
+   "sub": "五步驟（gd-07）",
+   "from": "gd-07-qa-member-refuses",
+   "text": "I'd remind him that we all want the same thing: to get everyone home safely.",
+   "zh": "3. 找共同目標",
+   "chunks": [
+    "we all want the same thing"
+   ],
+   "cueZh": "3. 找共同目標",
+   "cueKeywords": [
+    "remind him",
+    "the same thing"
+   ],
+   "audio": {
+    "src": "lessons/gd-07-qa-member-refuses/audio.m4a?v=1796312893",
+    "start": 35.312,
+    "end": 38.925
+   }
+  },
+  {
+   "id": "q4-r4",
+   "q": "Q4",
+   "sub": "五步驟（gd-07）",
+   "from": "gd-07-qa-member-refuses",
+   "text": "If part of his idea makes sense, I'd include it, for example as a backup plan, so he feels heard.",
+   "zh": "4. 把他的想法納進來",
+   "chunks": [
+    "If part of his idea makes sense",
+    "so he feels heard"
+   ],
+   "cueZh": "4. 把他的想法納進來",
+   "cueKeywords": [
+    "part of his idea",
+    "feels heard"
+   ],
+   "audio": {
+    "src": "lessons/gd-07-qa-member-refuses/audio.m4a?v=1796312893",
+    "start": 39.288,
+    "end": 44.688
+   }
+  },
+  {
+   "id": "q4-r5",
+   "q": "Q4",
+   "sub": "五步驟（gd-07）",
+   "from": "gd-07-qa-member-refuses",
+   "text": "If he still disagrees, I wouldn't force him to change his mind, but I'd explain that in an emergency we need one unified plan, and splitting up would put everyone at risk.",
+   "zh": "5. 底線：不分開行動",
+   "chunks": [
+    "I wouldn't force him to change his mind",
+    "we need one unified plan"
+   ],
+   "cueZh": "5. 底線：不分開行動",
+   "cueKeywords": [
+    "wouldn't force him",
+    "one unified plan"
+   ],
+   "audio": {
+    "src": "lessons/gd-07-qa-member-refuses/audio.m4a?v=1796312893",
+    "start": 45.05,
+    "end": 53.85
+   }
+  },
+  {
+   "id": "q4-r6",
+   "q": "Q4",
+   "sub": "五步驟（gd-07）",
+   "from": "gd-07-qa-member-refuses",
+   "text": "I think this is similar to the cockpit. Everyone should feel free to speak up, and the team should listen.",
+   "zh": "這跟駕駛艙很像：每個人都可以提出意見，團隊要傾聽。",
+   "chunks": [
+    "I think this is similar to the cockpit",
+    "feel free to speak up"
+   ],
+   "cueZh": "加分：連到駕駛艙",
+   "cueKeywords": [
+    "similar to the cockpit",
+    "speak up"
+   ],
+   "audio": {
+    "src": "lessons/gd-07-qa-member-refuses/audio.m4a?v=1796312893",
+    "start": 54.212,
+    "end": 59.05
+   }
+  },
+  {
+   "id": "q4-r7",
+   "q": "Q4",
+   "sub": "五步驟（gd-07）",
+   "from": "gd-07-qa-member-refuses",
+   "text": "But once a decision is made, the crew has to act on one plan together. And if new information comes in, we can always review it.",
+   "zh": "但決定之後，機組要一起執行同一個計畫；有新資訊時隨時可以再檢討。",
+   "chunks": [
+    "once a decision is made",
+    "act on one plan together",
+    "we can always review it"
+   ],
+   "cueZh": "加分：決定後一起執行",
+   "cueKeywords": [
+    "once a decision is made",
+    "act on one plan"
+   ],
+   "audio": {
+    "src": "lessons/gd-07-qa-member-refuses/audio.m4a?v=1796312893",
+    "start": 59.413,
+    "end": 66.062
+   }
+  },
+  {
+   "id": "tt-01",
+   "q": "TT",
+   "text": "I really like your point about the storm, and I'd like to add that wet wood won't burn anyway.",
+   "zh": "我很認同你講暴風雨那點，補充一下：濕柴反正也點不著。",
+   "chunks": [
+    "I really like your point about",
+    "and I'd like to add that"
+   ],
+   "prosody": "I REALLY like your point about the STORM / and I'd like to ADD that / WET wood won't burn ANYway.",
+   "cueZh": "肯定＋補充",
+   "cueKeywords": [
+    "your point about",
+    "I'd like to add that"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 144.7,
+    "end": 148.525
+   }
+  },
+  {
+   "id": "tt-02",
+   "q": "TT",
+   "text": "Since we're short on time, can we agree on building the shelter first and move on to the next question?",
+   "zh": "時間不多，我們能先同意搭避難所，然後進下一題嗎？",
+   "chunks": [
+    "Since we're short on time",
+    "can we agree on",
+    "move on to the next question"
+   ],
+   "prosody": "Since we're SHORT on time / can we AGREE on / building the SHELTER first / and move ON / to the NEXT question?",
+   "cueZh": "控時推進",
+   "cueKeywords": [
+    "short on time",
+    "can we agree on",
+    "move on to"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 148.887,
+    "end": 153.912
+   }
+  },
+  {
+   "id": "tt-03",
+   "q": "TT",
+   "text": "That's a fair point. Can I add one thing?",
+   "zh": "有道理。我可以補充一點嗎？",
+   "chunks": [
+    "That's a fair point",
+    "Can I add one thing?"
+   ],
+   "prosody": "That's a FAIR point. / Can I add ONE thing?",
+   "cueZh": "禮貌插話",
+   "cueKeywords": [
+    "fair point",
+    "add one thing"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 154.275,
+    "end": 156.55
+   }
+  },
+  {
+   "id": "tt-04",
+   "q": "TT",
+   "text": "Sorry, please go ahead.",
+   "zh": "不好意思，你先說。（兩人同時開口時）",
+   "chunks": [
+    "Sorry, please go ahead"
+   ],
+   "prosody": "SORRY / please go aHEAD.",
+   "cueZh": "讓對方先講",
+   "cueKeywords": [
+    "go ahead"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 156.912,
+    "end": 158.188
+   }
+  },
+  {
+   "id": "tt-05",
+   "q": "TT",
+   "text": "Just to check, are we all okay with this before we move on?",
+   "zh": "確認一下，進下一題前大家都 OK 嗎？",
+   "chunks": [
+    "Just to check",
+    "are we all okay with this",
+    "before we move on"
+   ],
+   "prosody": "Just to CHECK / are we ALL okay with this / before we move ON?",
+   "cueZh": "確認共識",
+   "cueKeywords": [
+    "just to check",
+    "before we move on"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 158.55,
+    "end": 161.488
+   }
+  },
+  {
+   "id": "tt-06",
+   "q": "TT",
+   "text": "Ken, you mentioned the water earlier. Could you say a bit more?",
+   "zh": "Ken，你剛剛提到水，可以多說一點嗎？",
+   "chunks": [
+    "you mentioned",
+    "Could you say a bit more?"
+   ],
+   "prosody": "KEN / you mentioned the WATER earlier. / Could you say a bit MORE?",
+   "cueZh": "邀請別人展開",
+   "cueKeywords": [
+    "you mentioned … earlier",
+    "say a bit more"
+   ],
+   "audio": {
+    "src": "cases/pacific-island/audio.m4a?v=1796398255",
+    "start": 161.85,
+    "end": 165.137
+   }
+  },
+  {
+   "id": "tt-r1",
+   "q": "TT",
+   "from": "gd-01-core-8",
+   "text": "Shall we start by quickly going over the situation?",
+   "zh": "我們先快速整理一下狀況好嗎？",
+   "chunks": [
+    "Shall we start by"
+   ],
+   "cueZh": "開場",
+   "cueKeywords": [
+    "shall we start by",
+    "going over"
+   ],
+   "audio": {
+    "src": "lessons/gd-01-core-8/audio.m4a?v=1796312911",
+    "start": 0.1,
+    "end": 2.675
+   }
+  },
+  {
+   "id": "tt-r2",
+   "q": "TT",
+   "from": "gd-01-core-8",
+   "text": "We have about 20 minutes, so how about five minutes per task?",
+   "zh": "我們約 20 分鐘，每題 5 分鐘如何？",
+   "chunks": [
+    "so how about"
+   ],
+   "cueZh": "分配時間",
+   "cueKeywords": [
+    "we have about",
+    "how about … per task"
+   ],
+   "audio": {
+    "src": "lessons/gd-01-core-8/audio.m4a?v=1796312911",
+    "start": 3.038,
+    "end": 6.175
+   }
+  },
+  {
+   "id": "tt-r3",
+   "q": "TT",
+   "from": "gd-01-core-8",
+   "text": "Building on what Ken said, the storm has to come first.",
+   "zh": "延續 Ken 說的，暴風雨要先處理。",
+   "chunks": [
+    "Building on what",
+    "has to come first"
+   ],
+   "cueZh": "接話",
+   "cueKeywords": [
+    "building on what … said"
+   ],
+   "audio": {
+    "src": "lessons/gd-01-core-8/audio.m4a?v=1796312911",
+    "start": 11.037,
+    "end": 13.75
+   }
+  },
+  {
+   "id": "tt-r4",
+   "q": "TT",
+   "from": "gd-01-core-8",
+   "text": "Mia, we haven't heard from you yet. What do you think?",
+   "zh": "Mia，還沒聽到你的想法，你覺得呢？",
+   "chunks": [
+    "we haven't heard from you yet",
+    "What do you think?"
+   ],
+   "cueZh": "邀請安靜的人",
+   "cueKeywords": [
+    "haven't heard from you yet"
+   ],
+   "audio": {
+    "src": "lessons/gd-01-core-8/audio.m4a?v=1796312911",
+    "start": 18.262,
+    "end": 20.8
+   }
+  },
+  {
+   "id": "tt-r5",
+   "q": "TT",
+   "from": "gd-01-core-8",
+   "text": "It sounds like most of us agree on shelter first. Is everyone okay with that?",
+   "zh": "聽起來多數人同意先搭避難所，大家 OK 嗎？",
+   "chunks": [
+    "It sounds like most of us agree on",
+    "Is everyone okay with that?"
+   ],
+   "cueZh": "推向共識",
+   "cueKeywords": [
+    "sounds like most of us agree",
+    "everyone okay with that"
+   ],
+   "audio": {
+    "src": "lessons/gd-01-core-8/audio.m4a?v=1796312911",
+    "start": 21.163,
+    "end": 25.137
+   }
+  },
+  {
+   "id": "tt-r6",
+   "q": "TT",
+   "from": "gd-01-core-8",
+   "text": "So to sum up, we've agreed to build a shelter before the storm.",
+   "zh": "總結一下，我們同意在暴風雨前搭好避難所。",
+   "chunks": [
+    "So to sum up",
+    "we've agreed to"
+   ],
+   "cueZh": "總結",
+   "cueKeywords": [
+    "so to sum up",
+    "we've agreed to"
+   ],
+   "audio": {
+    "src": "lessons/gd-01-core-8/audio.m4a?v=1796312911",
+    "start": 25.5,
+    "end": 28.3
+   }
+  }
+ ]
+}
