@@ -198,7 +198,12 @@ function makeCard(it, i) {
     <div class="en"></div>
     <div class="prosody"></div>
     <div class="zh"></div>
-    <div class="cue"><div class="cue-zh"></div><div class="cue-keys"></div><button class="reveal">看答案</button></div>`;
+    <div class="cue"><div class="cue-zh"></div><div class="cue-keys"></div><button class="reveal">看答案</button></div>
+    <div class="compare" hidden>
+      <div class="cmp-head"><span class="cmp-legend"><i class="lg-brian"></i>Brian <i class="lg-you"></i>你</span><span class="cmp-stats"></span></div>
+      <canvas height="130"></canvas>
+      <div class="cmp-hint">上半：語調高低（重音字通常是高點）　下半：音量起伏　灰色虛線：原音換氣的位置　兩條線已對齊成一樣長，方便比形狀</div>
+    </div>`;
   c.querySelector('.src').textContent = it.from ? `沿用 ${it.from.slice(0, 5)}` : '';
   c.querySelector('.en').append(markChunks(it.parts || [it.text], it.chunks || []));
   c.querySelector('.prosody').textContent = it.prosody || '';
@@ -207,6 +212,7 @@ function makeCard(it, i) {
   for (const k of it.cueKeywords || []) c.querySelector('.cue-keys').append(Object.assign(document.createElement('span'), { className: 'key', textContent: k }));
   paintMastery(c, it.id);
   paintRec(it.id, c);
+  if (analyses.has(it.id)) drawCompare(c, analyses.get(it.id));
 
   c.querySelector('.play-one').onclick = () => select(i, true);
   c.querySelector('.rec-btn').onclick = () => manualRecord(i);
@@ -366,8 +372,10 @@ async function startRec(id) {
     r.onstop = () => {
       const old = recordings.get(id);
       if (old) URL.revokeObjectURL(old);
-      recordings.set(id, URL.createObjectURL(new Blob(chunks, { type: 'audio/webm' })));
+      const blob = new Blob(chunks, { type: 'audio/webm' });
+      recordings.set(id, URL.createObjectURL(blob));
       paintRec(id);
+      analyzeTake(id, blob);
       resolve();
     };
   });
@@ -437,6 +445,141 @@ async function abCompare(it) {
   setStatus('B：你的錄音');
   await playMine(it.id, token);
   if (!token.cancelled) setStatus();
+}
+
+// ---------- A/B analysis: loudness envelope + pitch contour ----------
+const analyses = new Map();   // item id -> { brian, you } features of the latest take
+const decodedSrc = new Map(); // audio src -> Promise<AudioBuffer>
+let decodeCtx = null;
+const HOP = 0.02, WIN = 0.04, RATE = 16000;
+
+function decode(arrayBuffer) {
+  decodeCtx = decodeCtx || new AudioContext();
+  return decodeCtx.decodeAudioData(arrayBuffer);
+}
+
+function decodeSrc(src) {
+  if (!decodedSrc.has(src)) decodedSrc.set(src, fetch(src).then(r => r.arrayBuffer()).then(decode));
+  return decodedSrc.get(src);
+}
+
+// mono, roughly 16 kHz samples of buf between t0 and t1 seconds
+function samples(buf, t0 = 0, t1 = buf.duration) {
+  const step = Math.max(1, Math.round(buf.sampleRate / RATE));
+  const a = Math.max(0, Math.floor(t0 * buf.sampleRate)), b = Math.min(buf.length, Math.floor(t1 * buf.sampleRate));
+  const out = new Float32Array(Math.max(0, Math.floor((b - a) / step)));
+  for (let c = 0; c < buf.numberOfChannels; c++) {
+    const d = buf.getChannelData(c);
+    for (let i = 0; i < out.length; i++) out[i] += d[a + i * step] / buf.numberOfChannels;
+  }
+  return { x: out, sr: buf.sampleRate / step };
+}
+
+function pitchAt(x, s, win, sr) {
+  const minLag = Math.floor(sr / 400), maxLag = Math.min(Math.floor(sr / 70), win - 1);
+  let e0 = 0;
+  for (let i = s; i < s + win; i++) e0 += x[i] * x[i];
+  if (!e0) return 0;
+  let best = 0, bestLag = 0;
+  for (let lag = minLag; lag <= maxLag; lag++) {
+    let c = 0, e1 = 0;
+    for (let i = s; i < s + win - lag; i++) { c += x[i] * x[i + lag]; e1 += x[i + lag] * x[i + lag]; }
+    const r = c / Math.sqrt(e0 * e1 + 1e-12);
+    if (r > best) { best = r; bestLag = lag; }
+  }
+  return best > 0.6 ? sr / bestLag : 0;
+}
+
+// Frame-by-frame loudness (0–1) and pitch (semitones from the speaker's own median), silence trimmed.
+function features({ x, sr }) {
+  const hop = Math.round(HOP * sr), win = Math.round(WIN * sr);
+  let rms = [];
+  for (let s = 0; s + win <= x.length; s += hop) {
+    let e = 0;
+    for (let i = s; i < s + win; i++) e += x[i] * x[i];
+    rms.push(Math.sqrt(e / win));
+  }
+  const peak = Math.max(...rms, 1e-9);
+  const loud = rms.map(v => v / peak);
+  let first = loud.findIndex(v => v > 0.08), last = loud.length - 1 - [...loud].reverse().findIndex(v => v > 0.08);
+  if (first < 0) return null;
+  first = Math.max(0, first - 2); last = Math.min(loud.length - 1, last + 2);
+  const f0 = [];
+  for (let k = first; k <= last; k++) f0.push(loud[k] > 0.12 ? pitchAt(x, k * hop, win, sr) : 0);
+  const voiced = f0.filter(Boolean).sort((a, b) => a - b);
+  const median = voiced[Math.floor(voiced.length / 2)] || 1;
+  const semis = f0.map((f, i) => {
+    if (!f) return null;
+    const near = [f0[i - 1], f, f0[i + 1]].filter(Boolean).sort((a, b) => a - b);
+    return Math.max(-8, Math.min(8, 12 * Math.log2(near[Math.floor(near.length / 2)] / median)));
+  });
+  return { loud: loud.slice(first, last + 1), semis, start: first * HOP, dur: (last - first + 1) * HOP };
+}
+
+async function analyzeTake(id, blob) {
+  const it = data.items.find(x => x.id === id);
+  if (!it) return;
+  try {
+    const [orig, mine] = await Promise.all([decodeSrc(it.audio.src), blob.arrayBuffer().then(decode)]);
+    const brian = features(samples(orig, it.audio.start, it.audio.end + END_PAD));
+    const you = features(samples(mine));
+    if (!brian) return;
+    // breath marks: where the original pauses, as a fraction of its trimmed length
+    brian.marks = (it.audio.segments || []).slice(1).map(([s]) => (s - it.audio.start - brian.start) / brian.dur);
+    analyses.set(id, { brian, you });
+    const card = $('cards').querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+    if (card) drawCompare(card, analyses.get(id));
+  } catch (e) {
+    console.warn('analysis failed', e);
+  }
+}
+
+function drawCompare(card, { brian, you }) {
+  const box = card.querySelector('.compare');
+  box.hidden = false;
+  const stats = box.querySelector('.cmp-stats');
+  if (!you) { stats.textContent = '沒有錄到聲音，檢查一下麥克風'; return; }
+  const diff = Math.round((you.dur / brian.dur - 1) * 100);
+  stats.textContent = `原音 ${brian.dur.toFixed(1)} 秒 · 你 ${you.dur.toFixed(1)} 秒` +
+    (Math.abs(diff) < 8 ? '（速度差不多 👍）' : diff > 0 ? `（慢 ${diff}%）` : `（快 ${-diff}%）`);
+  const cv = box.querySelector('canvas');
+  const W = cv.clientWidth || 600, H = 130, dpr = devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext('2d');
+  g.scale(dpr, dpr);
+  g.clearRect(0, 0, W, H);
+  const css = getComputedStyle(document.documentElement);
+  const blue = css.getPropertyValue('--accent').trim() || '#2f6fdb', orange = '#e8833a', grid = css.getPropertyValue('--line').trim();
+  const pitchH = 74, loudTop = 84, loudH = H - loudTop - 2;
+  g.strokeStyle = grid; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(0, pitchH / 2); g.lineTo(W, pitchH / 2); g.moveTo(0, loudTop - 5); g.lineTo(W, loudTop - 5); g.stroke();
+  g.setLineDash([4, 4]);
+  for (const m of brian.marks || []) if (m > 0 && m < 1) { g.beginPath(); g.moveTo(m * W, 0); g.lineTo(m * W, H); g.stroke(); }
+  g.setLineDash([]);
+  const px = (i, n) => n > 1 ? (i / (n - 1)) * W : 0;
+  const loudArea = (f, color, fill) => {
+    g.beginPath();
+    g.moveTo(0, H - 2);
+    f.loud.forEach((v, i) => g.lineTo(px(i, f.loud.length), H - 2 - v * loudH));
+    g.lineTo(W, H - 2);
+    if (fill) { g.fillStyle = color; g.globalAlpha = 0.22; g.fill(); g.globalAlpha = 1; }
+    else { g.strokeStyle = color; g.lineWidth = 1.5; g.stroke(); }
+  };
+  const pitchLine = (f, color) => {
+    g.strokeStyle = color; g.lineWidth = 2.2; g.beginPath();
+    let on = false;
+    f.semis.forEach((v, i) => {
+      if (v === null) { on = false; return; }
+      const y = pitchH / 2 - (v / 8) * (pitchH / 2 - 3);
+      if (on) g.lineTo(px(i, f.semis.length), y); else g.moveTo(px(i, f.semis.length), y);
+      on = true;
+    });
+    g.stroke();
+  };
+  loudArea(brian, blue, true);
+  loudArea(you, orange, false);
+  pitchLine(brian, blue);
+  pitchLine(you, orange);
 }
 
 let actx = null;
