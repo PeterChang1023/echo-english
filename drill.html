@@ -199,11 +199,11 @@ function makeCard(it, i) {
     <div class="prosody"></div>
     <div class="zh"></div>
     <div class="cue"><div class="cue-zh"></div><div class="cue-keys"></div><button class="reveal">看答案</button></div>
-    <div class="compare" hidden>
-      <div class="cmp-head"><span class="cmp-legend"><i class="lg-brian"></i>Brian <i class="lg-you"></i>你</span><span class="cmp-stats"></span></div>
+    <details class="compare" hidden>
+      <summary class="cmp-head"><span class="cmp-toggle">對比圖</span><span class="cmp-legend"><i class="lg-brian"></i>Brian <i class="lg-you"></i>你</span><span class="cmp-stats"></span></summary>
       <canvas height="130"></canvas>
       <div class="cmp-hint">上半：語調高低（重音字通常是高點）　下半：音量起伏　灰色虛線：原音換氣的位置　兩條線已對齊成一樣長，方便比形狀</div>
-    </div>`;
+    </details>`;
   c.querySelector('.src').textContent = it.from ? `沿用 ${it.from.slice(0, 5)}` : '';
   c.querySelector('.en').append(markChunks(it.parts || [it.text], it.chunks || []));
   c.querySelector('.prosody').textContent = it.prosody || '';
@@ -212,6 +212,13 @@ function makeCard(it, i) {
   for (const k of it.cueKeywords || []) c.querySelector('.cue-keys').append(Object.assign(document.createElement('span'), { className: 'key', textContent: k }));
   paintMastery(c, it.id);
   paintRec(it.id, c);
+  const cmp = c.querySelector('.compare');
+  cmp.open = settings.cmpOpen !== false;
+  cmp.addEventListener('toggle', () => {
+    settings.cmpOpen = cmp.open;   // remember the choice for the other cards too
+    save(SETTINGS_KEY, settings);
+    if (cmp.open && analyses.has(it.id)) drawCompare(c, analyses.get(it.id));
+  });
   if (analyses.has(it.id)) drawCompare(c, analyses.get(it.id));
 
   c.querySelector('.play-one').onclick = () => select(i, true);
@@ -542,6 +549,7 @@ function drawCompare(card, { brian, you }) {
   const diff = Math.round((you.dur / brian.dur - 1) * 100);
   stats.textContent = `原音 ${brian.dur.toFixed(1)} 秒 · 你 ${you.dur.toFixed(1)} 秒` +
     (Math.abs(diff) < 8 ? '（速度差不多 👍）' : diff > 0 ? `（慢 ${diff}%）` : `（快 ${-diff}%）`);
+  if (!box.open) return;   // drawn when opened
   const cv = box.querySelector('canvas');
   const W = cv.clientWidth || 600, H = 130, dpr = devicePixelRatio || 1;
   cv.width = W * dpr; cv.height = H * dpr;

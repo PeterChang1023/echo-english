@@ -196,3 +196,10 @@ label.weak-only { display: flex; align-items: center; gap: 6px; margin: 0; font-
 .lg-you { background: #e8833a; }
 .cmp-stats { font-weight: 600; }
 .cmp-hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.compare > summary { cursor: pointer; list-style: none; align-items: center; }
+.compare > summary::-webkit-details-marker { display: none; }
+.cmp-toggle { font-size: 12px; border: 1px solid var(--line); border-radius: 6px; padding: 1px 8px; color: var(--muted); }
+.cmp-toggle::before { content: '▸ 打開'; }
+.compare[open] .cmp-toggle::before { content: '▾ 收起'; }
+.compare > summary .cmp-legend { margin-right: auto; }
+.compare:not([open]) .cmp-legend { display: none; }
