@@ -14,6 +14,7 @@
   </nav>
   <h1>課程</h1>
   <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="drills"></div>
   <ul id="list" class="lesson-list"></ul>
   <p id="empty" class="muted" hidden>還沒有任何課程。</p>
 </div>
@@ -31,6 +32,27 @@ if (!CATEGORIES.some(c => c.id === current)) {
 }
 
 let lessons = [];
+let cases = [];
+fetch('cases/index.json', { cache: 'no-store' })
+  .then(r => r.ok ? r.json() : [])
+  .catch(() => [])
+  .then(all => { cases = all; showDrills(); });
+
+// Case-study drills (drill.html) are interview practice, so they only show on that tab.
+function showDrills() {
+  const box = document.getElementById('drills');
+  box.innerHTML = '';
+  if (current !== 'interview') return;
+  for (const c of cases) {
+    const a = document.createElement('a');
+    a.className = 'drill-entry';
+    a.href = `drill.html?case=${encodeURIComponent(c.id)}`;
+    a.innerHTML = '<div class="title"></div><div class="meta"></div>';
+    a.querySelector('.title').textContent = `🏝️ 題組練習：${c.title}`;
+    a.querySelector('.meta').textContent = `${c.count} 句 · 連續跟讀・盲聽・意圖提取`;
+    box.append(a);
+  }
+}
 fetch('lessons/index.json', { cache: 'no-store' })
   .then(r => r.ok ? r.json() : [])
   .catch(() => [])
@@ -41,6 +63,7 @@ function show(cat) {
   try { localStorage.setItem('category', cat); } catch (e) {}
   history.replaceState(null, '', `?cat=${cat}`);
   adminLink.href = `admin.html?cat=${cat}`;
+  showDrills();
   const tabs = document.getElementById('tabs');
   tabs.innerHTML = '';
   for (const c of CATEGORIES) {
