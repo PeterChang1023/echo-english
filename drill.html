@@ -45,7 +45,7 @@
       </div>
       <div class="seg-group" id="reps" data-key="reps">
         <span class="seg-label">每句</span>
-        <button data-v="1">1 次</button><button data-v="2">2 次</button><button data-v="3">3 次</button>
+        <button data-v="1">1 次</button><button data-v="2">2 次</button><button data-v="3">3 次</button><button data-v="0" title="同一句一直重複，按 ⏭ 才換下一句">∞</button>
       </div>
       <div class="seg-group" id="ratio" data-key="ratio">
         <span class="seg-label">留白</span>
@@ -631,8 +631,8 @@ async function startFlow() {
       const card = cards()[cur];
       const breaths = ((it.audio.segments || []).length - 1) * +settings.breath;
       const gap = (it.audio.end - it.audio.start) / +settings.rate * +settings.ratio + Math.max(0, breaths) + GAP_BASE;
-      for (let r = 1; r <= reps && !token.cancelled; r++) {
-        const rep = reps > 1 ? `第 ${r} / ${reps} 次` : '';
+      for (let r = 1; (reps === 0 || r <= reps) && !token.cancelled; r++) {
+        const rep = reps === 0 ? `第 ${r} 次 · 按 ⏭ 換下一句` : reps > 1 ? `第 ${r} / ${reps} 次` : '';
         if (settings.mode === '3') {
           card.classList.remove('peek');
           setStatus([rep, '先自己講'].filter(Boolean).join(' · '));
