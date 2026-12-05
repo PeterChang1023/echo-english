@@ -15,22 +15,58 @@
    {
     "id": "Q1",
     "tag": "Prioritizing",
-    "text": "What should your team prioritize to maximize everyone's chances of survival?"
+    "text": "What should your team prioritize to maximize everyone's chances of survival?",
+    "zh": "你們的團隊應該優先做什麼，才能讓所有人的存活機會最大？",
+    "targets": [
+     "since we only have",
+     "our first step should be",
+     "instead of",
+     "the main reason is that",
+     "comes next",
+     "less urgent"
+    ]
    },
    {
     "id": "Q2",
     "tag": "Sharing Resources",
-    "text": "How would you distribute the limited food, water, and available materials among the four survivors?"
+    "text": "How would you distribute the limited food, water, and available materials among the four survivors?",
+    "zh": "你們會如何在四位倖存者之間分配有限的食物、水和可用的材料？",
+    "targets": [
+     "instead of giving everyone",
+     "share based on",
+     "for example",
+     "burn more energy",
+     "two of us can",
+     "in one place"
+    ]
    },
    {
     "id": "Q3",
     "tag": "Weighing Risks",
-    "text": "Would you rather repair the boat and attempt to leave the island, or stay and wait for rescue? Why?"
+    "text": "Would you rather repair the boat and attempt to leave the island, or stay and wait for rescue? Why?",
+    "zh": "你們會選擇修船、嘗試離開小島，還是留下來等待救援？為什麼？",
+    "targets": [
+     "looking at the risks",
+     "much safer to",
+     "rather than",
+     "very little chance",
+     "especially since",
+     "as a backup plan"
+    ]
    },
    {
     "id": "Q4",
     "tag": "Handling Disagreement",
-    "text": "If one member refuses to follow the group's decision, how would you handle the disagreement?"
+    "text": "If one member refuses to follow the group's decision, how would you handle the disagreement?",
+    "zh": "如果有一位成員拒絕遵從團隊的決定，你會如何處理這個分歧？",
+    "targets": [
+     "listen to why",
+     "that's understandable",
+     "a middle ground",
+     "stick together",
+     "the same thing",
+     "part of the team"
+    ]
    }
   ],
   "extraGroups": [

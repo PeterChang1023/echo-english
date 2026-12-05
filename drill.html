@@ -31,6 +31,7 @@
       <button id="prev" title="上一句">⏮</button>
       <button id="next" title="下一句">⏭</button>
       <span class="flow-status" id="status"></span>
+      <button class="mock-open" id="mock-open">🎤 實戰模擬</button>
     </div>
     <div class="echo-bar" id="echo-bar" hidden>
       <div class="echo-fill" id="echo-fill"></div>
@@ -77,6 +78,43 @@
     </div>
   </div>
 
+  <section class="mock" id="mock" hidden>
+    <div class="mock-top">
+      <h2>🎤 實戰模擬 Mock Speak</h2>
+      <button id="mock-close" title="關閉">✕</button>
+    </div>
+    <div class="drill-row settings">
+      <div class="seg-group" id="mock-q" data-key="mockQ"><span class="seg-label">題目</span></div>
+      <div class="seg-group" id="mock-secs" data-key="mockSecs">
+        <span class="seg-label">時間</span>
+        <button data-v="45">45 秒</button><button data-v="60">60 秒</button><button data-v="90">90 秒</button>
+      </div>
+      <div class="seg-group" id="mock-lang" data-key="mockLang">
+        <span class="seg-label">題目語言</span>
+        <button data-v="en">英文</button><button data-v="zh" title="星宇模式：看中文題目，用英文回答">中文（星宇）</button>
+      </div>
+    </div>
+    <p class="mock-question" id="mock-question"></p>
+    <div class="mock-run">
+      <button class="flow-btn primary" id="mock-start">▶ 開始作答</button>
+      <span class="mock-timer" id="mock-timer"></span>
+      <span class="mock-state" id="mock-state"></span>
+    </div>
+    <div class="mock-label">目標骨架 <span class="muted" id="mock-score"></span></div>
+    <div class="mock-chips" id="mock-targets"></div>
+    <div class="mock-label">其他講到的骨架</div>
+    <div class="mock-chips bonus" id="mock-bonus"><span class="muted">（還沒有）</span></div>
+    <div class="mock-label">即時逐字稿</div>
+    <div class="mock-transcript" id="mock-transcript"><span class="muted">按「開始作答」後，你說的英文會出現在這裡。</span></div>
+    <div class="mock-result" id="mock-result" hidden>
+      <div class="mock-summary" id="mock-summary"></div>
+      <audio id="mock-audio" controls></audio>
+      <button id="mock-copy">📋 複製逐字稿（貼給 Claude 幫你修）</button>
+    </div>
+    <div class="mock-label">最近紀錄（這一題）</div>
+    <table class="mock-history" id="mock-history"></table>
+  </section>
+
   <div id="cards" class="cards"></div>
   <p id="empty" class="muted" hidden>這個篩選下沒有句子。</p>
 </div>
@@ -91,7 +129,7 @@ const GAP_BASE = 1.2;
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
-const settings = Object.assign({ mode: '1', reps: '1', ratio: '1.4', rate: '1', breath: '0.5', rec: '0', q: 'all', weakOnly: false }, load(SETTINGS_KEY, {}));
+const settings = Object.assign({ mode: '1', reps: '1', ratio: '1.4', rate: '1', breath: '0.5', rec: '0', q: 'all', weakOnly: false, mockQ: 'Q1', mockSecs: '60', mockLang: 'en' }, load(SETTINGS_KEY, {}));
 const mastery = load(MASTERY_KEY, {});
 
 let data = null;
@@ -127,7 +165,15 @@ function init(d) {
     b.title = g.text;
     $('q').append(b);
   }
+  for (const t of d.brief.tasks) {
+    const b = document.createElement('button');
+    b.dataset.v = t.id;
+    b.textContent = t.id;
+    b.title = t.tag;
+    $('mock-q').append(b);
+  }
   for (const g of document.querySelectorAll('.seg-group')) setupGroup(g);
+  mockSetup();
   $('weak-only').checked = settings.weakOnly;
   $('weak-only').onchange = e => { settings.weakOnly = e.target.checked; save(SETTINGS_KEY, settings); rebuild(); };
   rebuild();
@@ -146,6 +192,7 @@ function setupGroup(g) {
     if (key === 'mode') applyMode();
     if (key === 'rate') for (const a of audios.values()) a.playbackRate = +settings.rate;
     if (key === 'rec' && settings.rec === '1') getMic().catch(micDenied);
+    if (key.startsWith('mock')) mockReset();
   });
   sync();
 }
@@ -688,6 +735,205 @@ function stopFlow() {
   stopAudio();
   $('flow').textContent = '▶ 開始連續跟讀';
   $('flow').classList.remove('on');
+}
+
+
+// ---------- Mock Speak (phase 3) ----------
+const MOCK_KEY = `drill:${caseId}:mock`;
+let mock = null;   // the running attempt
+
+function mockTask() { return data.brief.tasks.find(t => t.id === settings.mockQ) || data.brief.tasks[0]; }
+
+function mockSetup() {
+  $('mock-open').onclick = () => { stopFlow(); $('mock').hidden = false; mockReset(); $('mock').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  $('mock-close').onclick = () => { mockStop(true); $('mock').hidden = true; };
+  $('mock-start').onclick = () => { if (mock) mockStop(); else mockStart(); };
+  $('mock-copy').onclick = mockCopy;
+}
+
+// lower-case words with contractions spelled out, so "I'd" in a chunk matches "I would" from the recognizer
+function words(text) {
+  return text.toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/\bwon't\b/g, 'will not').replace(/\bcan't\b/g, 'can not').replace(/n't\b/g, ' not')
+    .replace(/\blet's\b/g, 'let us').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have')
+    .replace(/'ll\b/g, ' will').replace(/'d\b/g, ' would').replace(/'m\b/g, ' am').replace(/\b(it|that|what|there|here)'s\b/g, '$1 is')
+    .replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/).filter(Boolean);
+}
+
+// chunk words appear in order, with at most one stray word between neighbours
+function saidChunk(said, chunk) {
+  const cw = words(chunk);
+  if (!cw.length) return false;
+  for (let i = 0; i < said.length; i++) {
+    if (said[i] !== cw[0]) continue;
+    let pos = i, ok = true;
+    for (let k = 1; k < cw.length && ok; k++) {
+      if (said[pos + 1] === cw[k]) pos += 1;
+      else if (said[pos + 2] === cw[k]) pos += 2;
+      else ok = false;
+    }
+    if (ok) return true;
+  }
+  return false;
+}
+
+function bonusChunks(task) {
+  const set = new Map();
+  for (const it of data.items) if (it.q === task.id) for (const c of it.chunks || []) {
+    const key = words(c).join(' ');
+    if (key && !task.targets.some(t => words(t).join(' ') === key)) set.set(key, c);
+  }
+  return [...set.values()];
+}
+
+function mockReset() {
+  if (!data || mock) return;
+  const t = mockTask();
+  $('mock-question').innerHTML = '';
+  const tag = Object.assign(document.createElement('b'), { textContent: `${t.id} ${t.tag}　` });
+  $('mock-question').append(tag, settings.mockLang === 'zh' && t.zh ? t.zh : t.text);
+  $('mock-targets').innerHTML = '';
+  for (const c of t.targets || []) $('mock-targets').append(Object.assign(document.createElement('span'), { className: 'chip', textContent: c }));
+  $('mock-bonus').innerHTML = '<span class="muted">（還沒有）</span>';
+  $('mock-score').textContent = '';
+  $('mock-timer').textContent = `${settings.mockSecs}s`;
+  $('mock-state').textContent = '';
+  $('mock-transcript').innerHTML = '<span class="muted">按「開始作答」後，你說的英文會出現在這裡。</span>';
+  $('mock-result').hidden = true;
+  mockHistory();
+}
+
+async function mockStart() {
+  const SR = window.webkitSpeechRecognition || window.SpeechRecognition;
+  if (!SR) { $('mock-state').textContent = '這個瀏覽器不支援語音辨識，請用 Chrome'; return; }
+  mockReset();
+  let stream;
+  try { stream = await getMic(); } catch (e) { $('mock-state').textContent = '沒有麥克風權限：請在網址列左邊允許麥克風'; return; }
+  const task = mockTask();
+  const secs = +settings.mockSecs;
+  const m = mock = { task, secs, finals: [], interim: '', hits: new Set(), bonus: new Set(), chunks: [], running: true, t0: performance.now() };
+  // recording for playback
+  m.rec = new MediaRecorder(stream, { mimeType: 'audio/webm;codecs=opus' });
+  m.rec.ondataavailable = e => { if (e.data.size) m.chunks.push(e.data); };
+  m.recDone = new Promise(r => { m.rec.onstop = r; });
+  m.rec.start();
+  // live recognition; Chrome ends a session on its own after a pause, so restart it until time is up
+  const listen = () => {
+    const r = m.sr = new SR();
+    r.lang = 'en-US';
+    r.continuous = true;
+    r.interimResults = true;
+    r.onresult = e => {
+      let interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const res = e.results[i];
+        if (res.isFinal) m.finals.push(res[0].transcript.trim()); else interim += res[0].transcript;
+      }
+      m.interim = interim;
+      mockPaint();
+    };
+    r.onerror = e => {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { m.srBlocked = true; $('mock-state').textContent = '語音辨識被擋住了：請允許麥克風，並確認有網路'; }
+      else if (e.error === 'network') $('mock-state').textContent = '語音辨識需要網路，連線不穩，重新連線中…';
+    };
+    r.onend = () => { if (m.running && !m.srBlocked) setTimeout(() => { if (m.running) listen(); }, 150); };
+    try { r.start(); } catch (e) {}
+  };
+  listen();
+  beep();
+  $('mock-start').textContent = '■ 提早結束';
+  $('mock-state').textContent = '作答中…';
+  const tick = () => {
+    if (mock !== m || !m.running) return;
+    const left = secs - (performance.now() - m.t0) / 1000;
+    $('mock-timer').textContent = `${Math.max(0, Math.ceil(left))}s`;
+    $('mock-timer').classList.toggle('warn', left <= 10);
+    if (left <= 0) { mockStop(); return; }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+function mockText(m) { return [...m.finals, m.interim].join(' ').replace(/\s+/g, ' ').trim(); }
+
+function mockPaint() {
+  const m = mock;
+  if (!m) return;
+  const said = words(mockText(m));
+  const targets = m.task.targets || [];
+  $('mock-targets').querySelectorAll('.chip').forEach((el, i) => {
+    if (!m.hits.has(i) && saidChunk(said, targets[i])) m.hits.add(i);
+    el.classList.toggle('hit', m.hits.has(i));
+  });
+  for (const c of bonusChunks(m.task)) if (!m.bonus.has(c) && saidChunk(said, c)) m.bonus.add(c);
+  if (m.bonus.size) {
+    $('mock-bonus').innerHTML = '';
+    for (const c of m.bonus) $('mock-bonus').append(Object.assign(document.createElement('span'), { className: 'chip hit', textContent: c }));
+  }
+  $('mock-score').textContent = `${m.hits.size} / ${targets.length}`;
+  const box = $('mock-transcript');
+  box.innerHTML = '';
+  box.append(m.finals.join(' ') + ' ');
+  if (m.interim) box.append(Object.assign(document.createElement('span'), { className: 'interim', textContent: m.interim }));
+  box.scrollTop = box.scrollHeight;
+}
+
+async function mockStop(silent) {
+  const m = mock;
+  if (!m || !m.running) return;
+  m.running = false;
+  const spoke = Math.min(m.secs, (performance.now() - m.t0) / 1000);
+  try { m.sr && m.sr.stop(); } catch (e) {}
+  if (m.rec.state !== 'inactive') m.rec.stop();
+  await m.recDone;
+  await new Promise(r => setTimeout(r, 500));   // let the last recognition result land
+  mock = null;
+  $('mock-start').textContent = '▶ 再答一次';
+  $('mock-timer').classList.remove('warn');
+  if (silent) return;
+  beep();
+  $('mock-state').textContent = '時間到';
+  mock = m; mockPaint(); mock = null;
+  const text = mockText(m);
+  const n = words(text).length;
+  const wpm = spoke > 5 ? Math.round(n / (spoke / 60)) : 0;
+  const total = (m.task.targets || []).length;
+  $('mock-summary').innerHTML = '';
+  $('mock-summary').append(
+    `目標骨架 ${m.hits.size} / ${total}　·　額外骨架 ${m.bonus.size} 個　·　講了 ${n} 個字` + (wpm ? `　·　約每分鐘 ${wpm} 字` : ''),
+    Object.assign(document.createElement('div'), { className: 'muted', textContent: wpm && wpm < 100 ? '面試回答大約每分鐘 120–150 字比較自然，可以再流暢一點。' : wpm > 170 ? '有點快，可以放慢一點，讓同組的人聽得清楚。' : '' }));
+  if (m.url) URL.revokeObjectURL(m.url);
+  $('mock-audio').src = m.url = URL.createObjectURL(new Blob(m.chunks, { type: 'audio/webm' }));
+  $('mock-result').hidden = false;
+  m.text = text;
+  lastMock = m;
+  const hist = load(MOCK_KEY, []);
+  hist.unshift({ q: m.task.id, at: new Date().toISOString(), secs: m.secs, hits: m.hits.size, total, bonus: m.bonus.size, words: n, wpm });
+  save(MOCK_KEY, hist.filter((h, i, all) => all.filter((x, j) => j <= i && x.q === h.q).length <= 10));
+  mockHistory();
+}
+
+let lastMock = null;
+function mockCopy() {
+  const m = lastMock;
+  if (!m) return;
+  const t = m.task;
+  const text = `Group discussion question (${t.id} ${t.tag}): ${t.text}\n\nMy spoken answer (${m.secs}s, speech-to-text, may contain recognition errors):\n${m.text || '(nothing recognized)'}\n\n請幫我把這段回答改成自然、口語、B1–B2 程度的英文，並指出我可以用哪些萬用骨架。`;
+  navigator.clipboard.writeText(text).then(() => { $('mock-copy').textContent = '✓ 已複製'; setTimeout(() => { $('mock-copy').textContent = '📋 複製逐字稿（貼給 Claude 幫你修）'; }, 2000); });
+}
+
+function mockHistory() {
+  const rows = load(MOCK_KEY, []).filter(h => h.q === settings.mockQ);
+  const tb = $('mock-history');
+  tb.innerHTML = rows.length ? '<tr><th>時間</th><th>秒數</th><th>目標骨架</th><th>額外</th><th>字數</th><th>每分鐘</th></tr>' : '<tr><td class="muted">這題還沒有紀錄</td></tr>';
+  for (const h of rows) {
+    const tr = document.createElement('tr');
+    const d = new Date(h.at);
+    for (const v of [`${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`, h.secs, `${h.hits} / ${h.total}`, h.bonus, h.words, h.wpm || '–'])
+      tr.append(Object.assign(document.createElement('td'), { textContent: v }));
+    tb.append(tr);
+  }
 }
 
 $('flow').onclick = () => { if (flowToken) { stopFlow(); setStatus('已暫停'); } else startFlow(); };
