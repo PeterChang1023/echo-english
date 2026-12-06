@@ -31,6 +31,7 @@
       <button id="prev" title="上一句">⏮</button>
       <button id="next" title="下一句">⏭</button>
       <span class="flow-status" id="status"></span>
+      <button class="pod-open" id="pod-open" title="把目前的句子接成一段音檔，可以鎖螢幕、切 App 繼續聽">🎧 Podcast</button>
       <button class="mock-open" id="mock-open">🎤 實戰模擬</button>
     </div>
     <div class="echo-bar" id="echo-bar" hidden>
@@ -78,6 +79,20 @@
     </div>
   </div>
 
+  <div class="podcast" id="podcast" hidden>
+    <div class="pod-top">
+      <b>🎧 Podcast 模式</b>
+      <span class="pod-info" id="pod-info"></span>
+      <button id="pod-close" title="關閉 Podcast 模式">✕</button>
+    </div>
+    <audio id="pod-audio" controls preload="auto"></audio>
+    <div class="pod-row">
+      <button id="pod-prev">⏮ 上一句</button>
+      <button id="pod-next">下一句 ⏭</button>
+      <label class="weak-only"><input type="checkbox" id="pod-loop"> 播完從頭再來</label>
+    </div>
+    <p class="hint">鎖螢幕或切到別的 App 也會繼續播。改了題目或設定後，再按一次「🎧 Podcast」重新產生。</p>
+  </div>
   <section class="mock" id="mock" hidden>
     <div class="mock-top">
       <h2>🎤 實戰模擬 Mock Speak</h2>
@@ -174,6 +189,7 @@ function init(d) {
   }
   for (const g of document.querySelectorAll('.seg-group')) setupGroup(g);
   mockSetup();
+  podSetup();
   $('weak-only').checked = settings.weakOnly;
   $('weak-only').onchange = e => { settings.weakOnly = e.target.checked; save(SETTINGS_KEY, settings); rebuild(); };
   rebuild();
@@ -673,6 +689,7 @@ const sleep = (ms, token) => new Promise(r => setTimeout(r, token.cancelled ? 0 
 let finished = false;
 async function startFlow() {
   if (!shown.length) return;
+  $('pod-audio').pause();
   if (finished) { cur = 0; finished = false; }
   const token = { cancelled: false };
   flowToken = token;
@@ -934,6 +951,142 @@ function mockHistory() {
       tr.append(Object.assign(document.createElement('td'), { textContent: v }));
     tb.append(tr);
   }
+}
+
+
+// ---------- Podcast mode: one continuous track that keeps playing in the background ----------
+const POD_RATE = 24000;
+let pod = null;   // { url, chapters: [{ i, t }] }
+const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+
+function podSetup() {
+  const a = $('pod-audio');
+  $('pod-open').onclick = () => {
+    // iPhone only lets audio start from a tap, so start the element now (silently) and swap in the track when it is ready
+    a.src = SILENT_WAV;
+    a.play().catch(() => {});
+    podBuild();
+  };
+  $('pod-close').onclick = () => { a.pause(); $('podcast').hidden = true; document.body.classList.remove('pod-on'); };
+  $('pod-prev').onclick = () => podJump(-1);
+  $('pod-next').onclick = () => podJump(1);
+  $('pod-loop').onchange = e => { a.loop = e.target.checked; };
+  a.addEventListener('timeupdate', () => {
+    if (!pod) return;
+    const k = podChapter();
+    if (k >= 0 && pod.chapters[k].i !== cur) { cur = pod.chapters[k].i; highlight(!document.hidden); setStatus('🎧'); }
+  });
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.setActionHandler('play', () => a.play());
+    navigator.mediaSession.setActionHandler('pause', () => a.pause());
+    navigator.mediaSession.setActionHandler('previoustrack', () => podJump(-1));
+    navigator.mediaSession.setActionHandler('nexttrack', () => podJump(1));
+    try {
+      navigator.mediaSession.setActionHandler('seekbackward', () => { a.currentTime = Math.max(0, a.currentTime - 5); });
+      navigator.mediaSession.setActionHandler('seekforward', () => { a.currentTime = Math.min(a.duration || 0, a.currentTime + 5); });
+    } catch (e) {}
+  }
+}
+
+function podChapter() {
+  const t = $('pod-audio').currentTime;
+  let k = -1;
+  pod.chapters.forEach((c, j) => { if (c.t <= t + 0.05) k = j; });
+  return k;
+}
+
+function podJump(dir) {
+  if (!pod) return;
+  const a = $('pod-audio');
+  let k = podChapter();
+  // "previous" within the first 2 s of a sentence goes to the one before; otherwise back to this one's start
+  if (dir < 0 && k >= 0 && a.currentTime - pod.chapters[k].t > 2) dir = 0;
+  k = Math.min(pod.chapters.length - 1, Math.max(0, k + dir));
+  a.currentTime = pod.chapters[k].t + 0.01;
+  a.play();
+}
+
+async function podBuild() {
+  stopFlow();
+  if (!shown.length) return;
+  $('podcast').hidden = false; document.body.classList.add('pod-on');
+  $('pod-info').textContent = '正在產生音檔…';
+  const reps = +settings.reps || 3;   // ∞ becomes 3 times in a fixed track
+  const ratio = +settings.ratio, breath = +settings.breath, cueFirst = settings.mode === '3';
+  try {
+    const bufs = new Map();
+    for (const it of shown) if (!bufs.has(it.audio.src)) bufs.set(it.audio.src, await decodeSrc(it.audio.src));
+    // lay out the timeline first
+    const plan = [], chapters = [];
+    let t = 0.5;
+    shown.forEach((it, i) => {
+      const segs = breath && it.audio.segments ? it.audio.segments : [[it.audio.start, it.audio.end]];
+      const speak = segs.reduce((n, [s, e]) => n + (e - s), 0) + (segs.length - 1) * breath;
+      const gap = (it.audio.end - it.audio.start) * ratio + Math.max(0, (it.audio.segments || []).length - 1) * breath + GAP_BASE;
+      chapters.push({ i, t });
+      for (let r = 0; r < reps; r++) {
+        const say = () => {
+          segs.forEach(([s, e], k) => {
+            const end = k < segs.length - 1 ? Math.min(e + 0.05, segs[k + 1][0]) : e + END_PAD;
+            plan.push({ kind: 'clip', src: it.audio.src, at: t, from: s, dur: end - s });
+            t += end - s + (k < segs.length - 1 ? breath : 0);
+          });
+        };
+        if (cueFirst) { plan.push({ kind: 'beep', at: t }); t += gap; say(); t += 0.6; }
+        else { say(); t += 0.15; plan.push({ kind: 'beep', at: t }); t += gap; }
+      }
+      t += 0.8;   // short rest before the next sentence
+    });
+    const ctx = new OfflineAudioContext(1, Math.ceil(t * POD_RATE), POD_RATE);
+    for (const p of plan) {
+      if (p.kind === 'clip') {
+        const n = ctx.createBufferSource();
+        n.buffer = bufs.get(p.src);
+        n.connect(ctx.destination);
+        n.start(p.at, p.from, p.dur);
+      } else {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = 880;
+        g.gain.setValueAtTime(0, p.at);
+        g.gain.linearRampToValueAtTime(0.15, p.at + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, p.at + 0.18);
+        o.connect(g).connect(ctx.destination);
+        o.start(p.at);
+        o.stop(p.at + 0.2);
+      }
+    }
+    const out = await ctx.startRendering();
+    if (pod) URL.revokeObjectURL(pod.url);
+    pod = { url: URL.createObjectURL(wavBlob(out)), chapters };
+    const a = $('pod-audio');
+    a.src = pod.url;
+    a.playbackRate = +settings.rate;
+    a.loop = $('pod-loop').checked;
+    const g = settings.q === 'all' ? '全部' : settings.q === 'TT' ? '互動' : settings.q;
+    $('pod-info').textContent = `${g} · ${shown.length} 句 · 每句 ${reps} 次 · ${fmtTime(t / +settings.rate)}`;
+    if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: `${data.title.split('（')[0]} · ${g}`, artist: 'Echo English 跟讀', album: `${shown.length} 句 · 每句 ${reps} 次` });
+    cur = 0;
+    highlight(true);
+    await a.play();
+  } catch (e) {
+    console.warn('podcast build failed', e);
+    $('pod-info').textContent = '產生失敗，請再按一次「🎧 Podcast」';
+  }
+}
+
+const fmtTime = s => `${Math.floor(s / 60)} 分 ${String(Math.round(s % 60)).padStart(2, '0')} 秒`;
+
+// 16-bit mono WAV
+function wavBlob(buf) {
+  const d = buf.getChannelData(0), n = d.length;
+  const v = new DataView(new ArrayBuffer(44 + n * 2));
+  const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVE'); str(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, buf.sampleRate, true); v.setUint32(28, buf.sampleRate * 2, true);
+  v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, d[i])) * 0x7fff, true);
+  return new Blob([v], { type: 'audio/wav' });
 }
 
 $('flow').onclick = () => { if (flowToken) { stopFlow(); setStatus('已暫停'); } else startFlow(); };
