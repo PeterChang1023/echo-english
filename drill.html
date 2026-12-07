@@ -9,7 +9,8 @@
 <body>
 <div class="wrap">
   <nav class="topnav">
-    <a href="./?cat=interview">← 培訓面試課程</a>
+    <a href="./?cat=interview" id="back">← 培訓面試課程</a>
+    <a href="#" id="old-link" hidden>舊版頁面</a>
   </nav>
   <h1 id="title">載入中…</h1>
 
@@ -115,10 +116,10 @@
       <span class="mock-timer" id="mock-timer"></span>
       <span class="mock-state" id="mock-state"></span>
     </div>
-    <div class="mock-label">目標骨架 <span class="muted" id="mock-score"></span></div>
-    <div class="mock-chips" id="mock-targets"></div>
-    <div class="mock-label">其他講到的骨架</div>
-    <div class="mock-chips bonus" id="mock-bonus"><span class="muted">（還沒有）</span></div>
+    <div class="mock-label tgt">目標骨架 <span class="muted" id="mock-score"></span></div>
+    <div class="mock-chips tgt" id="mock-targets"></div>
+    <div class="mock-label tgt">其他講到的骨架</div>
+    <div class="mock-chips bonus tgt" id="mock-bonus"><span class="muted">（還沒有）</span></div>
     <div class="mock-label">即時逐字稿</div>
     <div class="mock-transcript" id="mock-transcript"><span class="muted">按「開始作答」後，你說的英文會出現在這裡。</span></div>
     <div class="mock-result" id="mock-result" hidden>
@@ -135,7 +136,10 @@
 </div>
 <script>
 const $ = id => document.getElementById(id);
-const caseId = new URLSearchParams(location.search).get('case') || 'pacific-island';
+const params = new URLSearchParams(location.search);
+const lessonId = params.get('lesson');   // any lesson from lessons/ opens here too
+const caseId = lessonId ? `lesson:${lessonId}` : (params.get('case') || 'pacific-island');
+const VIEW_KEY = `drill:${caseId}:view`;   // which group / mock question this page was on
 const SETTINGS_KEY = 'drill:settings';
 const MASTERY_KEY = `drill:${caseId}:mastery`;
 const END_PAD = 0.12;
@@ -154,39 +158,104 @@ let cur = 0;           // index into shown
 let flowToken = null;  // non-null while the auto-flow runs
 const audios = new Map();
 
-fetch(`cases/${encodeURIComponent(caseId)}/case.json`, { cache: 'no-store' })
+fetch(lessonId ? `lessons/${encodeURIComponent(lessonId)}/data.json` : `cases/${encodeURIComponent(caseId)}/case.json`, { cache: 'no-store' })
   .then(r => { if (!r.ok) throw new Error(); return r.json(); })
-  .then(init)
-  .catch(() => { $('title').textContent = '找不到這個題組'; });
+  .then(d => init(lessonId ? lessonToCase(d) : d))
+  .catch(e => { console.error(e); $('title').textContent = lessonId ? '找不到這個課程' : '找不到這個題組'; });
+
+// Turn a lesson's data.json into the same shape as a case: "#" headings become groups,
+// each spoken line becomes a card, and the "> " line after it is its Chinese.
+// Mock Speak questions come from "? " lines in the lesson text ("?> " = Chinese, "! " = target chunk).
+function lessonToCase(d) {
+  const src = `lessons/${encodeURIComponent(d.id)}/audio.m4a?v=${d.version}`;
+  const groupList = [], items = [], seen = new Map();
+  let g = null, last = null;
+  const addGroup = title => {
+    g = { id: `G${groupList.length + 1}`, tag: title, text: title, label: title.length > 14 ? title.slice(0, 13) + '…' : title };
+    groupList.push(g);
+  };
+  for (const it of d.items) {
+    if (it.title !== undefined) { addGroup(it.title); last = null; continue; }
+    if (it.note !== undefined) { if (last && !last.zh) last.zh = last.cueZh = it.note; continue; }
+    if (!it.segments?.length) continue;
+    if (!g) addGroup('全部句子');
+    const parts = it.segments.map(x => x.text);
+    const text = parts.join(' ');
+    // id from the sentence itself, so marks and recordings survive edits elsewhere in the lesson
+    let id = 'l' + hash(text);
+    seen.set(id, (seen.get(id) || 0) + 1);
+    if (seen.get(id) > 1) id += '-' + seen.get(id);
+    last = {
+      id, q: g.id, text, parts, zh: '', cueZh: '',
+      audio: { src, start: it.segments[0].start, end: it.segments.at(-1).end, segments: it.segments.map(x => [x.start, x.end]) },
+    };
+    items.push(last);
+  }
+  const used = new Set(items.map(it => it.q));
+  const nonEmpty = groupList.filter(x => used.has(x.id));
+  for (const it of items) if (!it.cueZh) it.cueZh = '（這句沒有中文提示，先聽一次再跟著講）';
+  const tasks = [];
+  let t = null;
+  for (const raw of (d.text || '').split('\n')) {
+    const line = raw.trim();
+    if (line.startsWith('?>')) { if (t) t.zh = line.slice(2).trim(); }
+    else if (line.startsWith('?')) { t = { id: `M${tasks.length + 1}`, label: `第 ${tasks.length + 1} 題`, tag: '', text: line.slice(1).trim(), targets: [] }; tasks.push(t); }
+    else if (line.startsWith('!') && t) t.targets.push(line.slice(1).trim());
+  }
+  if (!tasks.length) tasks.push({ id: 'M1', label: '題目', tag: '', text: d.title.replace(/^.*?[｜|]\s*/, ''), targets: [] });
+  return { id: d.id, title: d.title, lesson: d, brief: { groups: nonEmpty, tasks }, items };
+}
+
+function hash(s) {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
 
 function init(d) {
   data = d;
   document.title = d.title;
   $('title').textContent = d.title;
-  $('brief-bg').textContent = d.brief.background;
-  for (const s of d.brief.situations) $('brief-sit').append(Object.assign(document.createElement('li'), { textContent: s }));
-  for (const t of d.brief.tasks) {
-    const li = document.createElement('li');
-    li.innerHTML = '<b></b> ';
-    li.firstChild.textContent = `${t.tag}：`;
-    li.append(t.text);
-    $('brief-tasks').append(li);
+  if (d.lesson) {
+    const cat = d.lesson.category || 'toeic';
+    $('back').href = `./?cat=${cat}`;
+    $('back').textContent = cat === 'interview' ? '← 培訓面試課程' : '← 所有課程';
+    $('old-link').href = `lesson.html?id=${encodeURIComponent(d.lesson.id)}`;
+    $('old-link').hidden = false;
   }
-  for (const g of [...d.brief.tasks, ...(d.brief.extraGroups || [])]) {
+  if (d.brief.background) {
+    $('brief-bg').textContent = d.brief.background;
+    for (const s of d.brief.situations) $('brief-sit').append(Object.assign(document.createElement('li'), { textContent: s }));
+    for (const t of d.brief.tasks) {
+      const li = document.createElement('li');
+      li.innerHTML = '<b></b> ';
+      li.firstChild.textContent = `${t.tag}：`;
+      li.append(t.text);
+      $('brief-tasks').append(li);
+    }
+  } else $('brief').hidden = true;
+  const groupList = d.brief.groups || [...d.brief.tasks, ...(d.brief.extraGroups || [])];
+  for (const g of groupList) {
     groups[g.id] = g;
     const b = document.createElement('button');
     b.dataset.v = g.id;
-    b.textContent = g.id === 'TT' ? '互動' : g.id;
+    b.textContent = g.label || (g.id === 'TT' ? '互動' : g.id);
     b.title = g.text;
     $('q').append(b);
   }
+  if (groupList.length < 2) $('q').hidden = true;
   for (const t of d.brief.tasks) {
     const b = document.createElement('button');
     b.dataset.v = t.id;
-    b.textContent = t.id;
-    b.title = t.tag;
+    b.textContent = t.label || t.id;
+    b.title = t.tag || t.text;
     $('mock-q').append(b);
   }
+  if (d.brief.tasks.length < 2) $('mock-q').hidden = true;
+  // group and mock question are per page; the rest of the settings are shared
+  Object.assign(settings, load(VIEW_KEY, {}));
+  if (settings.q !== 'all' && !groups[settings.q]) settings.q = 'all';
+  if (!d.brief.tasks.some(t => t.id === settings.mockQ)) settings.mockQ = d.brief.tasks[0].id;
   for (const g of document.querySelectorAll('.seg-group')) setupGroup(g);
   mockSetup();
   podSetup();
@@ -203,6 +272,7 @@ function setupGroup(g) {
     if (!b) return;
     settings[key] = b.dataset.v;
     save(SETTINGS_KEY, settings);
+    if (key === 'q' || key === 'mockQ') save(VIEW_KEY, { q: settings.q, mockQ: settings.mockQ });
     sync();
     if (key === 'q') rebuild();
     if (key === 'mode') applyMode();
@@ -227,7 +297,7 @@ function rebuild() {
       const h = document.createElement('h2');
       h.className = 'group-head';
       const g = groups[it.q];
-      h.textContent = `${g.id === 'TT' ? '' : g.id + ' '}${g.tag}${it.sub ? '｜' + it.sub : ''}`;
+      h.textContent = g.label ? g.tag : `${g.id === 'TT' ? '' : g.id + ' '}${g.tag}${it.sub ? '｜' + it.sub : ''}`;
       box.append(h);
       lastQ = it.q; lastSub = it.sub || null;
     }
@@ -808,8 +878,9 @@ function mockReset() {
   if (!data || mock) return;
   const t = mockTask();
   $('mock-question').innerHTML = '';
-  const tag = Object.assign(document.createElement('b'), { textContent: `${t.id} ${t.tag}　` });
+  const tag = Object.assign(document.createElement('b'), { textContent: t.label ? (data.brief.tasks.length > 1 ? `${t.label}　` : '') : `${t.id} ${t.tag}　` });
   $('mock-question').append(tag, settings.mockLang === 'zh' && t.zh ? t.zh : t.text);
+  $('mock').classList.toggle('no-targets', !(t.targets || []).length);
   $('mock-targets').innerHTML = '';
   for (const c of t.targets || []) $('mock-targets').append(Object.assign(document.createElement('span'), { className: 'chip', textContent: c }));
   $('mock-bonus').innerHTML = '<span class="muted">（還沒有）</span>';
@@ -918,7 +989,7 @@ async function mockStop(silent) {
   const total = (m.task.targets || []).length;
   $('mock-summary').innerHTML = '';
   $('mock-summary').append(
-    `目標骨架 ${m.hits.size} / ${total}　·　額外骨架 ${m.bonus.size} 個　·　講了 ${n} 個字` + (wpm ? `　·　約每分鐘 ${wpm} 字` : ''),
+    (total ? `目標骨架 ${m.hits.size} / ${total}　·　額外骨架 ${m.bonus.size} 個　·　` : '') + `講了 ${n} 個字` + (wpm ? `　·　約每分鐘 ${wpm} 字` : ''),
     Object.assign(document.createElement('div'), { className: 'muted', textContent: wpm && wpm < 100 ? '面試回答大約每分鐘 120–150 字比較自然，可以再流暢一點。' : wpm > 170 ? '有點快，可以放慢一點，讓同組的人聽得清楚。' : '' }));
   if (m.url) URL.revokeObjectURL(m.url);
   $('mock-audio').src = m.url = URL.createObjectURL(new Blob(m.chunks, { type: 'audio/webm' }));
@@ -947,7 +1018,7 @@ function mockHistory() {
   for (const h of rows) {
     const tr = document.createElement('tr');
     const d = new Date(h.at);
-    for (const v of [`${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`, h.secs, `${h.hits} / ${h.total}`, h.bonus, h.words, h.wpm || '–'])
+    for (const v of [`${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`, h.secs, h.total ? `${h.hits} / ${h.total}` : '–', h.total ? h.bonus : '–', h.words, h.wpm || '–'])
       tr.append(Object.assign(document.createElement('td'), { textContent: v }));
     tb.append(tr);
   }
@@ -1062,7 +1133,7 @@ async function podBuild() {
     a.src = pod.url;
     a.playbackRate = +settings.rate;
     a.loop = $('pod-loop').checked;
-    const g = settings.q === 'all' ? '全部' : settings.q === 'TT' ? '互動' : settings.q;
+    const g = settings.q === 'all' ? '全部' : groups[settings.q]?.label || (settings.q === 'TT' ? '互動' : settings.q);
     $('pod-info').textContent = `${g} · ${shown.length} 句 · 每句 ${reps} 次 · ${fmtTime(t / +settings.rate)}`;
     if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: `${data.title.split('（')[0]} · ${g}`, artist: 'Echo English 跟讀', album: `${shown.length} 句 · 每句 ${reps} 次` });
     cur = 0;
