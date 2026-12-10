@@ -203,3 +203,30 @@ label.weak-only { display: flex; align-items: center; gap: 6px; margin: 0; font-
 .compare[open] .cmp-toggle::before { content: '▾ 收起'; }
 .compare > summary .cmp-legend { margin-right: auto; }
 .compare:not([open]) .cmp-legend { display: none; }
+
+/* mock speak (phase 3) */
+.mock-open { margin-left: auto; font-weight: 600; }
+.mock { background: var(--surface); border: 1px solid var(--accent); border-radius: 12px; padding: 12px 16px 16px; margin-bottom: 20px; }
+.mock-top { display: flex; justify-content: space-between; align-items: center; }
+.mock-top h2 { font-size: 1.1rem; margin: 0 0 8px; }
+.mock-top button { padding: 2px 10px; }
+.mock-question { font-size: 1.05rem; line-height: 1.6; margin: 12px 0; padding: 10px 12px; background: var(--accent-soft); border-radius: 8px; }
+.mock-run { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.mock-timer { font-size: 1.8rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 3ch; }
+.mock-timer.warn { color: var(--danger); }
+.mock-state { font-size: 14px; color: var(--muted); }
+.mock-label { font-size: 13px; color: var(--muted); margin: 12px 0 6px; }
+.mock-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mock-chips .chip { font-size: 14px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; transition: background .2s, border-color .2s; }
+.mock-chips .chip.hit { background: #dff3e4; border-color: #2e9e57; color: #1d6b3a; }
+.mock-chips .chip.hit::before { content: '✓ '; }
+.mock-chips.bonus .chip.hit { background: transparent; }
+@media (prefers-color-scheme: dark) { .mock-chips .chip.hit { background: #1f3d2a; color: #8fdca9; } }
+.mock-transcript { min-height: 70px; max-height: 180px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 15px; line-height: 1.6; }
+.mock-transcript .interim { color: var(--muted); }
+.mock-result { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.mock-summary { font-weight: 600; }
+.mock-summary .muted { font-weight: 400; font-size: 14px; }
+.mock-history { border-collapse: collapse; font-size: 13px; }
+.mock-history th, .mock-history td { border-bottom: 1px solid var(--line); padding: 3px 10px 3px 0; text-align: left; font-variant-numeric: tabular-nums; }
+.mock-history th { color: var(--muted); font-weight: 500; }
