@@ -19,7 +19,7 @@
     <div class="brief-body">
       <h3>Background</h3>
       <p id="brief-bg"></p>
-      <h3>Current Situation</h3>
+      <h3 id="brief-sit-head">Current Situation</h3>
       <ol id="brief-sit"></ol>
       <h3>Group Tasks</h3>
       <ol id="brief-tasks"></ol>
@@ -242,6 +242,7 @@ function init(d) {
   }
   if (d.brief.background) {
     $('brief-bg').textContent = d.brief.background;
+    $('brief-sit-head').hidden = !d.brief.situations.length;
     for (const s of d.brief.situations) $('brief-sit').append(Object.assign(document.createElement('li'), { textContent: s }));
     for (const t of d.brief.tasks) {
       const li = document.createElement('li');
@@ -260,6 +261,12 @@ function init(d) {
     b.title = g.text;
     $('q').append(b);
   }
+  const coreCount = d.items.filter(it => it.core).length;
+  if (coreCount) {
+    const b = Object.assign(document.createElement('button'), { textContent: `⭐ 先背 ${coreCount} 句`, title: '只練最重要的句子' });
+    b.dataset.v = 'core';
+    $('q').querySelector('[data-v="all"]').after(b);
+  }
   if (groupList.length < 2) $('q').hidden = true;
   for (const t of d.brief.tasks) {
     const b = document.createElement('button');
@@ -271,12 +278,12 @@ function init(d) {
   if (d.brief.tasks.length < 2) $('mock-q').hidden = true;
   // group and mock question are per page; the rest of the settings are shared
   Object.assign(settings, load(VIEW_KEY, {}));
+  if (d.outline || d.brief.outline) outlineSetup(d.outline || d.brief.outline, !!d.outline);
   if (d.outline) {
     sharedMockSecs = load(SETTINGS_KEY, {}).mockSecs || settings.mockSecs;
     settings.mockSecs = load(VIEW_KEY, {}).mockSecs || '120';   // a whole talk needs the longer timer
-    outlineSetup(d.outline);
   }
-  if (settings.q !== 'all' && !groups[settings.q]) settings.q = 'all';
+  if (settings.q !== 'all' && !groups[settings.q] && !(settings.q === 'core' && coreCount)) settings.q = 'all';
   if (!d.brief.tasks.some(t => t.id === settings.mockQ)) settings.mockQ = d.brief.tasks[0].id;
   for (const g of document.querySelectorAll('.seg-group')) setupGroup(g);
   mockSetup();
@@ -307,7 +314,8 @@ function setupGroup(g) {
 }
 
 // ---------- outline: the talk's structure in Chinese, above the English ----------
-function outlineSetup(outline) {
+// isTalk: one lesson = one talk, so Mock Speak shows the parts too; a case has one question per part
+function outlineSetup(outline, isTalk) {
   for (const o of outline) {
     const li = document.createElement('li');
     li.dataset.q = o.id;
@@ -319,7 +327,8 @@ function outlineSetup(outline) {
     $('outline-list').append(li);
     $('mock-outline').append(Object.assign(document.createElement('li'), { textContent: o.title }));
   }
-  $('outline').hidden = $('mock-outline').hidden = false;
+  $('outline').hidden = false;
+  $('mock-outline').hidden = !isTalk;
 }
 
 function outlineJump(q) {
@@ -339,7 +348,7 @@ function rebuild() {
   stopFlow();
   const curId = shown[cur]?.id;
   shown = data.items.filter(it =>
-    (settings.q === 'all' || it.q === settings.q) && (!settings.weakOnly || mastery[it.id] === 'weak'));
+    (settings.q === 'all' || (settings.q === 'core' ? it.core : it.q === settings.q)) && (!settings.weakOnly || mastery[it.id] === 'weak'));
   const box = $('cards');
   box.innerHTML = '';
   let lastSub = null, lastQ = null;
@@ -388,7 +397,7 @@ function makeCard(it, i) {
       <canvas height="130"></canvas>
       <div class="cmp-hint">上半：語調高低（重音字通常是高點）　下半：音量起伏　灰色虛線：原音換氣的位置　兩條線已對齊成一樣長，方便比形狀</div>
     </details>`;
-  c.querySelector('.src').textContent = it.from ? `沿用 ${it.from.slice(0, 5)}` : '';
+  c.querySelector('.src').textContent = it.core ? '⭐ 先背' : it.from ? `沿用 ${it.from.slice(0, 5)}` : '';
   c.querySelector('.en').append(markChunks(it.parts || [it.text], it.chunks || []));
   c.querySelector('.prosody').textContent = it.prosody || '';
   c.querySelector('.zh').textContent = it.zh || '';
@@ -1185,7 +1194,7 @@ async function podBuild() {
     a.src = pod.url;
     a.playbackRate = +settings.rate;
     a.loop = $('pod-loop').checked;
-    const g = settings.q === 'all' ? '全部' : groups[settings.q]?.label || (settings.q === 'TT' ? '互動' : settings.q);
+    const g = settings.q === 'all' ? '全部' : settings.q === 'core' ? '先背' : groups[settings.q]?.label || (settings.q === 'TT' ? '互動' : settings.q);
     $('pod-info').textContent = `${g} · ${shown.length} 句 · 每句 ${reps} 次 · ${fmtTime(t / +settings.rate)}`;
     if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: `${data.title.split('（')[0]} · ${g}`, artist: 'Echo English 跟讀', album: `${shown.length} 句 · 每句 ${reps} 次` });
     cur = 0;

@@ -266,3 +266,4 @@ body.pod-on .drill-panel, body.mock-on .drill-panel { position: static; box-shad
 .outline li span { display: block; font-size: 15px; }
 .outline li span::before { content: "• "; color: var(--muted); }
 .mock-outline { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0 0 12px; padding-left: 22px; font-weight: 600; }
+.mock-outline[hidden] { display: none; }

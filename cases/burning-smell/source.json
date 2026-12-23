@@ -1,0 +1,572 @@
+{
+ "id": "burning-smell",
+ "title": "Burning Smell（起飛後燒焦味團體面試）",
+ "icon": "🔥",
+ "voice": "en-US-BrianNeural",
+ "brief": {
+  "background": "Twenty-five minutes after takeoff, passengers and flight attendants detected a burning odor, though the source could not be located. Please discuss how you would address this situation. Additionally, each person must identify a factor that could influence decision-making.",
+  "situations": [],
+  "outline": [
+   {
+    "id": "Q1",
+    "title": "開場和分工",
+    "points": [
+     "先定共同目標：保護大家，盡快降落",
+     "一句話分好三個工作",
+     "有人反對分工：同意時間少，講一句就往下走"
+    ]
+   },
+   {
+    "id": "Q2",
+    "title": "主張和處理步驟",
+    "points": [
+     "主張：找不到來源，就先當作隱藏的火災",
+     "確認味道在哪裡、何時開始、有沒有變濃",
+     "空服員繼續搜尋，飛行員同時飛往機場",
+     "惡化就盡快降落，準備撤離"
+    ]
+   },
+   {
+    "id": "Q3",
+    "title": "說服別人",
+    "points": [
+     "兩種錯的代價不同：損失時間，或失去所有人",
+     "先說「你可能是對的」，再說為什麼不能等",
+     "不用二選一：搜尋和降落可以同時做"
+    ]
+   },
+   {
+    "id": "Q4",
+    "title": "影響決策的因素",
+    "points": [
+     "我選時間：火可能很快擴散",
+     "備用：機組溝通"
+    ]
+   },
+   {
+    "id": "TT",
+    "title": "帶討論和收尾",
+    "points": [
+     "邀請還沒說話的人",
+     "報時，每人一句話",
+     "總結共識"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "id": "Q1",
+    "tag": "Opening & Roles",
+    "text": "How would you open the discussion and share out the roles?",
+    "zh": "你會如何開場並分配角色？",
+    "targets": [
+     "agree on our goal first",
+     "keep everyone safe",
+     "split into three jobs",
+     "makes the final decision",
+     "so that we can",
+     "at the same time"
+    ]
+   },
+   {
+    "id": "Q2",
+    "tag": "Handling the Smell",
+    "text": "What steps would you take to handle the burning smell?",
+    "zh": "你們會採取哪些步驟來處理燒焦味？",
+    "targets": [
+     "let's treat it as",
+     "until we know it's safe",
+     "first, we need to know",
+     "keep searching",
+     "keep them calm",
+     "if it gets worse"
+    ]
+   },
+   {
+    "id": "Q3",
+    "tag": "Persuading Others",
+    "text": "Some members want to find the source before they decide to land. How would you persuade them?",
+    "zh": "有些組員想先找到來源，再決定要不要降落。你會如何說服他們？",
+    "targets": [
+     "you may be right",
+     "we only lose time",
+     "we could lose everyone",
+     "until we're sure",
+     "we can do both",
+     "change the plan"
+    ]
+   },
+   {
+    "id": "Q4",
+    "tag": "Decision Factor",
+    "text": "Name one factor that could influence decision-making, and explain why.",
+    "zh": "請說出一個可能影響決策的因素，並說明原因。",
+    "targets": [
+     "the factor I'd choose is",
+     "because",
+     "spread quickly",
+     "the less time we have",
+     "the earlier we need to"
+    ]
+   }
+  ],
+  "extraGroups": [
+   {
+    "id": "TT",
+    "tag": "Leading & Summary",
+    "text": "帶討論：邀請發言、報時、總結"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "a1",
+   "q": "Q1",
+   "core": true,
+   "text": "Let's agree on our goal first: / keep everyone safe / and land as soon as we can.",
+   "zh": "先確定目標：保護大家的安全，並盡快降落。",
+   "chunks": [
+    "Let's agree on our goal first",
+    "keep everyone safe"
+   ],
+   "prosody": "Let's AGREE on our GOAL first / keep EVERYONE SAFE / and LAND as SOON as we can.",
+   "cueZh": "先定共同目標",
+   "cueKeywords": [
+    "Let's agree on our goal first",
+    "keep everyone safe"
+   ]
+  },
+  {
+   "id": "a2",
+   "q": "Q1",
+   "text": "Let's look at this as a flight crew, / and the captain makes the final decision.",
+   "zh": "我們用機組員的角度來看，機長做最後決定。",
+   "chunks": [
+    "Let's look at this as",
+    "makes the final decision"
+   ],
+   "prosody": "Let's look at this as a FLIGHT crew / and the CAPTAIN makes the FINAL decision.",
+   "cueZh": "說明用誰的角度看",
+   "cueKeywords": [
+    "Let's look at this as",
+    "makes the final decision"
+   ]
+  },
+  {
+   "id": "a3",
+   "q": "Q1",
+   "core": true,
+   "text": "Let's split into three jobs: / one flies the plane, / one leads the cabin search, / and one talks to air traffic control and the passengers.",
+   "zh": "我們分成三個工作：一人開飛機，一人帶客艙搜尋，一人聯絡航管和乘客。",
+   "chunks": [
+    "Let's split into three jobs"
+   ],
+   "prosody": "Let's SPLIT into THREE jobs / one FLIES the plane / one leads the CABIN search / and one TALKS to air traffic control / and the PASSENGERS.",
+   "cueZh": "一句話分好工作",
+   "cueKeywords": [
+    "Let's split into three jobs"
+   ]
+  },
+  {
+   "id": "a4",
+   "q": "Q1",
+   "sub": "有人說「角色不用討論」",
+   "text": "You're right, / we don't have much time. / Let's keep it to one sentence.",
+   "zh": "你說得對，我們時間不多。那就用一句話講完。",
+   "chunks": [
+    "You're right",
+    "we don't have much time",
+    "Let's keep it to"
+   ],
+   "prosody": "You're RIGHT / we don't have much TIME / Let's keep it to ONE sentence.",
+   "cueZh": "先同意，再縮短",
+   "cueKeywords": [
+    "You're right",
+    "we don't have much time",
+    "Let's keep it to"
+   ]
+  },
+  {
+   "id": "a5",
+   "q": "Q1",
+   "sub": "有人說「角色不用討論」",
+   "text": "We need roles / so that we can search and prepare to land / at the same time.",
+   "zh": "我們需要分工，才能同時搜尋和準備降落。",
+   "chunks": [
+    "so that we can",
+    "at the same time"
+   ],
+   "prosody": "We need ROLES / so that we can SEARCH / and prepare to LAND / at the SAME time.",
+   "cueZh": "說分工的理由",
+   "cueKeywords": [
+    "so that we can",
+    "at the same time"
+   ]
+  },
+  {
+   "id": "a6",
+   "q": "Q1",
+   "sub": "有人說「角色不用討論」",
+   "text": "That's fine. / Let's start with the first action, / and decide who does it as we go.",
+   "zh": "沒關係，我們先從第一個行動開始，邊討論邊決定誰來做。",
+   "chunks": [
+    "That's fine",
+    "Let's start with",
+    "as we go"
+   ],
+   "prosody": "That's FINE / Let's START with the FIRST action / and decide WHO does it / as we GO.",
+   "cueZh": "對方還是反對，就往下走",
+   "cueKeywords": [
+    "That's fine",
+    "Let's start with",
+    "as we go"
+   ]
+  },
+  {
+   "id": "b1",
+   "q": "Q2",
+   "core": true,
+   "text": "We can't find the source, / so let's treat it as a hidden fire / until we know it's safe.",
+   "zh": "找不到來源，所以先當作隱藏的火災，直到確定安全。",
+   "chunks": [
+    "let's treat it as",
+    "until we know it's safe"
+   ],
+   "prosody": "We CAN'T find the SOURCE / so let's TREAT it as a HIDDEN FIRE / until we KNOW it's SAFE.",
+   "cueZh": "說你的主張",
+   "cueKeywords": [
+    "let's treat it as",
+    "until we know it's safe"
+   ]
+  },
+  {
+   "id": "b2",
+   "q": "Q2",
+   "text": "First, we need to know / where the smell is, / when it started, / and if it's getting stronger.",
+   "zh": "首先要知道味道在哪裡、什麼時候開始、有沒有變濃。",
+   "chunks": [
+    "First, we need to know",
+    "getting stronger"
+   ],
+   "prosody": "FIRST we need to know / WHERE the smell is / WHEN it started / and if it's getting STRONGER.",
+   "cueZh": "先確認三個資訊",
+   "cueKeywords": [
+    "First, we need to know",
+    "getting stronger"
+   ]
+  },
+  {
+   "id": "b3",
+   "q": "Q2",
+   "text": "If there is smoke or a smell in the cockpit, / the pilots should put on their oxygen masks first.",
+   "zh": "如果駕駛艙有煙或異味，飛行員應該先戴上氧氣面罩。",
+   "chunks": [
+    "put on"
+   ],
+   "prosody": "If there is SMOKE or a SMELL in the COCKPIT / the pilots should put on their OXYGEN masks FIRST.",
+   "cueZh": "先保護飛行員",
+   "cueKeywords": [
+    "put on"
+   ]
+  },
+  {
+   "id": "b4",
+   "q": "Q2",
+   "core": true,
+   "text": "The cabin crew can keep searching / while the pilots turn to the nearest suitable airport.",
+   "zh": "空服員繼續搜尋，同時飛行員轉往最近的合適機場。",
+   "chunks": [
+    "keep searching",
+    "while the pilots"
+   ],
+   "prosody": "The CABIN crew can keep SEARCHING / while the PILOTS turn / to the NEAREST suitable AIRPORT.",
+   "cueZh": "兩件事同時做",
+   "cueKeywords": [
+    "keep searching",
+    "while the pilots"
+   ]
+  },
+  {
+   "id": "b5",
+   "q": "Q2",
+   "text": "The cabin crew should check the kitchen, the toilets, / and the overhead bins, / and keep a fire extinguisher close by.",
+   "zh": "空服員要檢查廚房、廁所和行李櫃，並把滅火器放在手邊。",
+   "chunks": [
+    "should check",
+    "close by"
+   ],
+   "prosody": "The cabin crew should CHECK / the KITCHEN the TOILETS / and the OVERHEAD bins / and keep a FIRE extinguisher CLOSE by.",
+   "cueZh": "說要檢查哪裡",
+   "cueKeywords": [
+    "should check",
+    "close by"
+   ]
+  },
+  {
+   "id": "b6",
+   "q": "Q2",
+   "text": "Let's move passengers away from the smell / and keep them calm / with short, clear messages.",
+   "zh": "把乘客移離有味道的地方，用簡短清楚的訊息讓他們保持冷靜。",
+   "chunks": [
+    "Let's move",
+    "away from",
+    "keep them calm"
+   ],
+   "prosody": "Let's MOVE passengers AWAY from the smell / and keep them CALM / with SHORT CLEAR messages.",
+   "cueZh": "照顧乘客",
+   "cueKeywords": [
+    "Let's move",
+    "away from",
+    "keep them calm"
+   ]
+  },
+  {
+   "id": "b7",
+   "q": "Q2",
+   "text": "If it gets worse, / we should land as soon as possible / and get ready to leave the plane quickly.",
+   "zh": "如果情況惡化，就要盡快降落，並準備快速撤離飛機。",
+   "chunks": [
+    "If it gets worse",
+    "as soon as possible",
+    "get ready to"
+   ],
+   "prosody": "If it gets WORSE / we should LAND as SOON as possible / and get READY to LEAVE the plane QUICKLY.",
+   "cueZh": "說惡化時怎麼辦",
+   "cueKeywords": [
+    "If it gets worse",
+    "as soon as possible",
+    "get ready to"
+   ]
+  },
+  {
+   "id": "c1",
+   "q": "Q3",
+   "sub": "主要說服句",
+   "core": true,
+   "text": "If we land and find nothing, / we only lose time. / But if we keep flying and there is a fire, / we could lose everyone.",
+   "zh": "如果降落後沒事，只是損失時間。但如果繼續飛而真的有火，可能失去所有人。",
+   "chunks": [
+    "we only lose time",
+    "But if we keep flying",
+    "we could lose everyone"
+   ],
+   "prosody": "If we LAND and find NOTHING / we only lose TIME / But if we keep FLYING / and there IS a fire / we could lose EVERYONE.",
+   "cueZh": "兩種錯的代價不同",
+   "cueKeywords": [
+    "we only lose time",
+    "But if we keep flying",
+    "we could lose everyone"
+   ]
+  },
+  {
+   "id": "c2",
+   "q": "Q3",
+   "sub": "主要說服句",
+   "text": "A hidden fire may leave us only 15 to 20 minutes to land, / so we can't wait for a clear answer.",
+   "zh": "隱藏的火可能只留給我們 15 到 20 分鐘降落，所以不能等到有明確答案。",
+   "chunks": [
+    "may leave us only",
+    "we can't wait for"
+   ],
+   "prosody": "A HIDDEN fire may leave us only FIFTEEN to TWENTY minutes to land / so we CAN'T WAIT / for a CLEAR answer.",
+   "cueZh": "用時間說服",
+   "cueKeywords": [
+    "may leave us only",
+    "we can't wait for"
+   ]
+  },
+  {
+   "id": "c3",
+   "q": "Q3",
+   "sub": "有人說「可能只是烤箱或空調」",
+   "core": true,
+   "text": "You may be right, / it could be just an oven. / But until we're sure, / let's keep going to the airport.",
+   "zh": "你可能是對的，也許只是烤箱。但在確定之前，我們繼續往機場飛。",
+   "chunks": [
+    "You may be right",
+    "But until we're sure",
+    "let's keep going"
+   ],
+   "prosody": "You MAY be right / it could be just an OVEN / But until we're SURE / let's KEEP going to the AIRPORT.",
+   "cueZh": "先認同，再堅持安全",
+   "cueKeywords": [
+    "You may be right",
+    "But until we're sure",
+    "let's keep going"
+   ]
+  },
+  {
+   "id": "c4",
+   "q": "Q3",
+   "sub": "有人說「先找到來源再決定」",
+   "text": "We can do both. / If we find the source and it's safe, / we can always change the plan.",
+   "zh": "兩件事可以同時做。如果找到來源而且安全，隨時可以改計畫。",
+   "chunks": [
+    "We can do both",
+    "we can always change the plan"
+   ],
+   "prosody": "We can do BOTH / If we FIND the source and it's SAFE / we can ALWAYS CHANGE the plan.",
+   "cueZh": "不用二選一",
+   "cueKeywords": [
+    "We can do both",
+    "we can always change the plan"
+   ]
+  },
+  {
+   "id": "c5",
+   "q": "Q3",
+   "sub": "有人說「直接飛回出發地」",
+   "text": "Going back is one option, / but let's compare the distance, the weather, / and the runway first.",
+   "zh": "飛回去是一個選項，但先比較距離、天氣和跑道。",
+   "chunks": [
+    "is one option, but",
+    "let's compare"
+   ],
+   "prosody": "Going BACK is ONE option / but let's COMPARE the DISTANCE the WEATHER / and the RUNWAY first.",
+   "cueZh": "不否定，先比較",
+   "cueKeywords": [
+    "is one option, but",
+    "let's compare"
+   ]
+  },
+  {
+   "id": "c6",
+   "q": "Q3",
+   "sub": "有人說「油太多，飛機太重」",
+   "text": "That's a good point. / A heavy landing is a risk, / but a fire is more dangerous.",
+   "zh": "說得好。過重降落有風險，但火災更危險。",
+   "chunks": [
+    "That's a good point",
+    "is a risk, but",
+    "more dangerous"
+   ],
+   "prosody": "That's a GOOD point / A HEAVY landing is a RISK / but a FIRE is MORE dangerous.",
+   "cueZh": "肯定，再比較風險",
+   "cueKeywords": [
+    "That's a good point",
+    "is a risk, but",
+    "more dangerous"
+   ]
+  },
+  {
+   "id": "d1",
+   "q": "Q4",
+   "core": true,
+   "text": "The factor I'd choose is time, / because a small fire can spread quickly.",
+   "zh": "我選的因素是時間，因為小火可能很快擴散。",
+   "chunks": [
+    "The factor I'd choose is",
+    "because"
+   ],
+   "prosody": "The factor I'd choose is TIME / because a SMALL fire / can SPREAD QUICKLY.",
+   "cueZh": "說你選的因素",
+   "cueKeywords": [
+    "The factor I'd choose is",
+    "because"
+   ]
+  },
+  {
+   "id": "d2",
+   "q": "Q4",
+   "text": "The less time we have, / the earlier we need to decide.",
+   "zh": "時間越少，就要越早做決定。",
+   "chunks": [
+    "The less time we have",
+    "the earlier we need to"
+   ],
+   "prosody": "The LESS time we have / the EARLIER we need to DECIDE.",
+   "cueZh": "越少就要越早",
+   "cueKeywords": [
+    "The less time we have",
+    "the earlier we need to"
+   ]
+  },
+  {
+   "id": "d3",
+   "q": "Q4",
+   "sub": "備用因素：溝通",
+   "text": "For me, the key factor is communication. / The pilots can't see the cabin, / so they need clear facts from the cabin crew.",
+   "zh": "對我來說，關鍵因素是溝通。飛行員看不到客艙，所以需要空服員提供清楚的事實。",
+   "chunks": [
+    "For me, the key factor is",
+    "so they need"
+   ],
+   "prosody": "For ME the KEY factor is COMMUNICATION / The pilots CAN'T see the CABIN / so they need CLEAR FACTS / from the CABIN crew.",
+   "cueZh": "「時間」被講走時用",
+   "cueKeywords": [
+    "For me, the key factor is",
+    "so they need"
+   ]
+  },
+  {
+   "id": "d4",
+   "q": "Q4",
+   "sub": "備用因素：溝通",
+   "text": "I agree with your factor, / and I'd like to add one more.",
+   "zh": "我同意你的因素，我想再補充一個。",
+   "chunks": [
+    "I agree with",
+    "I'd like to add"
+   ],
+   "prosody": "I AGREE with your factor / and I'd like to ADD one MORE.",
+   "cueZh": "同意＋補充",
+   "cueKeywords": [
+    "I agree with",
+    "I'd like to add"
+   ]
+  },
+  {
+   "id": "e1",
+   "q": "TT",
+   "text": "We haven't heard from you yet. / What factor would you choose?",
+   "zh": "我們還沒聽到你的想法。你會選哪個因素？",
+   "chunks": [
+    "We haven't heard from you yet",
+    "would you choose"
+   ],
+   "prosody": "We haven't heard from YOU yet / What FACTOR would YOU choose?",
+   "cueZh": "邀請安靜的人",
+   "cueKeywords": [
+    "We haven't heard from you yet",
+    "would you choose"
+   ]
+  },
+  {
+   "id": "e2",
+   "q": "TT",
+   "text": "We have two minutes left, / so let's each share our factor / in one sentence.",
+   "zh": "剩兩分鐘，每個人用一句話說自己的因素。",
+   "chunks": [
+    "We have two minutes left",
+    "let's each share",
+    "in one sentence"
+   ],
+   "prosody": "We have TWO minutes left / so let's EACH share our FACTOR / in ONE sentence.",
+   "cueZh": "報時＋每人一句",
+   "cueKeywords": [
+    "We have two minutes left",
+    "let's each share",
+    "in one sentence"
+   ]
+  },
+  {
+   "id": "e3",
+   "q": "TT",
+   "core": true,
+   "text": "To sum up, / we treat it as a fire, / search and prepare to land at the same time, / and change the plan if we learn something new.",
+   "zh": "總結：我們當作火災處理，同時搜尋和準備降落，有新資訊就調整計畫。",
+   "chunks": [
+    "To sum up",
+    "at the same time",
+    "change the plan if"
+   ],
+   "prosody": "To SUM up / we TREAT it as a FIRE / SEARCH and prepare to LAND at the SAME time / and CHANGE the plan / if we learn something NEW.",
+   "cueZh": "總結",
+   "cueKeywords": [
+    "To sum up",
+    "at the same time",
+    "change the plan if"
+   ]
+  }
+ ]
+}
