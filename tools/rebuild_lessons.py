@@ -3,7 +3,7 @@
 
     .venv/bin/python tools/rebuild_lessons.py gd-07-qa-member-refuses gd-06-qa-your-role ...
 
-Use it after editing a lesson's "text" by hand (e.g. adding " / " breaths or "? / ! " Mock Speak lines).
+Use it after editing a lesson's "text" by hand (e.g. adding " / " breaths, "? / ! " Mock Speak lines or "~ " outline points).
 Lessons are rebuilt in the order given; the index lists the most recently built first.
 Runs on the Mac (needs edge-tts network access and afconvert/afinfo).
 """

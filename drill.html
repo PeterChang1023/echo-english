@@ -26,6 +26,11 @@
     </div>
   </details>
 
+  <section class="outline" id="outline" hidden>
+    <h2>🧭 架構</h2>
+    <ol id="outline-list"></ol>
+  </section>
+
   <div class="drill-panel" id="panel">
     <div class="drill-row">
       <button class="flow-btn primary" id="flow">▶ 開始連續跟讀</button>
@@ -103,7 +108,7 @@
       <div class="seg-group" id="mock-q" data-key="mockQ"><span class="seg-label">題目</span></div>
       <div class="seg-group" id="mock-secs" data-key="mockSecs">
         <span class="seg-label">時間</span>
-        <button data-v="45">45 秒</button><button data-v="60">60 秒</button><button data-v="90">90 秒</button>
+        <button data-v="45">45 秒</button><button data-v="60">60 秒</button><button data-v="90">90 秒</button><button data-v="120">2 分鐘</button>
       </div>
       <div class="seg-group" id="mock-lang" data-key="mockLang">
         <span class="seg-label">題目語言</span>
@@ -111,6 +116,7 @@
       </div>
     </div>
     <p class="mock-question" id="mock-question"></p>
+    <ol class="mock-outline" id="mock-outline" hidden></ol>
     <div class="mock-run">
       <button class="flow-btn primary" id="mock-start">▶ 開始作答</button>
       <span class="mock-timer" id="mock-timer"></span>
@@ -150,6 +156,8 @@ const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 
 const settings = Object.assign({ mode: '1', reps: '1', ratio: '1.4', rate: '1', breath: '0.5', rec: '0', q: 'all', weakOnly: false, mockQ: 'Q1', mockSecs: '60', mockLang: 'en' }, load(SETTINGS_KEY, {}));
 const mastery = load(MASTERY_KEY, {});
+let sharedMockSecs = null;   // set on outline pages, whose timer choice stays on the page
+const saveSettings = () => save(SETTINGS_KEY, sharedMockSecs ? { ...settings, mockSecs: sharedMockSecs } : settings);
 
 let data = null;
 let groups = {};       // Q1 -> {id, tag, text}
@@ -165,6 +173,7 @@ fetch(lessonId ? `lessons/${encodeURIComponent(lessonId)}/data.json` : `cases/${
 
 // Turn a lesson's data.json into the same shape as a case: "#" headings become groups,
 // each spoken line becomes a card, and the "> " line after it is its Chinese.
+// "~ " lines under a heading are the Chinese outline of that part, shown together at the top of the page.
 // Mock Speak questions come from "? " lines in the lesson text ("?> " = Chinese, "! " = target chunk).
 function lessonToCase(d) {
   const src = `lessons/${encodeURIComponent(d.id)}/audio.m4a?v=${d.version}`;
@@ -195,15 +204,23 @@ function lessonToCase(d) {
   const nonEmpty = groupList.filter(x => used.has(x.id));
   for (const it of items) if (!it.cueZh) it.cueZh = '（這句沒有中文提示，先聽一次再跟著講）';
   const tasks = [];
+  const points = [];   // outline points of each heading, in heading order
   let t = null;
   for (const raw of (d.text || '').split('\n')) {
     const line = raw.trim();
+    if (line.startsWith('#')) points.push([]);
+    else if (line.startsWith('~') && points.length) points.at(-1).push(line.slice(1).trim());
     if (line.startsWith('?>')) { if (t) t.zh = line.slice(2).trim(); }
     else if (line.startsWith('?')) { t = { id: `M${tasks.length + 1}`, label: `第 ${tasks.length + 1} 題`, tag: '', text: line.slice(1).trim(), targets: [] }; tasks.push(t); }
     else if (line.startsWith('!') && t) t.targets.push(line.slice(1).trim());
   }
   if (!tasks.length) tasks.push({ id: 'M1', label: '題目', tag: '', text: d.title.replace(/^.*?[｜|]\s*/, ''), targets: [] });
-  return { id: d.id, title: d.title, lesson: d, brief: { groups: nonEmpty, tasks }, items };
+  // points[] counts "#" lines; groupList may start with an extra "全部句子" group
+  const extra = groupList.length - points.length;
+  const outline = nonEmpty.map(x => ({ id: x.id, title: x.tag, points: points[groupList.indexOf(x) - extra] || [] }));
+  const hasOutline = outline.some(o => o.points.length);
+  if (hasOutline) for (const it of items) it.chunks = tasks.flatMap(x => x.targets);   // mark the openers in the cards
+  return { id: d.id, title: d.title, lesson: d, outline: hasOutline ? outline : null, brief: { groups: nonEmpty, tasks }, items };
 }
 
 function hash(s) {
@@ -254,13 +271,18 @@ function init(d) {
   if (d.brief.tasks.length < 2) $('mock-q').hidden = true;
   // group and mock question are per page; the rest of the settings are shared
   Object.assign(settings, load(VIEW_KEY, {}));
+  if (d.outline) {
+    sharedMockSecs = load(SETTINGS_KEY, {}).mockSecs || settings.mockSecs;
+    settings.mockSecs = load(VIEW_KEY, {}).mockSecs || '120';   // a whole talk needs the longer timer
+    outlineSetup(d.outline);
+  }
   if (settings.q !== 'all' && !groups[settings.q]) settings.q = 'all';
   if (!d.brief.tasks.some(t => t.id === settings.mockQ)) settings.mockQ = d.brief.tasks[0].id;
   for (const g of document.querySelectorAll('.seg-group')) setupGroup(g);
   mockSetup();
   podSetup();
   $('weak-only').checked = settings.weakOnly;
-  $('weak-only').onchange = e => { settings.weakOnly = e.target.checked; save(SETTINGS_KEY, settings); rebuild(); };
+  $('weak-only').onchange = e => { settings.weakOnly = e.target.checked; saveSettings(); rebuild(); };
   rebuild();
 }
 
@@ -271,8 +293,9 @@ function setupGroup(g) {
     const b = e.target.closest('button');
     if (!b) return;
     settings[key] = b.dataset.v;
-    save(SETTINGS_KEY, settings);
-    if (key === 'q' || key === 'mockQ') save(VIEW_KEY, { q: settings.q, mockQ: settings.mockQ });
+    saveSettings();
+    if (key === 'q' || key === 'mockQ' || (key === 'mockSecs' && data.outline))
+      save(VIEW_KEY, { q: settings.q, mockQ: settings.mockQ, ...(data.outline && { mockSecs: settings.mockSecs }) });
     sync();
     if (key === 'q') rebuild();
     if (key === 'mode') applyMode();
@@ -281,6 +304,34 @@ function setupGroup(g) {
     if (key.startsWith('mock')) mockReset();
   });
   sync();
+}
+
+// ---------- outline: the talk's structure in Chinese, above the English ----------
+function outlineSetup(outline) {
+  for (const o of outline) {
+    const li = document.createElement('li');
+    li.dataset.q = o.id;
+    const b = Object.assign(document.createElement('button'), { title: '跳到這一段的英文' });
+    b.append(Object.assign(document.createElement('b'), { textContent: o.title }));
+    for (const p of o.points) b.append(Object.assign(document.createElement('span'), { textContent: p }));
+    b.onclick = () => outlineJump(o.id);
+    li.append(b);
+    $('outline-list').append(li);
+    $('mock-outline').append(Object.assign(document.createElement('li'), { textContent: o.title }));
+  }
+  $('outline').hidden = $('mock-outline').hidden = false;
+}
+
+function outlineJump(q) {
+  if (!shown.some(it => it.q === q)) {   // hidden by a filter: show everything again
+    settings.q = 'all';
+    settings.weakOnly = $('weak-only').checked = false;
+    save(VIEW_KEY, { ...load(VIEW_KEY, {}), q: 'all' });
+    saveSettings();
+    document.querySelectorAll('#q button').forEach(b => b.classList.toggle('on', b.dataset.v === 'all'));
+    rebuild();
+  }
+  select(shown.findIndex(it => it.q === q));
 }
 
 // ---------- cards ----------
@@ -349,7 +400,7 @@ function makeCard(it, i) {
   cmp.open = settings.cmpOpen !== false;
   cmp.addEventListener('toggle', () => {
     settings.cmpOpen = cmp.open;   // remember the choice for the other cards too
-    save(SETTINGS_KEY, settings);
+    saveSettings();
     if (cmp.open && analyses.has(it.id)) drawCompare(c, analyses.get(it.id));
   });
   if (analyses.has(it.id)) drawCompare(c, analyses.get(it.id));
@@ -416,6 +467,7 @@ function cards() { return $('cards').querySelectorAll('.card'); }
 
 function highlight(scroll) {
   cards().forEach((c, i) => c.classList.toggle('current', i === cur));
+  document.querySelectorAll('#outline-list li').forEach(li => li.classList.toggle('on', li.dataset.q === shown[cur]?.q));
   const el = cards()[cur];
   if (scroll && el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
@@ -497,7 +549,7 @@ async function getMic() {
 
 function micDenied() {
   settings.rec = '0';
-  save(SETTINGS_KEY, settings);
+  saveSettings();
   document.querySelectorAll('#rec button').forEach(b => b.classList.toggle('on', b.dataset.v === '0'));
   setStatus('沒有麥克風權限：請在網址列左邊允許麥克風');
 }
@@ -832,8 +884,8 @@ let mock = null;   // the running attempt
 function mockTask() { return data.brief.tasks.find(t => t.id === settings.mockQ) || data.brief.tasks[0]; }
 
 function mockSetup() {
-  $('mock-open').onclick = () => { stopFlow(); $('mock').hidden = false; mockReset(); $('mock').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-  $('mock-close').onclick = () => { mockStop(true); $('mock').hidden = true; };
+  $('mock-open').onclick = () => { stopFlow(); $('mock').hidden = false; document.body.classList.add('mock-on'); mockReset(); $('mock').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  $('mock-close').onclick = () => { mockStop(true); $('mock').hidden = true; document.body.classList.remove('mock-on'); };
   $('mock-start').onclick = () => { if (mock) mockStop(); else mockStart(); };
   $('mock-copy').onclick = mockCopy;
 }

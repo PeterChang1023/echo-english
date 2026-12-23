@@ -241,7 +241,7 @@ label.weak-only { display: flex; align-items: center; gap: 6px; margin: 0; font-
 .podcast audio { width: 100%; margin: 8px 0 4px; }
 .pod-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .podcast .hint { margin: 6px 0 0; }
-body.pod-on .drill-panel { position: static; box-shadow: none; }
+body.pod-on .drill-panel, body.mock-on .drill-panel { position: static; box-shadow: none; }
 .pod-top b { white-space: nowrap; }
 .mock.no-targets .tgt { display: none; }
 .topnav #old-link { margin-left: auto; font-size: 14px; color: var(--muted); }
@@ -249,3 +249,20 @@ body.pod-on .drill-panel { position: static; box-shadow: none; }
 .lesson-list .old-link { font-size: 13px; color: var(--muted); white-space: nowrap; }
 #q, #mock-q { flex-wrap: wrap; row-gap: 6px; }
 #q button, #mock-q button, .seg-label { white-space: nowrap; }
+
+/* outline: a talk's structure in Chinese, above the English cards */
+.outline { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 10px; margin-bottom: 16px; }
+.outline h2 { font-size: 1rem; margin: 0 4px 6px; }
+.outline ol { list-style: none; counter-reset: part; margin: 0; padding: 0; }
+.outline li { counter-increment: part; }
+.outline li button {
+  display: block; width: 100%; text-align: left; border-color: transparent; background: none;
+  padding: 6px 8px 6px 36px; position: relative; line-height: 1.5;
+}
+.outline li button::before { content: counter(part); position: absolute; left: 12px; color: var(--muted); font-weight: 600; }
+.outline li button:hover { border-color: var(--line); }
+.outline li.on button { background: var(--accent-soft); }
+.outline li.on button::before, .outline li.on b { color: var(--accent); }
+.outline li span { display: block; font-size: 15px; }
+.outline li span::before { content: "• "; color: var(--muted); }
+.mock-outline { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0 0 12px; padding-left: 22px; font-weight: 600; }
