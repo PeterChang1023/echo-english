@@ -10,6 +10,7 @@
 <div class="wrap">
   <nav class="topnav">
     <a id="back" href="./">← 所有課程</a>
+    <a id="drill-link" href="#">練習模式</a>
     <a id="edit-link" href="#" hidden>編輯</a>
   </nav>
   <h1 id="title"></h1>
@@ -63,6 +64,7 @@ function render(data) {
   document.title = data.title;
   $('title').textContent = data.title;
   $('back').href = `./?cat=${categoryOf(data)}`;
+  $('drill-link').href = `drill.html?lesson=${encodeURIComponent(id)}`;
   audio.src = `lessons/${encodeURIComponent(id)}/audio.m4a?v=${data.version}`;
   const reader = $('reader');
   for (const item of data.items) {

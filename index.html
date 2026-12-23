@@ -82,11 +82,15 @@ function show(cat) {
   for (const l of shown) {
     const li = document.createElement('li');
     const a = document.createElement('a');
-    a.href = `lesson.html?id=${encodeURIComponent(l.id)}`;
+    a.href = `drill.html?lesson=${encodeURIComponent(l.id)}`;
     a.innerHTML = `<div class="title"></div><div class="meta"></div>`;
     a.querySelector('.title').textContent = l.title;
     a.querySelector('.meta').textContent = `${fmt(l.duration)} · ${l.updated.slice(0, 10)}`;
-    li.append(a);
+    const old = document.createElement('a');
+    old.className = 'old-link';
+    old.href = `lesson.html?id=${encodeURIComponent(l.id)}`;
+    old.textContent = '舊版頁面';
+    li.append(a, old);
     ul.append(li);
   }
 }

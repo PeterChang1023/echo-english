@@ -62,6 +62,8 @@ def parse_text(text):
         if line.startswith(">"):
             items.append({"note": line.lstrip(">").strip()})
             continue
+        if line.startswith(("?", "!")):
+            continue  # Mock Speak question / target chunk: read by drill.html from the text, never spoken
         parts = [p.strip() for p in line.split("/")]
         segments = [{"text": p} for p in parts if re.search(r"\w", p)]
         if segments:

@@ -243,3 +243,9 @@ label.weak-only { display: flex; align-items: center; gap: 6px; margin: 0; font-
 .podcast .hint { margin: 6px 0 0; }
 body.pod-on .drill-panel { position: static; box-shadow: none; }
 .pod-top b { white-space: nowrap; }
+.mock.no-targets .tgt { display: none; }
+.topnav #old-link { margin-left: auto; font-size: 14px; color: var(--muted); }
+.lesson-list li > a:first-child { flex: 1; min-width: 0; }
+.lesson-list .old-link { font-size: 13px; color: var(--muted); white-space: nowrap; }
+#q, #mock-q { flex-wrap: wrap; row-gap: 6px; }
+#q button, #mock-q button, .seg-label { white-space: nowrap; }
