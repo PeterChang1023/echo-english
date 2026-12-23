@@ -14,6 +14,11 @@
   </nav>
   <h1 id="title">載入中…</h1>
 
+  <section class="flash" id="flash" hidden>
+    <div class="flash-head"><h2>🃏 字卡</h2><span class="muted">看中文先說英文，再點一下翻面</span><button id="flash-all">全部翻面</button></div>
+    <div class="flash-grid" id="flash-grid"></div>
+  </section>
+
   <details class="brief" id="brief">
     <summary>📋 題目情境 Case Brief</summary>
     <div class="brief-body">
@@ -278,6 +283,7 @@ function init(d) {
   if (d.brief.tasks.length < 2) $('mock-q').hidden = true;
   // group and mock question are per page; the rest of the settings are shared
   Object.assign(settings, load(VIEW_KEY, {}));
+  if (d.brief.flashcards) flashSetup(d.brief.flashcards);
   if (d.outline || d.brief.outline) outlineSetup(d.outline || d.brief.outline, !!d.outline);
   if (d.outline) {
     sharedMockSecs = load(SETTINGS_KEY, {}).mockSecs || settings.mockSecs;
@@ -311,6 +317,34 @@ function setupGroup(g) {
     if (key.startsWith('mock')) mockReset();
   });
   sync();
+}
+
+// ---------- flashcards: Chinese on the front; the chunk, its sentence and the audio on the back ----------
+function flashSetup(list) {
+  const syncAll = () => {
+    const all = [...$('flash-grid').children];
+    $('flash-all').textContent = all.every(c => c.classList.contains('flipped')) ? '全部翻回中文' : '全部翻面';
+  };
+  list.forEach((f, i) => {
+    const it = data.items.find(x => x.id === f.item);
+    const c = document.createElement('div');
+    c.className = 'flash-card';
+    c.innerHTML = '<button class="flash-face"><span class="flash-n"></span><span class="flash-zh"></span><span class="flash-en"></span><span class="flash-ex"></span></button><button class="flash-play" title="聽整句">🔊 聽整句</button>';
+    c.querySelector('.flash-n').textContent = i + 1;
+    c.querySelector('.flash-zh').textContent = f.zh;
+    c.querySelector('.flash-en').textContent = f.en;
+    c.querySelector('.flash-ex').textContent = it.text;
+    c.querySelector('.flash-face').onclick = () => { c.classList.toggle('flipped'); syncAll(); };
+    c.querySelector('.flash-play').onclick = () => { stopFlow(); $('pod-audio').pause(); playItem(it, {}).catch(() => {}); };
+    $('flash-grid').append(c);
+  });
+  $('flash-all').onclick = () => {
+    const all = [...$('flash-grid').children];
+    const flip = !all.every(c => c.classList.contains('flipped'));
+    all.forEach(c => c.classList.toggle('flipped', flip));
+    syncAll();
+  };
+  $('flash').hidden = false;
 }
 
 // ---------- outline: the talk's structure in Chinese, above the English ----------

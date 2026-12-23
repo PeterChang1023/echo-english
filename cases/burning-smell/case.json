@@ -2,7 +2,7 @@
  "id": "burning-smell",
  "title": "Burning Smell（起飛後燒焦味團體面試）",
  "voice": "en-US-BrianNeural",
- "updated": "2026-12-23T22:47:26",
+ "updated": "2026-12-23T14:51:28",
  "audioVersion": 1798037246,
  "spoken": [
   "Let's agree on our goal first: / keep everyone safe / and land as soon as we can.",
@@ -33,6 +33,33 @@
   "To sum up, / we treat it as a fire, / search and prepare to land at the same time, / and change the plan if we learn something new."
  ],
  "brief": {
+  "flashcards": [
+   {
+    "item": "b1",
+    "zh": "先當作……，直到確定安全",
+    "en": "Let's treat it as … until we know it's safe."
+   },
+   {
+    "item": "c1",
+    "zh": "我們只是損失時間。但是……我們可能失去所有人",
+    "en": "We only lose time. But … we could lose everyone."
+   },
+   {
+    "item": "c3",
+    "zh": "你可能是對的。但在確定之前……",
+    "en": "You may be right. But until we're sure, …"
+   },
+   {
+    "item": "c4",
+    "zh": "兩件事可以同時做",
+    "en": "We can do both."
+   },
+   {
+    "item": "d1",
+    "zh": "我選的因素是……，因為……",
+    "en": "The factor I'd choose is … because …"
+   }
+  ],
   "background": "Twenty-five minutes after takeoff, passengers and flight attendants detected a burning odor, though the source could not be located. Please discuss how you would address this situation. Additionally, each person must identify a factor that could influence decision-making.",
   "situations": [],
   "outline": [

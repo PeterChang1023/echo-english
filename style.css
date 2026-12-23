@@ -267,3 +267,22 @@ body.pod-on .drill-panel, body.mock-on .drill-panel { position: static; box-shad
 .outline li span::before { content: "• "; color: var(--muted); }
 .mock-outline { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0 0 12px; padding-left: 22px; font-weight: 600; }
 .mock-outline[hidden] { display: none; }
+
+/* flashcards at the top of a case */
+.flash { margin-bottom: 16px; }
+.flash-head { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; margin-bottom: 8px; font-size: 15px; }
+.flash-head h2 { font-size: 1rem; margin: 0; }
+.flash-head button { margin-left: auto; }
+.flash-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; }
+.flash-card { position: relative; display: flex; }
+.flash-face {
+  flex: 1; min-height: 172px; padding: 26px 14px 14px; border-radius: 12px; line-height: 1.45;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center;
+}
+.flash-n { position: absolute; top: 8px; left: 12px; font-size: 13px; color: var(--muted); }
+.flash-zh { font-size: 1.05rem; font-weight: 600; }
+.flash-en { font-size: 1.05rem; font-weight: 700; color: var(--accent); }
+.flash-ex { font-size: 14px; color: var(--muted); }
+.flash-card:not(.flipped) .flash-en, .flash-card:not(.flipped) .flash-ex, .flash-card:not(.flipped) .flash-play, .flash-card.flipped .flash-zh { display: none; }
+.flash-card.flipped .flash-face { border-color: var(--accent); padding-bottom: 46px; }
+.flash-play { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); font-size: 13px; padding: 3px 10px; white-space: nowrap; }
