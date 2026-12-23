@@ -81,7 +81,8 @@ def main():
     index_path = CASES / "index.json"
     index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else []
     index = [e for e in index if e["id"] != case_id]
-    index.append({"id": case_id, "title": src["title"], "count": len(items), "updated": now})
+    index.append({"id": case_id, "title": src["title"], "count": len(items), "updated": now,
+                  **({"icon": src["icon"]} if src.get("icon") else {})})
     server.write_json(index_path, sorted(index, key=lambda e: e["id"]))
     print(f"完成：{out_path.relative_to(ROOT)}（{len(items)} 句）")
 

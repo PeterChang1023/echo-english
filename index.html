@@ -48,7 +48,7 @@ function showDrills() {
     a.className = 'drill-entry';
     a.href = `drill.html?case=${encodeURIComponent(c.id)}`;
     a.innerHTML = '<div class="title"></div><div class="meta"></div>';
-    a.querySelector('.title').textContent = `🏝️ 題組練習：${c.title}`;
+    a.querySelector('.title').textContent = `${c.icon || '🏝️'} 題組練習：${c.title}`;
     a.querySelector('.meta').textContent = `${c.count} 句 · 連續跟讀・盲聽・意圖提取`;
     box.append(a);
   }

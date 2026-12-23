@@ -241,7 +241,7 @@ label.weak-only { display: flex; align-items: center; gap: 6px; margin: 0; font-
 .podcast audio { width: 100%; margin: 8px 0 4px; }
 .pod-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .podcast .hint { margin: 6px 0 0; }
-body.pod-on .drill-panel { position: static; box-shadow: none; }
+body.pod-on .drill-panel, body.mock-on .drill-panel { position: static; box-shadow: none; }
 .pod-top b { white-space: nowrap; }
 .mock.no-targets .tgt { display: none; }
 .topnav #old-link { margin-left: auto; font-size: 14px; color: var(--muted); }
@@ -249,3 +249,40 @@ body.pod-on .drill-panel { position: static; box-shadow: none; }
 .lesson-list .old-link { font-size: 13px; color: var(--muted); white-space: nowrap; }
 #q, #mock-q { flex-wrap: wrap; row-gap: 6px; }
 #q button, #mock-q button, .seg-label { white-space: nowrap; }
+
+/* outline: a talk's structure in Chinese, above the English cards */
+.outline { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 10px; margin-bottom: 16px; }
+.outline h2 { font-size: 1rem; margin: 0 4px 6px; }
+.outline ol { list-style: none; counter-reset: part; margin: 0; padding: 0; }
+.outline li { counter-increment: part; }
+.outline li button {
+  display: block; width: 100%; text-align: left; border-color: transparent; background: none;
+  padding: 6px 8px 6px 36px; position: relative; line-height: 1.5;
+}
+.outline li button::before { content: counter(part); position: absolute; left: 12px; color: var(--muted); font-weight: 600; }
+.outline li button:hover { border-color: var(--line); }
+.outline li.on button { background: var(--accent-soft); }
+.outline li.on button::before, .outline li.on b { color: var(--accent); }
+.outline li span { display: block; font-size: 15px; }
+.outline li span::before { content: "• "; color: var(--muted); }
+.mock-outline { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0 0 12px; padding-left: 22px; font-weight: 600; }
+.mock-outline[hidden] { display: none; }
+
+/* flashcards at the top of a case */
+.flash { margin-bottom: 16px; }
+.flash-head { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; margin-bottom: 8px; font-size: 15px; }
+.flash-head h2 { font-size: 1rem; margin: 0; }
+.flash-head button { margin-left: auto; }
+.flash-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; }
+.flash-card { position: relative; display: flex; }
+.flash-face {
+  flex: 1; min-height: 172px; padding: 26px 14px 14px; border-radius: 12px; line-height: 1.45;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center;
+}
+.flash-n { position: absolute; top: 8px; left: 12px; font-size: 13px; color: var(--muted); }
+.flash-zh { font-size: 1.05rem; font-weight: 600; }
+.flash-en { font-size: 1.05rem; font-weight: 700; color: var(--accent); }
+.flash-ex { font-size: 14px; color: var(--muted); }
+.flash-card:not(.flipped) .flash-en, .flash-card:not(.flipped) .flash-ex, .flash-card:not(.flipped) .flash-play, .flash-card.flipped .flash-zh { display: none; }
+.flash-card.flipped .flash-face { border-color: var(--accent); padding-bottom: 46px; }
+.flash-play { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); font-size: 13px; padding: 3px 10px; white-space: nowrap; }
